@@ -1,0 +1,11 @@
+import json, sys, os
+H = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(H, "app.html")).read()
+q = json.load(open(os.path.join(H, "questions.json")))
+cmd = sys.argv[2] if len(sys.argv) > 2 else os.path.join(H, "codemirror")
+js = open(os.path.join(cmd, "cm_all.js")).read().replace("</script", "<\\/script")
+css = open(os.path.join(cmd, "cm.css")).read()
+data = json.dumps(q, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+out = src.replace("/*CM_CSS*/", css, 1).replace("/*CM_JS*/", js, 1).replace("/*QDATA*/", data, 1)
+open(sys.argv[1], "w").write(out)
+print(sys.argv[1], len(out) // 1024, "KB")

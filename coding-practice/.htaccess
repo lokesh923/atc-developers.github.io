@@ -1,0 +1,41 @@
+# Coding Practice Platform: Apache settings
+# Put this file in the same folder as index.html.
+
+DirectoryIndex index.html
+Options -Indexes
+
+# 1) Force HTTPS: the page must load over HTTPS inside Graphy
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # 2) Allow Graphy to show this page inside an iframe
+  #    If your Graphy school uses its own domain (e.g. https://learn.yoursite.com),
+  #    add it at the end of the frame-ancestors line below, separated by a space.
+  Header always unset X-Frame-Options
+  Header always set Content-Security-Policy "frame-ancestors 'self' https://*.graphy.com https://graphy.com"
+
+  # 3) No camera or microphone is needed
+  Header always set Permissions-Policy "microphone=(), camera=(), geolocation=()"
+
+  # 4) Basic safety
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # 5) Always serve the latest version after you upload a change
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# 6) Smaller downloads
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript
+</IfModule>
+
+AddType text/html .html
+AddDefaultCharset UTF-8
