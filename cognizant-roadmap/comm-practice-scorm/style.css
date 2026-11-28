@@ -97,3 +97,7 @@ summary{cursor:pointer;font-weight:700}
 .note.g{background:var(--gl);border-color:#b7e0c7;color:#0f3f24}
 .rate{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 audio{width:100%;max-width:420px;margin-top:8px}
+
+.typed{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.typed:focus{border-color:var(--c)}
+.typed.right{border-color:var(--g);background:var(--gl)}.typed.wrong{border-color:var(--r);background:var(--rl)}

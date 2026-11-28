@@ -217,7 +217,7 @@
       '<div class="card"><h3 style="margin-bottom:10px">Full mock test</h3><p class="small muted" style="margin-bottom:12px">All 4 sections back to back with the section timers from past test reports: A 16 min · B 7 min · C 20 min · D 15 min. Score goes to your course progress.</p>' +
       '<button class="btn o" id="goMock" ' + (ready ? "" : "disabled") + '>Start full mock (about 58 minutes)</button></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">Practise one section</h3><p class="small muted" style="margin-bottom:12px">No section timer, instant feedback after every item, replay allowed.</p><div class="grid4">' +
-      [["A", "Reading &amp; listening", "Read aloud · repeat", "var(--a)", true], ["B", "Speak on a topic", "30 s think · 60 s speak", "var(--b)", true], ["C", "Grammar", "34 questions", "var(--c)", false], ["D", "Comprehension", "4 audio passages", "var(--d)", false]].map(function (x) {
+      [["A", "Reading &amp; listening", "Read aloud · repeat", "var(--a)", true], ["B", "Speak on a topic", "30 s think · 60 s speak", "var(--b)", true], ["C", "Grammar", "34 Qs · mixed patterns", "var(--c)", false], ["D", "Comprehension", "4 audio passages", "var(--d)", false]].map(function (x) {
         var dis = x[4] && !ready;
         return '<button class="choice sec" style="background:' + x[3] + ';color:#fff;border:none' + (dis ? ";opacity:.45" : "") + '" data-sec="' + x[0] + '" ' + (dis ? "disabled" : "") + '><span class="mono" style="opacity:.8">Section ' + x[0] + '</span><b>' + x[1] + '</b><span>' + x[2] + '</span></button>';
       }).join("") + '</div></div>' +
@@ -272,7 +272,7 @@
       if (!HAS_TTS || !enVoices().length) { $("#d2").className = "dot bad"; $("#ttsHelp").innerHTML = '<div class="note r" style="margin-top:10px">No AI voice is available in this browser. Use Chrome or Edge. Without a voice, listening items will show the text briefly instead.</div>'; return; }
       $("#d2").className = "dot wait"; speechSynthesis.cancel();
       await speakOne("Hello! If you can hear this voice clearly, your speakers are working. Good luck with your practice.", pickVoice(false));
-      $("#heard").hidden = false;
+      if ($("#heard")) $("#heard").hidden = false;
     };
     $("#hy").onclick = function () { st.ttsOK = true; $("#d2").className = "dot ok"; $("#heard").hidden = true; };
     $("#hn").onclick = function () { st.ttsOK = false; $("#d2").className = "dot bad"; $("#ttsHelp").innerHTML = '<div class="note" style="margin-top:10px">Check your volume and headset, try another voice, and play again.</div>'; };
@@ -405,32 +405,85 @@
   }
 
   /* ---------------------------------------------------------------- Section C */
+  var CTYPE = {
+    listen_fill: ["Listen and fill", "Listen to the sentence, then type the missing word."],
+    fill: ["Fill in the blank", "Type the correct word(s) for the blank. Use the word in brackets in its correct form."],
+    error: ["Spot and correct the error", "This sentence has one error. Type the correct word, or the whole corrected sentence."],
+    mcq: ["Choose the option", "Choose the correct option."]
+  };
+  function normAns(s) { return String(s == null ? "" : s).toLowerCase().replace(/[‘’]/g, "'").replace(/[.,!?;:"]/g, " ").replace(/\s+/g, " ").trim(); }
+  function isRight(q, a) {
+    if (q.t === "mcq") return a === q.right;
+    if (a == null || !normAns(a)) return false;
+    return q.ans.some(function (x) { return normAns(x) === normAns(a); });
+  }
+  function rightText(q) { return q.t === "mcq" ? q.opts[q.right] : q.ans[0]; }
   function runC(practice) {
-    var qs = st.mock.sections.C.qs, ans = new Array(qs.length).fill(null), cur = 0;
+    var qs = st.mock.sections.C.qs, ans = new Array(qs.length).fill(null), heard = new Array(qs.length).fill(0), checked = new Array(qs.length).fill(false), cur = 0, busy = false;
     return new Promise(function (resolve) {
       var finished = false;
-      function finish() { if (finished) return; finished = true; resolve(qs.map(function (q, i) { return { q: q[0], opts: q[1], right: q[2], pick: ans[i], why: q[3], ok: ans[i] === q[2] }; })); }
+      function finish() {
+        if (finished) return; finished = true; try { speechSynthesis.cancel(); } catch (e) {}
+        resolve(qs.map(function (q, i) { return { q: q.show, say: q.say, type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
+      }
       st.finishC = finish;
+      function head() {
+        return '<div class="progress"><i style="width:' + Math.round(ans.filter(function (a) { return a != null && a !== ""; }).length / qs.length * 100) + '%"></i></div>';
+      }
+      async function play(i) {
+        var q = qs[i]; heard[i]++;
+        if (st.ttsOK) { try { await speak(q.say); } catch (e) {} }
+      }
+      async function open(i) {
+        cur = i; var q = qs[i];
+        if (q.say && !heard[i] && !finished) {
+          busy = true;
+          app.innerHTML = head() + '<div class="card stage"><div class="kind"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + CTYPE[q.t][0] + '</span> <span class="count">· Question ' + (i + 1) + " of " + qs.length + '</span></div><div class="phase play">Listen carefully</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="muted small">The question appears on screen after the audio.</div></div>';
+          await play(i);
+          busy = false;
+          if (finished || cur !== i) return;
+        }
+        render();
+      }
       function render() {
-        var q = qs[cur], shown = practice && ans[cur] != null;
-        app.innerHTML = '<div class="progress"><i style="width:' + Math.round(ans.filter(function (a) { return a != null; }).length / qs.length * 100) + '%"></i></div><div class="card"><div class="kind" style="margin-bottom:10px"><span class="mono" style="color:var(--c)">Section C · Grammar</span> <span class="count">· Question ' + (cur + 1) + " of " + qs.length + "</span></div>" +
-          '<div class="q">' + esc(q[0]) + "</div>" + q[1].map(function (o, i) {
-            var cls = "opt" + (ans[cur] === i ? " sel" : "") + (shown && i === q[2] ? " right" : "") + (shown && ans[cur] === i && i !== q[2] ? " wrong" : "");
-            return '<button class="' + cls + '" data-o="' + i + '"' + (shown ? " disabled" : "") + ">(" + String.fromCharCode(97 + i) + ") " + esc(o) + "</button>";
-          }).join("") + (shown ? '<div class="note ' + (ans[cur] === q[2] ? "g" : "r") + '">' + (ans[cur] === q[2] ? "Correct. " : "Not quite. ") + esc(q[3]) + "</div>" : "") +
-          '<div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn ghost" id="prev" ' + (cur ? "" : "disabled") + '>Previous</button><div class="row">' + (cur < qs.length - 1 ? '<button class="btn" id="nxt">Next</button>' : "") + '<button class="btn o" id="sub">Submit section</button></div></div>' +
-          '<div class="pal">' + qs.map(function (_, i) { return '<button class="' + (ans[i] != null ? "ans " : "") + (i === cur ? "cur" : "") + '" data-j="' + i + '">' + (i + 1) + "</button>"; }).join("") + "</div></div>";
-        Array.prototype.forEach.call(app.querySelectorAll("[data-o]"), function (b) { b.onclick = function () { ans[cur] = +b.getAttribute("data-o"); if (!practice && cur < qs.length - 1) cur++; render(); }; });
-        Array.prototype.forEach.call(app.querySelectorAll("[data-j]"), function (b) { b.onclick = function () { cur = +b.getAttribute("data-j"); render(); }; });
-        $("#prev").onclick = function () { cur--; render(); };
-        if ($("#nxt")) $("#nxt").onclick = function () { cur++; render(); };
+        var q = qs[cur], ty = CTYPE[q.t], done = practice && checked[cur];
+        var maxPlays = practice ? 99 : 2, canReplay = q.say && heard[cur] < maxPlays;
+        var body;
+        if (q.t === "mcq") {
+          body = q.opts.map(function (o, i) {
+            var cls = "opt" + (ans[cur] === i ? " sel" : "") + (done && i === q.right ? " right" : "") + (done && ans[cur] === i && i !== q.right ? " wrong" : "");
+            return '<button class="' + cls + '" data-o="' + i + '"' + (done ? " disabled" : "") + ">(" + String.fromCharCode(97 + i) + ") " + esc(o) + "</button>";
+          }).join("");
+        } else {
+          body = '<input id="typed" class="typed' + (done ? (isRight(q, ans[cur]) ? " right" : " wrong") : "") + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (q.t === "error" ? "Type the correct word or sentence" : "Type your answer") + '" value="' + esc(ans[cur] || "") + '"' + (done ? " disabled" : "") + ">";
+        }
+        var fb = done ? '<div class="note ' + (isRight(q, ans[cur]) ? "g" : "r") + '">' + (isRight(q, ans[cur]) ? "Correct. " : "Correct answer: <b>" + esc(rightText(q)) + "</b>. ") + esc(q.why) + (q.say ? '<div class="small" style="margin-top:4px">Audio: <i>' + esc(q.say) + "</i></div>" : "") + "</div>" : "";
+        app.innerHTML = head() + '<div class="card"><div class="kind" style="margin-bottom:6px"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + ty[0] + '</span> <span class="count">· Question ' + (cur + 1) + " of " + qs.length + "</span></div>" +
+          '<div class="small muted" style="margin-bottom:10px">' + (q.t === "mcq" && q.say ? "Listen, then choose the correct option." : ty[1]) + (q.say ? (canReplay ? ' <button class="btn ghost" id="replay" style="padding:5px 10px;margin-left:6px">🔊 Play again</button>' : ' <span class="small">(audio played)</span>') : "") + "</div>" +
+          '<div class="q">' + esc(q.show) + "</div>" + body + fb +
+          '<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="prev" ' + (cur ? "" : "disabled") + '>Previous</button><div class="row">' +
+          (practice && !done && q.t !== "mcq" ? '<button class="btn" id="chk">Check</button>' : "") + (cur < qs.length - 1 ? '<button class="btn" id="nxt">Next</button>' : "") + '<button class="btn o" id="sub">Submit section</button></div></div>' +
+          '<div class="pal">' + qs.map(function (_, i) { return '<button class="' + (ans[i] != null && ans[i] !== "" ? "ans " : "") + (i === cur ? "cur" : "") + '" data-j="' + i + '">' + (i + 1) + "</button>"; }).join("") + "</div>" +
+          '<div class="small muted" style="margin-top:12px">Note: in the exam, the grammar section can come in any pattern: listen and fill, fill in the blanks, error correction or multiple choice. This section mixes all of them.</div></div>';
+        var inp = document.getElementById("typed");
+        if (inp && !done) {
+          inp.focus();
+          inp.oninput = function () { ans[cur] = inp.value; var pb = app.querySelector('.pal [data-j="' + cur + '"]'); if (pb) pb.classList.toggle("ans", !!inp.value.trim()); };
+          inp.onkeydown = function (e) { if (e.key === "Enter") { if (practice) { checked[cur] = true; render(); } else if (cur < qs.length - 1) open(cur + 1); } };
+        }
+        Array.prototype.forEach.call(app.querySelectorAll("[data-o]"), function (b) { b.onclick = function () { ans[cur] = +b.getAttribute("data-o"); if (practice) checked[cur] = true; render(); }; });
+        Array.prototype.forEach.call(app.querySelectorAll("[data-j]"), function (b) { b.onclick = function () { if (!busy) open(+b.getAttribute("data-j")); }; });
+        $("#prev").onclick = function () { open(cur - 1); };
+        if ($("#nxt")) $("#nxt").onclick = function () { open(cur + 1); };
+        if ($("#chk")) $("#chk").onclick = function () { checked[cur] = true; render(); };
+        if ($("#replay")) $("#replay").onclick = async function () { this.disabled = true; try { speechSynthesis.cancel(); } catch (e) {} await play(cur); if (!finished) render(); };
         $("#sub").onclick = function () {
-          var left = ans.filter(function (a) { return a == null; }).length;
+          var left = ans.filter(function (a) { return a == null || a === ""; }).length;
           if (left && !confirm(left + " question(s) unanswered. Submit anyway?")) return;
           finish();
         };
       }
-      render();
+      open(0);
     });
   }
 
@@ -472,7 +525,7 @@
   var SECINFO = {
     A: ["Section A · Reading and listening", "var(--a)", "Part 1: read each sentence aloud after the beep. Part 2: listen to each sentence once and repeat it exactly after the beep."],
     B: ["Section B · Speak on a topic", "var(--b)", "For each topic you get 30 seconds to think and 60 seconds to speak. Speak until the timer ends."],
-    C: ["Section C · Grammar", "var(--c)", "Choose the best option to complete each sentence. You can move between questions and change answers before you submit."],
+    C: ["Section C · Grammar", "var(--c)", "The grammar section can come in any pattern in the exam, so this section mixes all of them: listen and fill the missing word, fill in the blanks, spot and correct the error, and multiple choice. For listening questions the voice plays first, then the question appears on screen. You can move between questions and change answers before you submit."],
     D: ["Section D · Listening comprehension", "var(--d)", "Listen to each audio passage, then answer its questions. The audio plays once in the mock."]
   };
   async function intro(k, practice) {
@@ -531,7 +584,7 @@
       '<div class="card"><h3 style="margin-bottom:10px">Section scores</h3>' + ks.map(function (k) {
         var b = band(sc[k]);
         return '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>Section ' + k + " · " + names[k] + '</b><b>' + sc[k] + '%</b></div><div class="bar"><i style="width:' + sc[k] + "%;background:" + b[1] + '"></i></div></div>';
-      }).join("") + '<p class="small muted">Practice estimates from this lab, not official Cognizant scores. Aim for 75%+ in every section before your test.</p></div>' +
+      }).join("") + '<p class="small muted">Scores are worked out from your answers and your recorded speech. Aim for 75%+ in every section before your test.</p></div>' +
       '<div class="card"><h3 style="margin-bottom:6px">Review your answers</h3>' + ks.map(function (k) { return review(k, R[k]); }).join("") + "</div>" +
       '<div class="row"><button class="btn y" id="home">Back to start</button></div>';
     $("#home").onclick = home;
@@ -546,7 +599,11 @@
       return '<div style="padding:8px 0;border-top:1px dashed var(--line)"><b>' + (i + 1) + ". " + esc(x.topic) + " · " + (x.missed ? "not attempted" : x.score + "%") + "</b>" + (x.tips ? '<div class="small">' + x.words + " words · " + x.wpm + " wpm · " + x.fillers + " fillers. " + esc(x.tips[0]) + "</div>" : "") +
         (x.heard ? '<div class="small muted">Heard: ' + esc(x.heard) + "</div>" : "") + (x.url ? '<audio controls src="' + x.url + '"></audio>' : "") + "</div>";
     }).join("");
-    if (k === "C" || k === "D") inner = r.map(function (x, i) {
+    if (k === "C") inner = r.map(function (x, i) {
+      var yours = x.pick == null || x.pick === "" ? "–" : (x.type === "mcq" ? x.opts[x.pick] : x.pick);
+      return '<div style="padding:8px 0;border-top:1px dashed var(--line)" class="small"><b>' + (i + 1) + ". " + (x.ok ? "✓" : "✗") + "</b> " + esc(x.q) + (x.say ? '<div class="muted">Audio: <i>' + esc(x.say) + "</i></div>" : "") + '<div>Your answer: <b>' + esc(yours) + "</b> · Correct: <b>" + esc(x.rightText) + "</b>" + (x.why ? '<div class="muted">' + esc(x.why) + "</div>" : "") + "</div></div>";
+    }).join("");
+    if (k === "D") inner = r.map(function (x, i) {
       return '<div style="padding:8px 0;border-top:1px dashed var(--line)" class="small"><b>' + (i + 1) + ". " + (x.ok ? "✓" : "✗") + "</b> " + (x.passage ? "<i>" + esc(x.passage) + ":</i> " : "") + esc(x.q) + '<div>Your answer: <b>' + (x.pick == null ? "–" : esc(x.opts[x.pick])) + "</b> · Correct: <b>" + esc(x.opts[x.right]) + "</b>" + (x.why ? '<div class="muted">' + esc(x.why) + "</div>" : "") + "</div></div>";
     }).join("");
     return "<details><summary>Section " + k + "</summary>" + inner + "</details>";
