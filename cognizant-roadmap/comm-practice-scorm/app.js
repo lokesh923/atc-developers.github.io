@@ -406,9 +406,9 @@
 
   /* ---------------------------------------------------------------- Section C */
   var CTYPE = {
-    listen_fill: ["Listen and fill", "Listen to the sentence (the gap is read as \"blank\"), then type the missing word."],
-    fill: ["Fill in the blank", "Type the correct word(s) for the blank. Use the word in brackets in its correct form."],
-    error: ["Spot and correct the error", "This sentence has one error. Type the correct word, or the whole corrected sentence."],
+    listen_fill: ["Listen and fill", "Listen (the gap is read as \"blank\"), say the missing word, then check or type it."],
+    fill: ["Fill in the blank", "Say the correct word(s) for the blank, then check or type it. Use the word in brackets in its correct form."],
+    error: ["Spot and correct the error", "This sentence has one error. Say the correct word (or the whole corrected sentence), then check or type it."],
     mcq: ["Choose the option", "Choose the correct option."]
   };
   function normAns(s) { return String(s == null ? "" : s).toLowerCase().replace(/[‘’]/g, "'").replace(/[.,!?;:"]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -427,13 +427,25 @@
     }
     return q.say || "";
   }
+  function toks(t) { return String(t || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean); }
+  /* The student may say just the word, or the whole sentence. Keep only the words that are not already in the question. */
+  function extractAnswer(q, said) {
+    var sp = toks(said); if (!sp.length) return "";
+    if (sp.length <= 3) return sp.join(" ");
+    if (q.t === "error") return sp.join(" ");
+    var sent = toks(q.show.replace(/\([^)]*\)\s*$/, "").replace(/_+/g, " "));
+    var a = align(sp, sent), left = sp.filter(function (_, i) { return !a.flags[i]; });
+    return (left.length ? left : sp).join(" ");
+  }
   function runC(practice) {
     var qs = st.mock.sections.C.qs, ans = new Array(qs.length).fill(null), heard = new Array(qs.length).fill(0), checked = new Array(qs.length).fill(false), cur = 0, busy = false;
+    var spoken = new Array(qs.length).fill(""), tried = new Array(qs.length).fill(false);
+    function canSpeak(q) { return q.t !== "mcq" && st.micOK && !!st.mic && st.srOK && !!SR; }
     return new Promise(function (resolve) {
       var finished = false;
       function finish() {
-        if (finished) return; finished = true; try { speechSynthesis.cancel(); } catch (e) {}
-        resolve(qs.map(function (q, i) { return { q: q.show, say: audioText(q), type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
+        if (finished) return; finished = true; try { speechSynthesis.cancel(); } catch (e) {} if (st.rec) st.rec.stop();
+        resolve(qs.map(function (q, i) { return { q: q.show, say: audioText(q), spoken: spoken[i], type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
       }
       st.finishC = finish;
       function head() {
@@ -452,7 +464,23 @@
           busy = false;
           if (finished || cur !== i) return;
         }
+        if (canSpeak(q) && !tried[i] && !finished) { await speakAnswer(i); if (finished || cur !== i) return; }
         render();
+      }
+      async function speakAnswer(i) {
+        var q = qs[i]; busy = true; tried[i] = true;
+        app.innerHTML = head() + '<div class="card stage"><div class="kind"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + CTYPE[q.t][0] + '</span> <span class="count">· Question ' + (i + 1) + " of " + qs.length + '</span></div>' +
+          '<div class="phase rec"><span class="recdot"></span>' + (q.t === "error" ? "Say the correct word" : "Say the missing word") + ' · <span id="cd">7</span> s</div><div class="sentence">' + esc(q.show) + '</div>' +
+          '<div class="row" style="justify-content:center"><button class="btn r" id="stopBtn">Done</button><button class="btn ghost" id="skipType">Skip, I\'ll type</button></div><div class="live" id="live"></div></div>';
+        await beep();
+        var h = startRecording(function (t) { var l = document.getElementById("live"); if (l) l.textContent = t; });
+        var stop = false, end = Date.now() + 7000;
+        $("#stopBtn").onclick = function () { stop = true; }; $("#skipType").onclick = function () { stop = true; };
+        while (!stop && !finished && Date.now() < end) { var e2 = document.getElementById("cd"); if (e2) e2.textContent = Math.max(0, Math.ceil((end - Date.now()) / 1000)); await new Promise(function (r) { setTimeout(r, 150); }); }
+        var rec = await h.stop();
+        spoken[i] = rec.final || "";
+        var got = extractAnswer(q, spoken[i]); if (got) ans[i] = got;
+        busy = false;
       }
       function render() {
         var q = qs[cur], ty = CTYPE[q.t], done = practice && checked[cur];
@@ -466,6 +494,8 @@
         } else {
           body = '<input id="typed" class="typed' + (done ? (isRight(q, ans[cur]) ? " right" : " wrong") : "") + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (q.t === "error" ? "Type the correct word or sentence" : "Type your answer") + '" value="' + esc(ans[cur] || "") + '"' + (done ? " disabled" : "") + ">";
         }
+        if (q.t !== "mcq") body += '<div class="row" style="margin-top:8px">' + (canSpeak(q) && !done ? '<button class="btn ghost" id="sayAgain" style="padding:7px 12px">🎤 Speak again</button>' : "") +
+          (spoken[cur] ? '<span class="small muted">You said: <i>' + esc(spoken[cur]) + "</i></span>" : (tried[cur] ? '<span class="small muted">Nothing heard. Type your answer, or speak again.</span>' : "")) + "</div>";
         var fb = done ? '<div class="note ' + (isRight(q, ans[cur]) ? "g" : "r") + '">' + (isRight(q, ans[cur]) ? "Correct. " : "Correct answer: <b>" + esc(rightText(q)) + "</b>. ") + esc(q.why) + (hasAudio ? '<div class="small" style="margin-top:4px">Audio: <i>' + esc(audioText(q)) + "</i></div>" : "") + "</div>" : "";
         app.innerHTML = head() + '<div class="card"><div class="kind" style="margin-bottom:6px"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + ty[0] + '</span> <span class="count">· Question ' + (cur + 1) + " of " + qs.length + "</span></div>" +
           '<div class="small muted" style="margin-bottom:10px">' + (q.t === "mcq" && q.say ? "Listen, then choose the correct option." : ty[1]) + (hasAudio ? (canReplay ? ' <button class="btn ghost" id="replay" style="padding:5px 10px;margin-left:6px">🔊 Play again</button>' : ' <span class="small">(audio played)</span>') : "") + "</div>" +
@@ -482,9 +512,11 @@
         }
         Array.prototype.forEach.call(app.querySelectorAll("[data-o]"), function (b) { b.onclick = function () { ans[cur] = +b.getAttribute("data-o"); if (practice) checked[cur] = true; render(); }; });
         Array.prototype.forEach.call(app.querySelectorAll("[data-j]"), function (b) { b.onclick = function () { if (!busy) open(+b.getAttribute("data-j")); }; });
+        if (!busy) { $("#prev").disabled = !cur; }
         $("#prev").onclick = function () { open(cur - 1); };
         if ($("#nxt")) $("#nxt").onclick = function () { open(cur + 1); };
         if ($("#chk")) $("#chk").onclick = function () { checked[cur] = true; render(); };
+        if ($("#sayAgain")) $("#sayAgain").onclick = async function () { if (busy) return; var i = cur; await speakAnswer(i); if (!finished && cur === i) render(); };
         if ($("#replay")) $("#replay").onclick = async function () { this.disabled = true; try { speechSynthesis.cancel(); } catch (e) {} await play(cur); if (!finished) render(); };
         $("#sub").onclick = function () {
           var left = ans.filter(function (a) { return a == null || a === ""; }).length;
@@ -610,7 +642,7 @@
     }).join("");
     if (k === "C") inner = r.map(function (x, i) {
       var yours = x.pick == null || x.pick === "" ? "–" : (x.type === "mcq" ? x.opts[x.pick] : x.pick);
-      return '<div style="padding:8px 0;border-top:1px dashed var(--line)" class="small"><b>' + (i + 1) + ". " + (x.ok ? "✓" : "✗") + "</b> " + esc(x.q) + (x.say ? '<div class="muted">Audio: <i>' + esc(x.say) + "</i></div>" : "") + '<div>Your answer: <b>' + esc(yours) + "</b> · Correct: <b>" + esc(x.rightText) + "</b>" + (x.why ? '<div class="muted">' + esc(x.why) + "</div>" : "") + "</div></div>";
+      return '<div style="padding:8px 0;border-top:1px dashed var(--line)" class="small"><b>' + (i + 1) + ". " + (x.ok ? "✓" : "✗") + "</b> " + esc(x.q) + (x.say ? '<div class="muted">Audio: <i>' + esc(x.say) + "</i></div>" : "") + '<div>Your answer: <b>' + esc(yours) + "</b>" + (x.spoken ? ' (said: <i>' + esc(x.spoken) + "</i>)" : "") + " · Correct: <b>" + esc(x.rightText) + "</b>" + (x.why ? '<div class="muted">' + esc(x.why) + "</div>" : "") + "</div></div>";
     }).join("");
     if (k === "D") inner = r.map(function (x, i) {
       return '<div style="padding:8px 0;border-top:1px dashed var(--line)" class="small"><b>' + (i + 1) + ". " + (x.ok ? "✓" : "✗") + "</b> " + (x.passage ? "<i>" + esc(x.passage) + ":</i> " : "") + esc(x.q) + '<div>Your answer: <b>' + (x.pick == null ? "–" : esc(x.opts[x.pick])) + "</b> · Correct: <b>" + esc(x.opts[x.right]) + "</b>" + (x.why ? '<div class="muted">' + esc(x.why) + "</div>" : "") + "</div></div>";
@@ -619,6 +651,6 @@
   }
 
   /* ---------------------------------------------------------------- start */
-  window.CCL = { st: st, audioText: audioText, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
+  window.CCL = { st: st, audioText: audioText, extractAnswer: extractAnswer, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
   home();
 })();
