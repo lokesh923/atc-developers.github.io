@@ -263,7 +263,7 @@
         var blocked = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
         var noDev = e && e.name === "NotFoundError";
         $("#micHelp").innerHTML = noDev ? '<div class="note r" style="margin-top:10px">No microphone found. Plug in a headset with a mic and try again.</div>' :
-          (IN_FRAME && blocked ? '<div class="note r" style="margin-top:10px"><b>The course page is blocking the microphone inside this frame.</b> Open the practice in its own window: the mic works there, and your full-mock score is still sent back to this course page. Keep this page open.<div class="row" style="margin-top:10px"><button class="btn" id="openWin">Open in a new window</button></div></div>'
+          (IN_FRAME && blocked ? '<div class="note r" style="margin-top:10px"><b>This page is blocking the microphone inside its frame.</b> Open the practice in its own window: the mic works there' + (window.SCORM.available ? ', and your full-mock score is still sent back to this course page. Keep this page open.' : '.') + '<div class="row" style="margin-top:10px"><button class="btn" id="openWin">Open in a new window</button></div><div class="small" style="margin-top:8px;opacity:.8">Course owner: add <code>allow="microphone; autoplay"</code> to the iframe tag that shows this page.</div></div>'
             : '<div class="note r" style="margin-top:10px">Microphone permission was denied. Click the lock or camera icon in the address bar, set <b>Microphone → Allow</b>, then reload the page.</div>');
         if ($("#openWin")) $("#openWin").onclick = openWindow;
       }

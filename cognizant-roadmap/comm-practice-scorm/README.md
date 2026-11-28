@@ -23,3 +23,12 @@ Independent practice platform, not an official Cognizant test.
 
 ## Files
 index.html · app.js (logic) · data.js (questions) · scorm.js (LMS reporting) · style.css · fonts/ · imsmanifest.xml
+
+## Iframe version (mic inside the page)
+Graphy's SCORM player iframe doesn't allow the microphone, so inside SCORM the app shows "Open in a new window".
+For the mic to work inside the page, use the single-file version: `comm-practice/index.html` (repo root).
+Build it again after edits with `python build_single.py`. Host it on any HTTPS site and embed:
+
+    <iframe src="YOUR-HTTPS-URL/comm-practice/" allow="microphone; autoplay" style="width:100%;height:900px;border:0"></iframe>
+
+Note: the iframe version runs without SCORM, so scores stay on the student's device, not in Graphy progress.
