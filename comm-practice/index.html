@@ -169,30 +169,30 @@ window.MOCKS = [
     C: {
       title: "Grammar", minutes: 20,
       /* Mixed patterns. t = type:
-         listen_fill: voice reads the full sentence, then type the missing word
-         fill:        voice reads the sentence with "blank", then type the right word(s)
+         listen_fill: voice reads the sentence and says "blank" at the gap (never the answer), then type the missing word
+         fill:        same, plus the voice reads the hint word in brackets; type it in the correct form
          error:       voice reads a sentence with one error, then type the correct word (or the whole corrected sentence)
          mcq:         choose the option (with "say" = voice plays first)
          ans = accepted answers (case and punctuation are ignored). */
       qs: [
-        { t: "listen_fill", say: "She has been working here since 2021.", show: "She ___ been working here since 2021.", ans: ["has"], why: "'since' + present perfect continuous: has been + -ing." },
-        { t: "listen_fill", say: "The meeting was postponed till next Monday.", show: "The meeting was postponed ___ next Monday.", ans: ["till", "until"], why: "postponed till / until a time." },
-        { t: "listen_fill", say: "He is an honest man.", show: "He is ___ honest man.", ans: ["an"], why: "'honest' starts with a vowel sound → an." },
-        { t: "listen_fill", say: "Neither the manager nor the employees were present.", show: "Neither the manager nor the employees ___ present.", ans: ["were"], why: "neither…nor: the verb agrees with the nearer subject (employees)." },
-        { t: "listen_fill", say: "I look forward to meeting you soon.", show: "I look forward to ___ you soon.", ans: ["meeting"], why: "look forward to + -ing." },
-        { t: "listen_fill", say: "The report was submitted yesterday.", show: "The report ___ submitted yesterday.", ans: ["was"], why: "Past passive: was + V3." },
-        { t: "listen_fill", say: "If I were you, I would accept the offer.", show: "If I were you, I ___ accept the offer.", ans: ["would"], why: "Second conditional: would + V1." },
-        { t: "listen_fill", say: "She is good at solving puzzles.", show: "She is good ___ solving puzzles.", ans: ["at"], why: "good at." },
-        { t: "listen_fill", say: "They have already finished the project.", show: "They ___ already finished the project.", ans: ["have"], why: "'already' + present perfect: have + V3." },
-        { t: "listen_fill", say: "By the time we arrived, the train had left.", show: "By the time we arrived, the train ___ left.", ans: ["had"], why: "'by the time' + past → past perfect." },
-        { t: "fill", say: "Each of the students, blank, a laptop.", show: "Each of the students ___ a laptop. (have)", ans: ["has"], why: "'Each of' takes a singular verb." },
-        { t: "fill", say: "The children, blank, football when it started to rain.", show: "The children ___ football when it started to rain. (play)", ans: ["were playing"], why: "Action in progress, interrupted → past continuous." },
-        { t: "fill", say: "I have lived in Pune, blank, five years.", show: "I have lived in Pune ___ five years.", ans: ["for"], why: "'for' + a period of time." },
-        { t: "fill", say: "The new bridge will, blank, next year.", show: "The new bridge will ___ next year. (complete)", ans: ["be completed"], why: "Future passive: will be + V3." },
-        { t: "fill", say: "She avoided, blank, the question.", show: "She avoided ___ the question. (answer)", ans: ["answering"], why: "avoid + -ing." },
-        { t: "fill", say: "Mathematics, blank, my favourite subject.", show: "Mathematics ___ my favourite subject. (be)", ans: ["is"], why: "Subjects ending in -ics take a singular verb." },
-        { t: "fill", say: "He apologised, blank, being late.", show: "He apologised ___ being late.", ans: ["for"], why: "apologise for something." },
-        { t: "fill", say: "If it rains tomorrow, we, blank, at home.", show: "If it rains tomorrow, we ___ at home. (stay)", ans: ["will stay", "shall stay"], why: "First conditional: will + V1." },
+        { t: "listen_fill", show: "She ___ been working here since 2021.", ans: ["has"], why: "'since' + present perfect continuous: has been + -ing." },
+        { t: "listen_fill", show: "The meeting was postponed ___ next Monday.", ans: ["till", "until"], why: "postponed till / until a time." },
+        { t: "listen_fill", show: "He is ___ honest man.", ans: ["an"], why: "'honest' starts with a vowel sound → an." },
+        { t: "listen_fill", show: "Neither the manager nor the employees ___ present.", ans: ["were"], why: "neither…nor: the verb agrees with the nearer subject (employees)." },
+        { t: "listen_fill", show: "I look forward to ___ you soon.", ans: ["meeting"], why: "look forward to + -ing." },
+        { t: "listen_fill", show: "The report ___ submitted yesterday.", ans: ["was"], why: "Past passive: was + V3." },
+        { t: "listen_fill", show: "If I were you, I ___ accept the offer.", ans: ["would"], why: "Second conditional: would + V1." },
+        { t: "listen_fill", show: "She is good ___ solving puzzles.", ans: ["at"], why: "good at." },
+        { t: "listen_fill", show: "They ___ already finished the project.", ans: ["have"], why: "'already' + present perfect: have + V3." },
+        { t: "listen_fill", show: "By the time we arrived, the train ___ left.", ans: ["had"], why: "'by the time' + past → past perfect." },
+        { t: "fill", show: "Each of the students ___ a laptop. (have)", ans: ["has"], why: "'Each of' takes a singular verb." },
+        { t: "fill", show: "The children ___ football when it started to rain. (play)", ans: ["were playing"], why: "Action in progress, interrupted → past continuous." },
+        { t: "fill", show: "I have lived in Pune ___ five years.", ans: ["for"], why: "'for' + a period of time." },
+        { t: "fill", show: "The new bridge will ___ next year. (complete)", ans: ["be completed"], why: "Future passive: will be + V3." },
+        { t: "fill", show: "She avoided ___ the question. (answer)", ans: ["answering"], why: "avoid + -ing." },
+        { t: "fill", show: "Mathematics ___ my favourite subject. (be)", ans: ["is"], why: "Subjects ending in -ics take a singular verb." },
+        { t: "fill", show: "He apologised ___ being late.", ans: ["for"], why: "apologise for something." },
+        { t: "fill", show: "If it rains tomorrow, we ___ at home. (stay)", ans: ["will stay", "shall stay"], why: "First conditional: will + V1." },
         { t: "error", say: "She don't like coffee.", show: "She don't like coffee.", ans: ["doesn't", "does not", "she doesn't like coffee", "she does not like coffee"], why: "Third person singular: she doesn't." },
         { t: "error", say: "One of my friends live in Delhi.", show: "One of my friends live in Delhi.", ans: ["lives", "one of my friends lives in delhi"], why: "'One of' takes a singular verb: lives." },
         { t: "error", say: "I have seen him yesterday.", show: "I have seen him yesterday.", ans: ["saw", "i saw him yesterday"], why: "A finished past time (yesterday) needs the simple past." },
@@ -715,7 +715,7 @@ window.MOCKS = [
 
   /* ---------------------------------------------------------------- Section C */
   var CTYPE = {
-    listen_fill: ["Listen and fill", "Listen to the sentence, then type the missing word."],
+    listen_fill: ["Listen and fill", "Listen to the sentence (the gap is read as \"blank\"), then type the missing word."],
     fill: ["Fill in the blank", "Type the correct word(s) for the blank. Use the word in brackets in its correct form."],
     error: ["Spot and correct the error", "This sentence has one error. Type the correct word, or the whole corrected sentence."],
     mcq: ["Choose the option", "Choose the correct option."]
@@ -727,13 +727,22 @@ window.MOCKS = [
     return q.ans.some(function (x) { return normAns(x) === normAns(a); });
   }
   function rightText(q) { return q.t === "mcq" ? q.opts[q.right] : q.ans[0]; }
+  /* What the voice reads. Gaps are always read as "blank", so the audio never gives the answer away. */
+  function audioText(q) {
+    if (q.t === "listen_fill" || q.t === "fill") {
+      var hint = (q.show.match(/\(([^)]+)\)\s*$/) || [])[1];
+      var sent = q.show.replace(/\s*\([^)]+\)\s*$/, "").replace(/\s*_{2,}\s*/g, ", blank, ");
+      return sent + (hint ? " Use the word: " + hint + "." : "");
+    }
+    return q.say || "";
+  }
   function runC(practice) {
     var qs = st.mock.sections.C.qs, ans = new Array(qs.length).fill(null), heard = new Array(qs.length).fill(0), checked = new Array(qs.length).fill(false), cur = 0, busy = false;
     return new Promise(function (resolve) {
       var finished = false;
       function finish() {
         if (finished) return; finished = true; try { speechSynthesis.cancel(); } catch (e) {}
-        resolve(qs.map(function (q, i) { return { q: q.show, say: q.say, type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
+        resolve(qs.map(function (q, i) { return { q: q.show, say: audioText(q), type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
       }
       st.finishC = finish;
       function head() {
@@ -741,11 +750,11 @@ window.MOCKS = [
       }
       async function play(i) {
         var q = qs[i]; heard[i]++;
-        if (st.ttsOK) { try { await speak(q.say); } catch (e) {} }
+        if (st.ttsOK) { try { await speak(audioText(q)); } catch (e) {} }
       }
       async function open(i) {
         cur = i; var q = qs[i];
-        if (q.say && !heard[i] && !finished) {
+        if (audioText(q) && !heard[i] && !finished) {
           busy = true;
           app.innerHTML = head() + '<div class="card stage"><div class="kind"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + CTYPE[q.t][0] + '</span> <span class="count">· Question ' + (i + 1) + " of " + qs.length + '</span></div><div class="phase play">Listen carefully</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="muted small">The question appears on screen after the audio.</div></div>';
           await play(i);
@@ -756,7 +765,7 @@ window.MOCKS = [
       }
       function render() {
         var q = qs[cur], ty = CTYPE[q.t], done = practice && checked[cur];
-        var maxPlays = practice ? 99 : 2, canReplay = q.say && heard[cur] < maxPlays;
+        var maxPlays = practice ? 99 : 2, hasAudio = !!audioText(q), canReplay = hasAudio && heard[cur] < maxPlays;
         var body;
         if (q.t === "mcq") {
           body = q.opts.map(function (o, i) {
@@ -766,9 +775,9 @@ window.MOCKS = [
         } else {
           body = '<input id="typed" class="typed' + (done ? (isRight(q, ans[cur]) ? " right" : " wrong") : "") + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (q.t === "error" ? "Type the correct word or sentence" : "Type your answer") + '" value="' + esc(ans[cur] || "") + '"' + (done ? " disabled" : "") + ">";
         }
-        var fb = done ? '<div class="note ' + (isRight(q, ans[cur]) ? "g" : "r") + '">' + (isRight(q, ans[cur]) ? "Correct. " : "Correct answer: <b>" + esc(rightText(q)) + "</b>. ") + esc(q.why) + (q.say ? '<div class="small" style="margin-top:4px">Audio: <i>' + esc(q.say) + "</i></div>" : "") + "</div>" : "";
+        var fb = done ? '<div class="note ' + (isRight(q, ans[cur]) ? "g" : "r") + '">' + (isRight(q, ans[cur]) ? "Correct. " : "Correct answer: <b>" + esc(rightText(q)) + "</b>. ") + esc(q.why) + (hasAudio ? '<div class="small" style="margin-top:4px">Audio: <i>' + esc(audioText(q)) + "</i></div>" : "") + "</div>" : "";
         app.innerHTML = head() + '<div class="card"><div class="kind" style="margin-bottom:6px"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + ty[0] + '</span> <span class="count">· Question ' + (cur + 1) + " of " + qs.length + "</span></div>" +
-          '<div class="small muted" style="margin-bottom:10px">' + (q.t === "mcq" && q.say ? "Listen, then choose the correct option." : ty[1]) + (q.say ? (canReplay ? ' <button class="btn ghost" id="replay" style="padding:5px 10px;margin-left:6px">🔊 Play again</button>' : ' <span class="small">(audio played)</span>') : "") + "</div>" +
+          '<div class="small muted" style="margin-bottom:10px">' + (q.t === "mcq" && q.say ? "Listen, then choose the correct option." : ty[1]) + (hasAudio ? (canReplay ? ' <button class="btn ghost" id="replay" style="padding:5px 10px;margin-left:6px">🔊 Play again</button>' : ' <span class="small">(audio played)</span>') : "") + "</div>" +
           '<div class="q">' + esc(q.show) + "</div>" + body + fb +
           '<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="prev" ' + (cur ? "" : "disabled") + '>Previous</button><div class="row">' +
           (practice && !done && q.t !== "mcq" ? '<button class="btn" id="chk">Check</button>' : "") + (cur < qs.length - 1 ? '<button class="btn" id="nxt">Next</button>' : "") + '<button class="btn o" id="sub">Submit section</button></div></div>' +
@@ -919,7 +928,7 @@ window.MOCKS = [
   }
 
   /* ---------------------------------------------------------------- start */
-  window.CCL = { st: st, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
+  window.CCL = { st: st, audioText: audioText, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
   home();
 })();
 </script>

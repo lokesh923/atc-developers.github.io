@@ -48,30 +48,30 @@ window.MOCKS = [
     C: {
       title: "Grammar", minutes: 20,
       /* Mixed patterns. t = type:
-         listen_fill: voice reads the full sentence, then type the missing word
-         fill:        voice reads the sentence with "blank", then type the right word(s)
+         listen_fill: voice reads the sentence and says "blank" at the gap (never the answer), then type the missing word
+         fill:        same, plus the voice reads the hint word in brackets; type it in the correct form
          error:       voice reads a sentence with one error, then type the correct word (or the whole corrected sentence)
          mcq:         choose the option (with "say" = voice plays first)
          ans = accepted answers (case and punctuation are ignored). */
       qs: [
-        { t: "listen_fill", say: "She has been working here since 2021.", show: "She ___ been working here since 2021.", ans: ["has"], why: "'since' + present perfect continuous: has been + -ing." },
-        { t: "listen_fill", say: "The meeting was postponed till next Monday.", show: "The meeting was postponed ___ next Monday.", ans: ["till", "until"], why: "postponed till / until a time." },
-        { t: "listen_fill", say: "He is an honest man.", show: "He is ___ honest man.", ans: ["an"], why: "'honest' starts with a vowel sound → an." },
-        { t: "listen_fill", say: "Neither the manager nor the employees were present.", show: "Neither the manager nor the employees ___ present.", ans: ["were"], why: "neither…nor: the verb agrees with the nearer subject (employees)." },
-        { t: "listen_fill", say: "I look forward to meeting you soon.", show: "I look forward to ___ you soon.", ans: ["meeting"], why: "look forward to + -ing." },
-        { t: "listen_fill", say: "The report was submitted yesterday.", show: "The report ___ submitted yesterday.", ans: ["was"], why: "Past passive: was + V3." },
-        { t: "listen_fill", say: "If I were you, I would accept the offer.", show: "If I were you, I ___ accept the offer.", ans: ["would"], why: "Second conditional: would + V1." },
-        { t: "listen_fill", say: "She is good at solving puzzles.", show: "She is good ___ solving puzzles.", ans: ["at"], why: "good at." },
-        { t: "listen_fill", say: "They have already finished the project.", show: "They ___ already finished the project.", ans: ["have"], why: "'already' + present perfect: have + V3." },
-        { t: "listen_fill", say: "By the time we arrived, the train had left.", show: "By the time we arrived, the train ___ left.", ans: ["had"], why: "'by the time' + past → past perfect." },
-        { t: "fill", say: "Each of the students, blank, a laptop.", show: "Each of the students ___ a laptop. (have)", ans: ["has"], why: "'Each of' takes a singular verb." },
-        { t: "fill", say: "The children, blank, football when it started to rain.", show: "The children ___ football when it started to rain. (play)", ans: ["were playing"], why: "Action in progress, interrupted → past continuous." },
-        { t: "fill", say: "I have lived in Pune, blank, five years.", show: "I have lived in Pune ___ five years.", ans: ["for"], why: "'for' + a period of time." },
-        { t: "fill", say: "The new bridge will, blank, next year.", show: "The new bridge will ___ next year. (complete)", ans: ["be completed"], why: "Future passive: will be + V3." },
-        { t: "fill", say: "She avoided, blank, the question.", show: "She avoided ___ the question. (answer)", ans: ["answering"], why: "avoid + -ing." },
-        { t: "fill", say: "Mathematics, blank, my favourite subject.", show: "Mathematics ___ my favourite subject. (be)", ans: ["is"], why: "Subjects ending in -ics take a singular verb." },
-        { t: "fill", say: "He apologised, blank, being late.", show: "He apologised ___ being late.", ans: ["for"], why: "apologise for something." },
-        { t: "fill", say: "If it rains tomorrow, we, blank, at home.", show: "If it rains tomorrow, we ___ at home. (stay)", ans: ["will stay", "shall stay"], why: "First conditional: will + V1." },
+        { t: "listen_fill", show: "She ___ been working here since 2021.", ans: ["has"], why: "'since' + present perfect continuous: has been + -ing." },
+        { t: "listen_fill", show: "The meeting was postponed ___ next Monday.", ans: ["till", "until"], why: "postponed till / until a time." },
+        { t: "listen_fill", show: "He is ___ honest man.", ans: ["an"], why: "'honest' starts with a vowel sound → an." },
+        { t: "listen_fill", show: "Neither the manager nor the employees ___ present.", ans: ["were"], why: "neither…nor: the verb agrees with the nearer subject (employees)." },
+        { t: "listen_fill", show: "I look forward to ___ you soon.", ans: ["meeting"], why: "look forward to + -ing." },
+        { t: "listen_fill", show: "The report ___ submitted yesterday.", ans: ["was"], why: "Past passive: was + V3." },
+        { t: "listen_fill", show: "If I were you, I ___ accept the offer.", ans: ["would"], why: "Second conditional: would + V1." },
+        { t: "listen_fill", show: "She is good ___ solving puzzles.", ans: ["at"], why: "good at." },
+        { t: "listen_fill", show: "They ___ already finished the project.", ans: ["have"], why: "'already' + present perfect: have + V3." },
+        { t: "listen_fill", show: "By the time we arrived, the train ___ left.", ans: ["had"], why: "'by the time' + past → past perfect." },
+        { t: "fill", show: "Each of the students ___ a laptop. (have)", ans: ["has"], why: "'Each of' takes a singular verb." },
+        { t: "fill", show: "The children ___ football when it started to rain. (play)", ans: ["were playing"], why: "Action in progress, interrupted → past continuous." },
+        { t: "fill", show: "I have lived in Pune ___ five years.", ans: ["for"], why: "'for' + a period of time." },
+        { t: "fill", show: "The new bridge will ___ next year. (complete)", ans: ["be completed"], why: "Future passive: will be + V3." },
+        { t: "fill", show: "She avoided ___ the question. (answer)", ans: ["answering"], why: "avoid + -ing." },
+        { t: "fill", show: "Mathematics ___ my favourite subject. (be)", ans: ["is"], why: "Subjects ending in -ics take a singular verb." },
+        { t: "fill", show: "He apologised ___ being late.", ans: ["for"], why: "apologise for something." },
+        { t: "fill", show: "If it rains tomorrow, we ___ at home. (stay)", ans: ["will stay", "shall stay"], why: "First conditional: will + V1." },
         { t: "error", say: "She don't like coffee.", show: "She don't like coffee.", ans: ["doesn't", "does not", "she doesn't like coffee", "she does not like coffee"], why: "Third person singular: she doesn't." },
         { t: "error", say: "One of my friends live in Delhi.", show: "One of my friends live in Delhi.", ans: ["lives", "one of my friends lives in delhi"], why: "'One of' takes a singular verb: lives." },
         { t: "error", say: "I have seen him yesterday.", show: "I have seen him yesterday.", ans: ["saw", "i saw him yesterday"], why: "A finished past time (yesterday) needs the simple past." },

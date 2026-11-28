@@ -406,7 +406,7 @@
 
   /* ---------------------------------------------------------------- Section C */
   var CTYPE = {
-    listen_fill: ["Listen and fill", "Listen to the sentence, then type the missing word."],
+    listen_fill: ["Listen and fill", "Listen to the sentence (the gap is read as \"blank\"), then type the missing word."],
     fill: ["Fill in the blank", "Type the correct word(s) for the blank. Use the word in brackets in its correct form."],
     error: ["Spot and correct the error", "This sentence has one error. Type the correct word, or the whole corrected sentence."],
     mcq: ["Choose the option", "Choose the correct option."]
@@ -418,13 +418,22 @@
     return q.ans.some(function (x) { return normAns(x) === normAns(a); });
   }
   function rightText(q) { return q.t === "mcq" ? q.opts[q.right] : q.ans[0]; }
+  /* What the voice reads. Gaps are always read as "blank", so the audio never gives the answer away. */
+  function audioText(q) {
+    if (q.t === "listen_fill" || q.t === "fill") {
+      var hint = (q.show.match(/\(([^)]+)\)\s*$/) || [])[1];
+      var sent = q.show.replace(/\s*\([^)]+\)\s*$/, "").replace(/\s*_{2,}\s*/g, ", blank, ");
+      return sent + (hint ? " Use the word: " + hint + "." : "");
+    }
+    return q.say || "";
+  }
   function runC(practice) {
     var qs = st.mock.sections.C.qs, ans = new Array(qs.length).fill(null), heard = new Array(qs.length).fill(0), checked = new Array(qs.length).fill(false), cur = 0, busy = false;
     return new Promise(function (resolve) {
       var finished = false;
       function finish() {
         if (finished) return; finished = true; try { speechSynthesis.cancel(); } catch (e) {}
-        resolve(qs.map(function (q, i) { return { q: q.show, say: q.say, type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
+        resolve(qs.map(function (q, i) { return { q: q.show, say: audioText(q), type: q.t, opts: q.opts, right: q.right, pick: ans[i], rightText: rightText(q), why: q.why, ok: isRight(q, ans[i]) }; }));
       }
       st.finishC = finish;
       function head() {
@@ -432,11 +441,11 @@
       }
       async function play(i) {
         var q = qs[i]; heard[i]++;
-        if (st.ttsOK) { try { await speak(q.say); } catch (e) {} }
+        if (st.ttsOK) { try { await speak(audioText(q)); } catch (e) {} }
       }
       async function open(i) {
         cur = i; var q = qs[i];
-        if (q.say && !heard[i] && !finished) {
+        if (audioText(q) && !heard[i] && !finished) {
           busy = true;
           app.innerHTML = head() + '<div class="card stage"><div class="kind"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + CTYPE[q.t][0] + '</span> <span class="count">· Question ' + (i + 1) + " of " + qs.length + '</span></div><div class="phase play">Listen carefully</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="muted small">The question appears on screen after the audio.</div></div>';
           await play(i);
@@ -447,7 +456,7 @@
       }
       function render() {
         var q = qs[cur], ty = CTYPE[q.t], done = practice && checked[cur];
-        var maxPlays = practice ? 99 : 2, canReplay = q.say && heard[cur] < maxPlays;
+        var maxPlays = practice ? 99 : 2, hasAudio = !!audioText(q), canReplay = hasAudio && heard[cur] < maxPlays;
         var body;
         if (q.t === "mcq") {
           body = q.opts.map(function (o, i) {
@@ -457,9 +466,9 @@
         } else {
           body = '<input id="typed" class="typed' + (done ? (isRight(q, ans[cur]) ? " right" : " wrong") : "") + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (q.t === "error" ? "Type the correct word or sentence" : "Type your answer") + '" value="' + esc(ans[cur] || "") + '"' + (done ? " disabled" : "") + ">";
         }
-        var fb = done ? '<div class="note ' + (isRight(q, ans[cur]) ? "g" : "r") + '">' + (isRight(q, ans[cur]) ? "Correct. " : "Correct answer: <b>" + esc(rightText(q)) + "</b>. ") + esc(q.why) + (q.say ? '<div class="small" style="margin-top:4px">Audio: <i>' + esc(q.say) + "</i></div>" : "") + "</div>" : "";
+        var fb = done ? '<div class="note ' + (isRight(q, ans[cur]) ? "g" : "r") + '">' + (isRight(q, ans[cur]) ? "Correct. " : "Correct answer: <b>" + esc(rightText(q)) + "</b>. ") + esc(q.why) + (hasAudio ? '<div class="small" style="margin-top:4px">Audio: <i>' + esc(audioText(q)) + "</i></div>" : "") + "</div>" : "";
         app.innerHTML = head() + '<div class="card"><div class="kind" style="margin-bottom:6px"><span class="mono" style="color:var(--c)">Section C · Grammar · ' + ty[0] + '</span> <span class="count">· Question ' + (cur + 1) + " of " + qs.length + "</span></div>" +
-          '<div class="small muted" style="margin-bottom:10px">' + (q.t === "mcq" && q.say ? "Listen, then choose the correct option." : ty[1]) + (q.say ? (canReplay ? ' <button class="btn ghost" id="replay" style="padding:5px 10px;margin-left:6px">🔊 Play again</button>' : ' <span class="small">(audio played)</span>') : "") + "</div>" +
+          '<div class="small muted" style="margin-bottom:10px">' + (q.t === "mcq" && q.say ? "Listen, then choose the correct option." : ty[1]) + (hasAudio ? (canReplay ? ' <button class="btn ghost" id="replay" style="padding:5px 10px;margin-left:6px">🔊 Play again</button>' : ' <span class="small">(audio played)</span>') : "") + "</div>" +
           '<div class="q">' + esc(q.show) + "</div>" + body + fb +
           '<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="prev" ' + (cur ? "" : "disabled") + '>Previous</button><div class="row">' +
           (practice && !done && q.t !== "mcq" ? '<button class="btn" id="chk">Check</button>' : "") + (cur < qs.length - 1 ? '<button class="btn" id="nxt">Next</button>' : "") + '<button class="btn o" id="sub">Submit section</button></div></div>' +
@@ -610,6 +619,6 @@
   }
 
   /* ---------------------------------------------------------------- start */
-  window.CCL = { st: st, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
+  window.CCL = { st: st, audioText: audioText, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
   home();
 })();
