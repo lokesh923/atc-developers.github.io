@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Assessment – Live Practice</title>
+<style>
+:root{--bg:#f4f6f9;--ink:#1d2433;--mut:#5d6778;--line:#dfe3ea;--brand:#1a56db;--brand2:#0e3a9c;--ok:#0f9d58;--bad:#d93025;--warn:#e37400;--head:#16213e;--side:#123a7a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.55 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;cursor:pointer}
+.top{position:fixed;top:0;left:0;right:0;height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:16px;z-index:20;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.top h1{margin:0;font-size:20px;color:var(--brand2);font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.top .sp{flex:1}
+.top .meta{font-size:12px;color:var(--mut);text-align:right;line-height:1.3}
+.clock{display:flex;align-items:flex-start;gap:6px;color:var(--brand2);font:700 30px/1 "Segoe UI",Arial;min-width:118px;justify-content:flex-end}
+.clock .u{display:flex;flex-direction:column;align-items:center}
+.clock small{font:400 11px/1.4 Arial;color:var(--mut)}
+.clock.low{color:var(--bad)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:5px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b7c0ce}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand2)}
+.btn.red{color:var(--bad);border-color:#f0b6b1}
+.wrap{display:flex;padding-top:64px;min-height:100%}
+.side{width:200px;flex:none;background:var(--side);color:#fff;padding:16px 14px;position:fixed;top:64px;bottom:0;left:0;overflow-y:auto}
+.side h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{height:30px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:4px;font-size:12.5px;font-weight:600;padding:0}
+.grid button.ans{background:#2ecc71;border-color:#2ecc71;color:#08331b}
+.grid button.mk{box-shadow:inset 0 -3px 0 #ffb300}
+.grid button.right{background:#2ecc71;border-color:#2ecc71;color:#08331b}.grid button.wrong{background:#ff6b6b;border-color:#ff6b6b;color:#3d0a0a}
+.legend{font-size:12px;margin-top:12px;line-height:1.9;opacity:.9}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.side .count{margin-top:12px;font-size:13px}
+.content{flex:1;margin-left:200px;padding:18px 34px 120px;max-width:1180px}
+.q{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.qt{display:flex;gap:10px}
+.qt .n{font-weight:700;white-space:nowrap}
+.qt .tx{flex:1}
+.mark{border:0;background:none;color:var(--mut);font-size:12.5px;white-space:nowrap}.mark.on{color:var(--warn);font-weight:600}
+.fig{margin:14px 0 4px 44px;overflow-x:auto}
+.ops{display:flex;gap:16px;margin:14px 0 0 0}
+.ops .l{font-weight:700;width:38px;flex:none;padding-top:6px}
+.ops ol{list-style:none;margin:0;padding:0;flex:1}
+.ops li{margin:2px 0}
+.ops label{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:6px;cursor:pointer;width:fit-content;max-width:100%}
+.ops label:hover{background:#f2f6fd}
+.ops .k{width:20px;color:var(--mut)}
+.ops input{width:17px;height:17px;margin:0;accent-color:var(--brand);flex:none}
+.ops label.sel{background:#eaf1ff}
+.ops label.right{background:#e3f6ea;outline:1px solid #8fd4a8}.ops label.wrong{background:#fdeaea;outline:1px solid #f1a9a3}
+.exp{margin:12px 0 0 54px;background:#f6f9ff;border:1px solid #d6e2fb;border-radius:8px;padding:10px 14px;font-size:14px}
+.exp b{color:var(--brand2)}
+.exp .nt{color:#8a5a00;margin-top:6px;font-size:13px}
+.chk{margin:10px 0 0 54px;display:flex;gap:10px;align-items:center}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#eef2fb;color:var(--brand2);font-weight:600;margin-left:6px;white-space:nowrap}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px;flex-wrap:wrap}
+.filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px;padding:12px 14px;background:#f6f8fb;border:1px solid var(--line);border-radius:8px}
+.filter select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:5px}
+table.dt{border-collapse:collapse;font-size:13.5px}
+table.dt th,table.dt td{border:1px solid #444;padding:4px 14px;text-align:center}
+table.dt th{background:#f1f1f1}
+.ov{position:fixed;inset:0;background:rgba(14,22,40,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov[hidden]{display:none}
+.card{background:#fff;border-radius:10px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.card h1{margin:0 0 4px;font-size:22px}.card h2{font-size:16px;margin:18px 0 8px}
+.card .sub{color:var(--mut);margin-bottom:14px}
+.big{font-size:38px;font-weight:700;color:var(--brand2)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.bars div{display:flex;align-items:center;gap:10px;font-size:13px;margin:5px 0}
+.bars .nm{width:190px;flex:none}.bars .tr{flex:1;height:10px;background:#eef1f6;border-radius:5px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--brand)}
+.bars .v{width:56px;text-align:right;color:var(--mut)}
+.land{position:fixed;inset:0;z-index:40;overflow-y:auto;background:linear-gradient(160deg,#16213e 0%,#1a3a7a 55%,#eef2f8 55.1%)}
+.land[hidden]{display:none}
+.lwrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.lwrap[hidden]{display:none}
+.hero{max-width:860px;width:100%;background:#fff;border-radius:14px;padding:38px 36px;box-shadow:0 16px 50px rgba(0,0,0,.25);text-align:center}
+.hero .kick{display:inline-block;background:#eef2fb;color:var(--brand2);font-weight:700;font-size:12px;letter-spacing:.6px;padding:4px 12px;border-radius:20px;text-transform:uppercase}
+.hero h1{font-size:32px;line-height:1.2;margin:14px 0 10px;color:var(--head)}
+.hero p{color:var(--mut);font-size:15.5px;max-width:640px;margin:0 auto 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 16px}
+.stats div,.clus div{border:1px solid var(--line);border-radius:10px;padding:14px 8px;display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:24px;color:var(--brand)}.stats span,.clus span{font-size:12.5px;color:var(--mut)}
+.clus{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.clus div{background:#f6f8fb}.clus b{font-size:14px}
+.big2{padding:12px 30px;font-size:15px}
+.fmt{max-width:820px;max-height:none}
+.ft{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
+.ft th{width:34%;text-align:left;background:#f3f6fb;padding:9px 12px;border:1px solid var(--line);color:var(--head)}
+.ft td{padding:9px 12px;border:1px solid var(--line)}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.mode{border:1.5px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+.mode:hover,.mode.sel{border-color:var(--brand);background:#f5f8ff}
+.mode b{display:block;font-size:14.5px;margin-bottom:3px}.mode span{color:var(--mut);font-size:12.5px}
+.rules{margin:0;padding-left:18px}.rules li{margin:3px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.note{font-size:12.5px;color:var(--mut)}
+#navBtn{display:none}
+@media (max-width:860px){
+ .side{transform:translateX(-100%);transition:transform .2s;z-index:30;width:230px}
+ .side.open{transform:none}
+ .content{margin-left:0;padding:14px 16px 110px}
+ #navBtn{display:inline-block}
+ .top{padding:0 12px;gap:10px}.top h1{font-size:16px}.top .meta{display:none}.clock{font-size:24px;min-width:0}
+ .fig{margin-left:0}.exp,.chk{margin-left:0}.ops{gap:8px}
+ .modes,.kpi{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.clus{grid-template-columns:1fr}.hero{padding:26px 18px}.hero h1{font-size:24px}.card{padding:20px 16px}.bars .nm{width:120px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="btn" id="navBtn" title="Questions">☰</button>
+  <h1 id="ttl">Quant Assessment</h1>
+  <div class="sp"></div>
+  <div class="meta" id="meta">30 questions, 1 mark each</div>
+  <div class="clock" id="clock"><div class="u"><span id="cm">30</span><small>min</small></div><span>:</span><div class="u"><span id="cs">00</span><small>sec</small></div></div>
+</div>
+<div class="wrap">
+  <aside class="side" id="side">
+    <h4>Questions</h4>
+    <div class="grid" id="grid"></div>
+    <div class="count" id="count"></div>
+    <div class="legend"><i style="background:#2ecc71"></i>Answered<br><i style="border:1px solid rgba(255,255,255,.5)"></i>Not answered<br><i style="background:transparent;box-shadow:inset 0 -3px 0 #ffb300;border:1px solid rgba(255,255,255,.5)"></i>Marked for review</div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="btnSideSubmit" style="width:100%">Submit Test</button></div>
+  </aside>
+  <main class="content" id="content"></main>
+</div>
+
+<div class="land" id="ovStart">
+  <div class="lwrap" id="stepIntro">
+    <div class="hero">
+      <div class="kick">GenC · GenC Pro · GenC Next · 2026–2027</div>
+      <h1>Attend Cognizant Actual Quant Questions</h1>
+      <p>Previous-year quantitative aptitude questions asked in Cognizant assessments, in the same exam layout: 30 questions on one page, one common timer and charts, tables and graphs exactly as they appear in the test.</p>
+      <div class="stats">
+        <div><b id="statQ">69</b><span>Actual quant questions</span></div>
+        <div><b>30 Q</b><span>Questions per test</span></div>
+        <div><b>30 min</b><span>Test duration</span></div>
+        <div><b>1 mark</b><span>Each, no negative marking</span></div>
+      </div>
+      <div class="clus">
+        <div><b>Image-based questions</b><span>Pie charts, line graphs, bar graphs, tables</span></div>
+        <div><b>Full solutions</b><span>Step-by-step answer for every question</span></div>
+        <div><b>All clusters</b><span>Common for Java, Python and C#</span></div>
+      </div>
+      <button class="btn pri big2" id="btnNext">View Test Format →</button>
+    </div>
+  </div>
+  <div class="lwrap" id="stepFormat" hidden>
+    <div class="card fmt">
+      <h1>Test Format</h1>
+      <div class="sub">Read the format carefully before you start.</div>
+      <table class="ft">
+        <tr><th>Section</th><td>Quantitative Aptitude</td></tr>
+        <tr><th>Number of questions</th><td>30 multiple-choice questions (4 options each)</td></tr>
+        <tr><th>Duration</th><td>30 minutes for all 30 questions (one common timer)</td></tr>
+        <tr><th>Marking</th><td>1 mark for each correct answer. No negative marking, so attempt every question.</td></tr>
+        <tr><th>Question types</th><td>Arithmetic, algebra, geometry, probability, permutation & combination and data interpretation (charts, graphs and tables)</td></tr>
+        <tr><th>Navigation</th><td>All questions are on one page. Scroll, or jump with the question numbers on the left. You can change an answer any time.</td></tr>
+        <tr><th>Submission</th><td>The test is submitted automatically when the timer reaches 00 : 00.</td></tr>
+      </table>
+      <h2>Choose a test</h2>
+      <div class="modes">
+        <button class="mode sel" data-m="p1"><b>Paper 1 · Latest</b><span>The latest actual paper, all 30 questions in exam order.</span></button>
+        <button class="mode" data-m="p2"><b>Paper 2 · Previous</b><span>30 questions from earlier papers.</span></button>
+        <button class="mode" data-m="rnd"><b>Random Mock</b><span>30 random questions from the full bank. New set every time.</span></button>
+        <button class="mode" data-m="practice"><b>Practice Mode</b><span>All questions, no timer. Check each answer with its solution.</span></button>
+      </div>
+      <h2>Instructions</h2>
+      <ul class="rules">
+        <li>Select one option for each question. Your answers are saved as you click.</li>
+        <li>Use <b>Mark for review</b> to come back to a question later.</li>
+        <li>Keep a pen and paper ready for rough work. Calculators are not allowed in the real test.</li>
+        <li>Click <b>Submit Test</b> when you are done. You will see your score, topic-wise accuracy and the solution of every question.</li>
+      </ul>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="btnBack">← Back</button><span class="note" id="startNote"></span><button class="btn pri" id="btnStart" style="padding:10px 26px">Start Test</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovEnd" hidden>
+  <div class="card">
+    <h1>Test Submitted</h1>
+    <div class="sub" id="endSub"></div>
+    <div class="big" id="endScore"></div>
+    <div class="kpi" id="kpi"></div>
+    <h2>Topic-wise accuracy</h2>
+    <div class="bars" id="topicBars"></div>
+    <div class="row" style="margin-top:18px"><button class="btn pri" id="btnReview">Review answers & solutions</button><button class="btn" id="btnAgain">Take another test</button></div>
+  </div>
+</div>
+
+<script>
+/*BANK*/
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = new URLSearchParams(location.search);
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("qnt_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("qnt_" + k, JSON.stringify(v)); }catch(e){} }
+};
+const LETTERS = "ABCD";
+const S = {mode:"p1", list:[], ans:{}, mark:{}, start:0, limit:0, tid:0, done:false, review:false};
+
+/* ----------------------------------------------------------- figures (drawn as SVG / HTML) */
+function pie(title, data, x0){
+  const cx = x0 + 120, cy = 150, r = 95; let a = -90, s = "";
+  const fills = ["url(#pA)", "url(#pB)", "url(#pC)", "url(#pD)", "url(#pE)"];
+  data.forEach(([lab, v], i) => {
+    const a1 = a, a2 = a + v * 3.6; a = a2;
+    const p = t => [cx + r * Math.cos(t * Math.PI / 180), cy + r * Math.sin(t * Math.PI / 180)];
+    const [x1, y1] = p(a1), [x2, y2] = p(a2);
+    s += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${fills[i]}" stroke="#222" stroke-width="1.2"/>`;
+    const m = (a1 + a2) / 2, [lx, ly] = [cx + (r + 34) * Math.cos(m * Math.PI / 180), cy + (r + 30) * Math.sin(m * Math.PI / 180)];
+    s += `<rect x="${(lx - 19).toFixed(1)}" y="${(ly - 16).toFixed(1)}" width="38" height="31" fill="#fff" stroke="#999"/><text x="${lx.toFixed(1)}" y="${(ly - 3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700">${lab}</text><text x="${lx.toFixed(1)}" y="${(ly + 11).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700">${v}%</text>`;
+  });
+  return `<text x="${cx}" y="22" text-anchor="middle" font-size="15" font-weight="700">${title}</text>` + s;
+}
+const PATTERNS = `<defs>
+<pattern id="pA" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#3a3a3a"/><path d="M0 6 L6 0" stroke="#888" stroke-width="1"/></pattern>
+<pattern id="pB" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><circle cx="3" cy="3" r="1" fill="#555"/></pattern>
+<pattern id="pC" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#111"/><circle cx="2" cy="2" r=".7" fill="#777"/></pattern>
+<pattern id="pD" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 3 L6 3" stroke="#555" stroke-width="1"/></pattern>
+<pattern id="pE" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fff"/><path d="M0 0 L7 0 M0 0 L0 7" stroke="#333" stroke-width="1"/></pattern></defs>`;
+const FIG = {
+  pies: () => `<svg viewBox="0 0 560 290" width="560" style="max-width:100%">${PATTERNS}${pie("Employees", [["P", 24], ["Q", 15], ["R", 16], ["S", 25], ["T", 20]], 10)}${pie("Men", [["P", 25], ["Q", 15], ["R", 20], ["S", 30], ["T", 10]], 290)}</svg>`,
+  line: () => {
+    const yrs = [2015, 2016, 2017, 2018, 2019], sales = [100, 125, 120, 140, 150], prof = [20, 25, 22, 24, 27];
+    const X = i => 60 + i * 105, YS = v => 175 - (v - 100) * 1.4, YP = v => 255 - (v - 20) * 3;
+    let s = `<text x="270" y="20" text-anchor="middle" font-size="14" font-weight="700">Sales and profit percentage of a company across 5 years</text>`;
+    s += `<polyline points="${sales.map((v, i) => X(i) + "," + YS(v)).join(" ")}" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="2 4"/>`;
+    s += `<polyline points="${prof.map((v, i) => X(i) + "," + YP(v)).join(" ")}" fill="none" stroke="#111" stroke-width="3"/>`;
+    sales.forEach((v, i) => s += `<ellipse cx="${X(i)}" cy="${YS(v)}" rx="19" ry="12" fill="#fff" stroke="#777"/><text x="${X(i)}" y="${YS(v) + 4}" text-anchor="middle" font-size="11.5" font-weight="700">${v}</text>`);
+    prof.forEach((v, i) => s += `<ellipse cx="${X(i)}" cy="${YP(v)}" rx="15" ry="11" fill="#fff" stroke="#777"/><text x="${X(i)}" y="${YP(v) + 4}" text-anchor="middle" font-size="11.5" font-weight="700">${v}</text>`);
+    s += `<line x1="30" y1="290" x2="510" y2="290" stroke="#999"/>` + yrs.map((y, i) => `<text x="${X(i)}" y="308" text-anchor="middle" font-size="12" font-weight="600">${y}</text>`).join("");
+    s += `<line x1="150" y1="332" x2="185" y2="332" stroke="#333" stroke-width="2" stroke-dasharray="2 4"/><text x="192" y="336" font-size="12">Sales</text><line x1="250" y1="332" x2="285" y2="332" stroke="#111" stroke-width="3"/><text x="292" y="336" font-size="12">Profit Percentage</text>`;
+    return `<svg viewBox="0 0 540 345" width="540" style="max-width:100%">${s}</svg>`;
+  },
+  bars: () => {
+    const yrs = [2005, 2006, 2007, 2008, 2009, 2010], d = {L: [8, 10, 7, 6, 8, 10], M: [6, 12, 10, 4, 8, 6], N: [6, 7, 9, 7, 4, 8]}, col = {L: "#1f4e9c", M: "#e07b24", N: "#7f8c8d"};
+    const H = v => v * 16, base = 230; let s = `<text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700">Production of wheat (in 1000 tonnes)</text>`;
+    for (let v = 0; v <= 12; v += 2) s += `<line x1="50" x2="580" y1="${base - H(v)}" y2="${base - H(v)}" stroke="#e5e5e5"/><text x="42" y="${base - H(v) + 4}" text-anchor="end" font-size="11">${v}</text>`;
+    yrs.forEach((y, i) => { ["L", "M", "N"].forEach((k, j) => { const x = 66 + i * 87 + j * 22, v = d[k][i]; s += `<rect x="${x}" y="${base - H(v)}" width="20" height="${H(v)}" fill="${col[k]}"/><text x="${x + 10}" y="${base - H(v) - 4}" text-anchor="middle" font-size="10.5">${v}</text>`; }); s += `<text x="${66 + i * 87 + 32}" y="${base + 17}" text-anchor="middle" font-size="12" font-weight="600">${y}</text>`; });
+    s += `<line x1="50" x2="580" y1="${base}" y2="${base}" stroke="#555"/>` + ["L", "M", "N"].map((k, j) => `<rect x="${220 + j * 70}" y="262" width="12" height="12" fill="${col[k]}"/><text x="${237 + j * 70}" y="273" font-size="12">State ${k}</text>`).join("");
+    return `<svg viewBox="0 0 600 285" width="600" style="max-width:100%">${s}</svg>`;
+  },
+  table25: () => `<table class="dt"><tr><th>Class</th><th>Number of students</th><th>Percentage of students who passed</th></tr>` +
+    [[7, 240, 75], [8, 180, 60], [9, 200, 70], [10, 160, 50], [11, 225, 60], [12, 300, 80]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}%</td></tr>`).join("") + `</table>`,
+  table27: () => `<table class="dt"><tr><th>Discipline</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>` +
+    [["HR", 46, 49, 54, 38, 63], ["Marketing", 78, 85, 70, 66, 73], ["Operations", 34, 28, 42, 18, 24], ["Finance", 65, 75, 58, 52, 48], ["Others", 62, 77, 55, 88, 74]].map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("") + `</table>`
+};
+
+/* ----------------------------------------------------------- render */
+function render(){
+  const practice = S.mode === "practice";
+  const topics = [...new Set(QBANK.map(q => q.topic))].sort();
+  let h = "";
+  if (practice) h += `<div class="filter"><b>Practice</b><span class="note">Filter:</span><select id="fSet"><option value="all">All sets</option><option>Latest</option><option>Set 1</option><option>Set 2</option></select><select id="fTopic"><option value="all">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join("")}</select><span class="note" id="fCount"></span></div>`;
+  S.list.forEach((q, i) => {
+    const n = String(i + 1).padStart(2, "0"), my = S.ans[q.id];
+    h += `<section class="q" id="q${i}" data-i="${i}"><div class="qt"><span class="n">Q ${n}.</span><div class="tx">${q.q}${practice ? `<span class="tag">${esc(q.set)} · ${esc(q.topic)}</span>` : ""}</div>${S.review ? "" : `<button class="mark${S.mark[q.id] ? " on" : ""}" data-mk="${q.id}">${S.mark[q.id] ? "★ Marked" : "☆ Mark for review"}</button>`}</div>` +
+      (q.fig ? `<div class="fig">${FIG[q.fig]()}</div>` : "") +
+      `<div class="ops"><span class="l">Ops:</span><ol>${q.o.map((o, k) => {
+        let cls = my === k ? "sel" : "";
+        if (S.review || (practice && S.checked && S.checked[q.id])) { if (k === q.a) cls = "right"; else if (my === k) cls = "wrong"; }
+        return `<li><label class="${cls}"><span class="k">${LETTERS[k]}.</span><input type="radio" name="r_${q.id}" value="${k}" ${my === k ? "checked" : ""} ${S.review ? "disabled" : ""}><span>${esc(o)}</span></label></li>`;
+      }).join("")}</ol></div>` +
+      (practice && !(S.checked && S.checked[q.id]) ? `<div class="chk"><button class="btn" data-chk="${q.id}">Check answer</button></div>` : "") +
+      ((S.review || (practice && S.checked && S.checked[q.id])) ? expHtml(q, my) : "") + `</section>`;
+  });
+  if (!practice) h += `<div class="bottom"><span class="note" id="bottomNote"></span>${S.review ? `<button class="btn pri" id="btnExitReview">Back to start</button>` : `<button class="btn pri" id="btnSubmit">Submit Test</button>`}</div>`;
+  $("content").innerHTML = h;
+  if (practice){ $("fSet").value = S.fSet || "all"; $("fTopic").value = S.fTopic || "all"; applyFilter(); $("fSet").onchange = e => { S.fSet = e.target.value; applyFilter(); }; $("fTopic").onchange = e => { S.fTopic = e.target.value; applyFilter(); }; }
+  renderGrid();
+}
+function expHtml(q, my){
+  const ok = my === q.a;
+  return `<div class="exp"><b>${my == null ? "Not answered." : ok ? "Correct!" : "Incorrect."}</b> Correct answer: <b>${LETTERS[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}${q.note ? `<div class="nt">Note: ${esc(q.note)}</div>` : ""}</div>`;
+}
+function applyFilter(){
+  let n = 0;
+  S.list.forEach((q, i) => { const show = (!S.fSet || S.fSet === "all" || q.set === S.fSet) && (!S.fTopic || S.fTopic === "all" || q.topic === S.fTopic); const el = $("q" + i); if (el) el.style.display = show ? "" : "none"; if (show) n++; });
+  if ($("fCount")) $("fCount").textContent = n + " questions";
+}
+function renderGrid(){
+  $("grid").innerHTML = S.list.map((q, i) => {
+    let c = S.ans[q.id] != null ? "ans" : "";
+    if (S.review || (S.mode === "practice" && S.checked && S.checked[q.id])) c = S.ans[q.id] == null ? "" : S.ans[q.id] === q.a ? "right" : "wrong";
+    return `<button data-go="${i}" class="${c}${S.mark[q.id] ? " mk" : ""}">${i + 1}</button>`;
+  }).join("");
+  const a = S.list.filter(q => S.ans[q.id] != null).length;
+  $("count").textContent = `Answered: ${a} / ${S.list.length}`;
+  if ($("bottomNote")) $("bottomNote").textContent = S.review ? "" : `${a} of ${S.list.length} answered · ${S.list.length - a} not answered`;
+}
+
+/* ----------------------------------------------------------- flow */
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick(mode){
+  if (mode === "p1") return QBANK.filter(q => q.set === "Latest");
+  const older = QBANK.filter(q => q.set !== "Latest");
+  if (mode === "p2") return older.slice(0, 30);
+  if (mode === "rnd"){
+    const r = shuffle(QBANK); const figs = r.filter(q => q.fig).slice(0, 3); const rest = r.filter(q => !q.fig);
+    return shuffle(figs.concat(rest.slice(0, 30 - figs.length)));
+  }
+  return QBANK.slice();
+}
+function startTest(){
+  S.list = pick(S.mode); S.ans = {}; S.mark = {}; S.done = false; S.review = false; S.checked = {};
+  if (S.mode === "practice"){ S.ans = LS.get("pans", {}); S.checked = LS.get("pchk", {}); }
+  S.limit = S.mode === "practice" ? 0 : 30 * 60;
+  $("ttl").textContent = S.mode === "practice" ? "Quant Practice" : "Quant Assessment";
+  $("meta").textContent = S.mode === "practice" ? QBANK.length + " questions · solutions on check" : S.list.length + " questions, 1 mark each";
+  $("btnSideSubmit").textContent = S.mode === "practice" ? "Exit Practice" : "Submit Test";
+  $("ovStart").hidden = true; S.start = Date.now();
+  render(); window.scrollTo(0, 0); tick(); clearInterval(S.tid); S.tid = setInterval(tick, 1000);
+}
+function tick(){
+  const el = (Date.now() - S.start) / 1000;
+  const t = S.limit ? Math.max(0, S.limit - el) : el;
+  $("cm").textContent = String(Math.floor(t / 60)).padStart(2, "0"); $("cs").textContent = String(Math.floor(t % 60)).padStart(2, "0");
+  $("clock").classList.toggle("low", !!S.limit && t < 120);
+  if (S.limit && t <= 0 && !S.done) submit(true);
+}
+function submit(auto){
+  if (S.mode === "practice"){ clearInterval(S.tid); showLanding(); return; }
+  if (S.done) return;
+  const left = S.list.filter(q => S.ans[q.id] == null).length;
+  if (!auto && !confirm(left ? `You have ${left} unanswered question(s). Submit the test now?` : "Submit the test now?")) return;
+  S.done = true; clearInterval(S.tid);
+  const right = S.list.filter(q => S.ans[q.id] === q.a).length, att = S.list.filter(q => S.ans[q.id] != null).length;
+  const used = Math.min(S.limit, (Date.now() - S.start) / 1000);
+  $("endSub").textContent = (auto ? "Time is over. " : "") + `Time taken: ${Math.floor(used / 60)} min ${Math.floor(used % 60)} sec`;
+  $("endScore").textContent = `${right} / ${S.list.length}`;
+  $("kpi").innerHTML = `<div><b>${right}</b><span>Correct</span></div><div><b>${att - right}</b><span>Wrong</span></div><div><b>${S.list.length - att}</b><span>Not answered</span></div><div><b>${att ? Math.round(right / att * 100) : 0}%</b><span>Accuracy</span></div>`;
+  const T = {}; S.list.forEach(q => { T[q.topic] = T[q.topic] || [0, 0]; T[q.topic][1]++; if (S.ans[q.id] === q.a) T[q.topic][0]++; });
+  $("topicBars").innerHTML = Object.entries(T).sort((a, b) => b[1][1] - a[1][1]).map(([t, [r, n]]) => `<div><span class="nm">${esc(t)}</span><span class="tr"><i style="width:${r / n * 100}%"></i></span><span class="v">${r}/${n}</span></div>`).join("");
+  const hist = LS.get("hist", []); hist.push({mode:S.mode, score:right, total:S.list.length, at:Date.now()}); LS.set("hist", hist.slice(-20));
+  $("ovEnd").hidden = false;
+}
+function showLanding(){ $("stepFormat").hidden = true; $("stepIntro").hidden = false; $("ovStart").hidden = false; }
+
+/* ----------------------------------------------------------- events */
+$("content").addEventListener("change", e => {
+  const r = e.target.closest("input[type=radio]"); if (!r || S.review) return;
+  const id = r.name.slice(2); S.ans[id] = +r.value;
+  r.closest("ol").querySelectorAll("label").forEach(l => l.classList.remove("sel")); r.closest("label").classList.add("sel");
+  if (S.mode === "practice") LS.set("pans", S.ans);
+  renderGrid();
+});
+$("content").addEventListener("click", e => {
+  const m = e.target.closest("[data-mk]"); if (m){ const id = m.dataset.mk; S.mark[id] = !S.mark[id]; m.classList.toggle("on", S.mark[id]); m.textContent = S.mark[id] ? "★ Marked" : "☆ Mark for review"; renderGrid(); return; }
+  const c = e.target.closest("[data-chk]"); if (c){ const id = c.dataset.chk; if (S.ans[id] == null){ alert("Select an option first."); return; } S.checked[id] = 1; LS.set("pchk", S.checked); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (e.target.id === "btnSubmit") submit(false);
+  if (e.target.id === "btnExitReview") showLanding();
+});
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const el = $("q" + b.dataset.go); if (el){ if (el.style.display === "none"){ S.fSet = "all"; S.fTopic = "all"; render(); } $("q" + b.dataset.go).scrollIntoView({behavior:"smooth", block:"start"}); window.scrollBy(0, -70); } $("side").classList.remove("open"); });
+$("navBtn").onclick = () => $("side").classList.toggle("open");
+$("btnSideSubmit").onclick = () => submit(false);
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => { document.querySelectorAll(".mode").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); S.mode = b.dataset.m; $("btnStart").textContent = S.mode === "practice" ? "Start Practice" : "Start Test"; });
+$("btnNext").onclick = () => { $("stepIntro").hidden = true; $("stepFormat").hidden = false; $("ovStart").scrollTop = 0; };
+$("btnBack").onclick = () => { $("stepFormat").hidden = true; $("stepIntro").hidden = false; };
+$("btnStart").onclick = startTest;
+$("btnReview").onclick = () => { $("ovEnd").hidden = true; S.review = true; render(); window.scrollTo(0, 0); };
+$("btnAgain").onclick = () => { $("ovEnd").hidden = true; showLanding(); };
+$("statQ").textContent = QBANK.length; $("startNote").textContent = QBANK.length + " questions in the bank";
+if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+</script>
+</body>
+</html>
