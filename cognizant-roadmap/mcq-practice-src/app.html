@@ -282,6 +282,7 @@ function submit(auto){
   $("kpi").innerHTML = `<div><b>${right}</b><span>Correct</span></div><div><b>${att - right}</b><span>Wrong</span></div><div><b>${S.list.length - att}</b><span>Not answered</span></div><div><b>${att ? Math.round(right / att * 100) : 0}%</b><span>Accuracy</span></div>`;
   const T = {}; S.list.forEach(q => { T[q.topic] = T[q.topic] || [0, 0]; T[q.topic][1]++; if (S.ans[q.id] === q.a) T[q.topic][0]++; });
   $("topicBars").innerHTML = Object.entries(T).sort((a, b) => b[1][1] - a[1][1]).map(([t, [r, n]]) => `<div><span class="nm">${esc(t)}</span><span class="tr"><i style="width:${r / n * 100}%"></i></span><span class="v">${r}/${n}</span></div>`).join("");
+  if (new URLSearchParams(location.search).get("exam") === "1") try { parent.postMessage({type: "exam-section-done", id: TRACK.id, score: right, max: S.list.length, detail: T}, "*"); } catch (e) {}
   $("ovEnd").hidden = false;
 }
 function showLanding(){ $("stepFormat").hidden = true; $("stepIntro").hidden = false; $("ovStart").hidden = false; }
@@ -315,7 +316,8 @@ $("statQ").textContent = QBANK.length; $("statCode").textContent = QBANK.filter(
 $("topics").innerHTML = [...new Set(QBANK.map(q => q.topic))].map(t => `<span>${esc(t)}</span>`).join("");
 $("fSection").textContent = TRACK.section; $("fTypes").textContent = TRACK.types;
 $("ttl").textContent = TRACK.name + " Assessment";
-if (new URLSearchParams(location.search).get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+if (new URLSearchParams(location.search).get("exam") === "1"){ S.mode = "mock"; startTest(); }
+else if (new URLSearchParams(location.search).get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
 </script>
 </body>
 </html>

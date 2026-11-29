@@ -6,6 +6,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var app = $("#app");
   var STANDALONE = /standalone/.test(location.hash);
+  var EXAM = /[?&]exam=1/.test(location.search);
   var IN_FRAME = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var HAS_TTS = "speechSynthesis" in window;
@@ -286,7 +287,7 @@
       else { st.srOK = false; $("#d3").className = "dot bad"; $("#srOut").innerHTML = "Nothing was recognised. Check the mic, speak louder, and try again. If it keeps failing, you can still practise in self-rating mode."; }
       b.disabled = false;
     };
-    $("#doneBtn").onclick = home;
+    $("#doneBtn").onclick = EXAM ? function () { runMock(); } : home;
     $("#backBtn").onclick = home;
   }
   function openWindow() {
@@ -618,6 +619,7 @@
       if (window.SCORM.report(overall, summary)) saved = "Score saved to your course progress.";
       else if (STANDALONE && window.opener) { try { window.opener.postMessage({ type: "ccl-result", score: overall, summary: summary, row: row }, location.origin); saved = "Score sent to your course page. Keep it open until it shows the result."; } catch (e) {} }
     }
+    if (EXAM && type === "Full mock") { try { parent.postMessage({type: "exam-section-done", id: "comm", score: overall, max: 100, detail: sc}, "*"); } catch (e) {} }
     var self = ks.some(function (k) { return (R[k] || []).some(function (x) { return x.self; }); });
     var names = { A: "Reading & listening", B: "Speaking", C: "Grammar", D: "Comprehension" };
     app.innerHTML = '<div class="card hero"><span class="tag">' + esc(type) + '</span><h1>' + overall + '%</h1><p>' + bd[0] + ". " + (saved ? esc(saved) : "") + "</p></div>" +
@@ -652,5 +654,5 @@
 
   /* ---------------------------------------------------------------- start */
   window.CCL = { st: st, audioText: audioText, extractAnswer: extractAnswer, words: words, align: align, scoreSentence: scoreSentence, scoreSpeech: scoreSpeech };
-  home();
+  if (EXAM) check(); else home();
 })();

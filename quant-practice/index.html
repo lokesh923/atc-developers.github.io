@@ -484,6 +484,7 @@ function submit(auto){
   const T = {}; S.list.forEach(q => { T[q.topic] = T[q.topic] || [0, 0]; T[q.topic][1]++; if (S.ans[q.id] === q.a) T[q.topic][0]++; });
   $("topicBars").innerHTML = Object.entries(T).sort((a, b) => b[1][1] - a[1][1]).map(([t, [r, n]]) => `<div><span class="nm">${esc(t)}</span><span class="tr"><i style="width:${r / n * 100}%"></i></span><span class="v">${r}/${n}</span></div>`).join("");
   const hist = LS.get("hist", []); hist.push({mode:S.mode, score:right, total:S.list.length, at:Date.now()}); LS.set("hist", hist.slice(-20));
+  if (EXAM) try { parent.postMessage({type: "exam-section-done", id: "quant", score: right, max: S.list.length, detail: T}, "*"); } catch (e) {}
   $("ovEnd").hidden = false;
 }
 function showLanding(){ $("stepFormat").hidden = true; $("stepIntro").hidden = false; $("ovStart").hidden = false; }
@@ -512,7 +513,9 @@ $("btnStart").onclick = startTest;
 $("btnReview").onclick = () => { $("ovEnd").hidden = true; S.review = true; render(); window.scrollTo(0, 0); };
 $("btnAgain").onclick = () => { $("ovEnd").hidden = true; showLanding(); };
 $("statQ").textContent = QBANK.length; $("startNote").textContent = QBANK.length + " questions in the bank";
-if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+const EXAM = P.get("exam") === "1";
+if (EXAM){ S.mode = P.get("paper") || "rnd"; startTest(); }
+else if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
 </script>
 </body>
 </html>

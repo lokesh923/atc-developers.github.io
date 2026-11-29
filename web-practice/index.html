@@ -13661,6 +13661,7 @@ async function finish(auto){
   $("endRows").innerHTML = `<div>${esc(q.title)}</div><div><b>${best}/${total}</b> test cases</div>` +
     res.map((r, i) => `<div class="note">Test Case ${i + 1}: ${esc(r.name)}</div><div class="note" style="color:${r.ok ? "var(--ok)" : "var(--bad)"}">${r.ok ? "Passed" : "Failed"}</div>`).join("") +
     `<div class="note" style="grid-column:1/-1;margin-top:6px">Tip: finish the quick HTML and CSS objectives first, then the JavaScript logic. Never rename existing IDs or classes.</div>`;
+  if (P.get("exam") === "1") try { parent.postMessage({type: "exam-section-done", id: "web", score: best, max: total, detail: {title: q.title}}, "*"); } catch (e) {}
   $("ovEnd").hidden = false;
 }
 function renderList(){
@@ -13698,7 +13699,8 @@ document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.ke
 (() => { const d = $("drag"), L = $("left"); let x0, w0; d.onmousedown = e => { x0 = e.clientX; w0 = L.offsetWidth; document.onmousemove = m => { L.style.width = Math.max(280, Math.min(window.innerWidth - 460, w0 + m.clientX - x0)) + "px"; if (ed.refresh) ed.refresh(); }; document.onmouseup = () => document.onmousemove = null; }; })();
 (() => { const d = $("drag2"), O = $("outPane"); let y0, h0; d.onmousedown = e => { y0 = e.clientY; h0 = O.offsetHeight; $("frame").style.pointerEvents = "none"; document.onmousemove = m => { O.style.height = Math.max(120, Math.min(window.innerHeight - 260, h0 - (m.clientY - y0))) + "px"; if (ed.refresh) ed.refresh(); }; document.onmouseup = () => { document.onmousemove = null; $("frame").style.pointerEvents = ""; }; }; })();
 $("startNote").textContent = QS.length + " questions in the bank"; $("statQ").textContent = QS.length;
-if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+if (P.get("exam") === "1"){ S.mode = "exam"; startTest(); }
+else if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
 </script>
 </body>
 </html>

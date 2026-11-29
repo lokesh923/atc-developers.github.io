@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Exam Simulator – Cognizant GenC 2026-27</title>
+<style>
+:root{--ink:#14213d;--mut:#5d6778;--line:#dfe3ea;--brand:#1a56db;--brand2:#0e3a9c;--ok:#0f9d58;--bad:#d93025;--warn:#e37400;--head:#0f1b3d;--bg:#f3f5f9}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.55 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 18px;border-radius:8px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b7c0ce}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand2)}
+.btn.red{color:var(--bad);border-color:#f0b6b1}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* landing */
+#land{min-height:100%;background:linear-gradient(165deg,#0f1b3d 0%,#173a8a 46%,var(--bg) 46.1%);padding:34px 16px 50px}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{color:#fff;margin-bottom:22px}
+.hero .kick{font:700 12px/1 Consolas,monospace;letter-spacing:2px;color:#93c5fd;text-transform:uppercase}
+.hero h1{font-size:34px;margin:10px 0 8px;line-height:1.15}
+.hero p{max-width:700px;color:#dbe4ff;margin:0}
+.panel{background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(15,27,61,.18);padding:24px 26px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:19px}
+.panel .sub{color:var(--mut);margin-bottom:14px;font-size:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
+.form input,.form select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.clusters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.cl{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;text-align:left}
+.cl:hover{border-color:#9db6ef}.cl.sel{border-color:var(--brand);background:#f3f7ff}
+.cl b{display:block;font-size:16px}.cl span{font-size:12.5px;color:var(--mut)}
+.timeline{display:grid;gap:10px;margin-top:8px}
+.rnd{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rnd .rh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f6f8fc;font-weight:700}
+.rnd .rh .tm{margin-left:auto;font-weight:600;color:var(--mut);font-size:13px}
+.rnd .sec{display:flex;align-items:center;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.rnd .sec input{width:17px;height:17px;accent-color:var(--brand)}
+.rnd .sec .nm{flex:1}.rnd .sec .meta{color:var(--mut);font-size:13px;white-space:nowrap}
+.rnd .sec .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.st.done{background:#e3f6ea;color:#0b6b3a}.st.skip{background:#fff1e0;color:#8a4b00}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.note{font-size:13px;color:var(--mut)}
+.warn{background:#fff8e6;border:1px solid #f4dc9c;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* exam */
+#exam{display:none;height:100%;flex-direction:column}
+.etop{height:54px;background:var(--head);color:#fff;display:flex;align-items:center;gap:14px;padding:0 14px;flex:none}
+.etop b{white-space:nowrap}
+.steps{display:flex;gap:4px;flex:1;overflow-x:auto;padding:0 6px}
+.steps span{font-size:12px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.1);white-space:nowrap;color:#cbd5f5}
+.steps span.cur{background:#3b82f6;color:#fff;font-weight:700}.steps span.done{background:rgba(34,197,94,.25);color:#bbf7d0}.steps span.skip{background:rgba(245,158,11,.25);color:#fde68a}
+.etop .btn{padding:6px 12px;font-size:13px}
+#frameWrap{flex:1;position:relative;background:#fff}
+#frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.brief{position:absolute;inset:0;overflow:auto;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.brief[hidden]{display:none}
+.bcard{background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(15,27,61,.15);max-width:720px;width:100%;padding:26px 28px}
+.bcard .kick{font:700 12px/1 Consolas,monospace;letter-spacing:1.5px;color:var(--brand);text-transform:uppercase}
+.bcard h1{margin:8px 0 6px;font-size:26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.facts b{display:block;font-size:19px}.facts span{font-size:12px;color:var(--mut)}
+.bcard ul{margin:6px 0 0;padding-left:20px}.bcard li{margin:4px 0}
+.big{font-size:42px;font-weight:800;color:var(--brand2)}
+/* report */
+table.rep{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.rep th,table.rep td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+table.rep th{background:#f3f6fb}
+.bar{height:8px;background:#eef1f6;border-radius:5px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.verdict div{border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.verdict .p{background:#e9f9ef;border-color:#9fdcb6}.verdict .f{background:#fdeeee;border-color:#f3b7b1}.verdict .n{background:#f6f8fb}
+.verdict b{display:block;font-size:15px}
+@media print{#exam,.noprint{display:none!important}#land{background:#fff;padding:0}.hero{color:var(--ink)}.panel{box-shadow:none;border:1px solid var(--line)}}
+@media (max-width:760px){.form,.clusters,.facts,.verdict{grid-template-columns:1fr}.hero h1{font-size:26px}.etop b.cand{display:none}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<section id="land">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kick">GenC · GenC Pro · GenC Next · 2026–2027</div>
+      <h1>Cognizant Full Exam Simulator</h1>
+      <p>Take the complete selection test from start to end in one place: Communication, Aptitude (Quant + Games) and the cluster-wise Technical Assessment (Coding, SQL, Web UI / Cloud and MCQ), with the real section timers and one final scorecard.</p>
+    </div>
+    <div class="panel" id="setup">
+      <h2>1. Candidate details</h2>
+      <div class="sub">Your progress is saved in this browser, so you can finish the exam in more than one sitting.</div>
+      <div class="form"><label>Full name<input id="cName" placeholder="Enter your name" maxlength="60"></label><label>Email (optional, shown on the report)<input id="cMail" placeholder="you@example.com" maxlength="80"></label></div>
+      <h2 style="margin-top:20px">2. Choose your skill cluster</h2>
+      <div class="sub">The technical assessment depends on the cluster in your test invite.</div>
+      <div class="clusters" id="clusters"></div>
+      <h2 style="margin-top:22px">3. Exam flow</h2>
+      <div class="sub">All sections run in this order. Untick a section to leave it out of this attempt.</div>
+      <div class="timeline" id="timeline"></div>
+      <div class="warn">⏱ The full exam takes about <b id="totTime"></b>. Use Chrome or Edge, a quiet room and a working microphone (needed for Communication). Keep the internet on: coding is compiled online.</div>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><span class="note" id="resumeNote"></span><div class="row"><button class="btn red" id="btnReset">Reset progress</button><button class="btn pri" id="btnBegin" style="padding:11px 28px">Start exam ▸</button></div></div>
+    </div>
+    <div class="panel" id="report" hidden></div>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="etop">
+    <b class="cand" id="eCand"></b>
+    <div class="steps" id="steps"></div>
+    <button class="btn" id="btnSkip" title="End this section and move on">Skip section</button>
+    <button class="btn" id="btnPause">Pause & exit</button>
+  </div>
+  <div id="frameWrap">
+    <iframe id="frame" title="Exam section" allow="microphone; autoplay; clipboard-write"></iframe>
+    <div class="brief" id="brief"></div>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = new URLSearchParams(location.search);
+const BASE = (P.get("base") || "..").replace(/\/$/, "");
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("fullexam_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("fullexam_" + k, JSON.stringify(v)); }catch(e){} }
+};
+/* ----------------------------------------------------------- exam plan */
+const CLUSTERS = {
+  C1: {name: "Skill Cluster 1", lang: "java", langName: "Java", tech: "Java, ANSI SQL, HTML, CSS, JavaScript"},
+  C2: {name: "Skill Cluster 2", lang: "python", langName: "Python", tech: "Python, ANSI SQL, Cloud fundamentals"},
+  C3: {name: "Skill Cluster 3", lang: "csharp", langName: "C#", tech: "C#, ANSI SQL, HTML, CSS, JavaScript"}
+};
+function plan(cl){
+  const c = CLUSTERS[cl];
+  const S = [
+    {id: "comm", round: "Communication Assessment", name: "Communication", min: 58, url: "comm-practice/index.html?exam=1", qs: "4 sections", what: "Reading aloud, listen and repeat, speaking on a topic, grammar and listening comprehension, with an AI voice and your microphone.", tips: ["Allow the microphone when asked.", "Speak clearly at a steady pace; avoid long pauses and filler words.", "Grammar questions may be spoken: listen fully before answering."]},
+    {id: "quant", round: "Aptitude", name: "Quantitative Aptitude", min: 30, url: "quant-practice/index.html?exam=1&paper=rnd", qs: "30 questions", what: "30 multiple-choice quant questions, including charts, graphs and tables. 1 mark each, no negative marking.", tips: ["Attempt every question: there is no negative marking.", "Skip long data-interpretation sets first and come back.", "Keep paper ready for rough work."]},
+    {id: "games", round: "Aptitude", name: "Game-Based Assessment", min: 36, url: "games-practice/index.html?exam=1", qs: "4 games × 9 min", what: "Switch, Gap, Motion and Inductive reasoning games. Each correct answer takes you to a harder level.", tips: ["Accuracy matters more than speed: wrong answers keep you on the same level.", "In the motion game plan the full path before moving.", "Sound can be turned off with the ♪ and 🔊 buttons."]},
+    {id: "coding", round: "Technical Assessment", name: "Coding – " + c.langName, min: 60, url: "coding-practice/index.html?exam=1&lang=" + c.lang, qs: "2 questions", what: "Two hands-on coding problems. Write the full program in " + c.langName + "; 8 hidden test cases per question.", tips: ["Read input exactly in the given format and print only the answer.", "Use Compile and Test before Submit.", "Partial marks are given per test case."]},
+    {id: "sql", round: "Technical Assessment", name: "Query – ANSI SQL (MySQL)", min: 25, url: "sql-practice/index.html?exam=1", qs: "2 queries", what: "Two database query questions on a real schema. Checked against hidden datasets.", tips: ["Open View Schema first.", "Match the column order and aliases exactly.", "Use ORDER BY only when the question asks for it."]}
+  ];
+  if (cl === "C2") S.push({id: "cloud", round: "Technical Assessment", name: "Cloud Fundamentals MCQ", min: 15, url: "mcq-cloud/index.html?exam=1", qs: "10 questions", what: "Cloud computing basics, service and deployment models, virtualization, providers and core services.", tips: ["Read scenario questions carefully: look for the keyword (elastic, hybrid, IaaS...).", "Image questions show stacks and architectures: answer from the figure."]});
+  else S.push({id: "web", round: "Technical Assessment", name: "Coding – Web UI", min: 20, url: "web-practice/index.html?exam=1", qs: "1 question", what: "Front End Simulator: complete the HTML, CSS and JavaScript objectives. Automatic test cases check each objective.", tips: ["Do the quick HTML and CSS objectives first.", "Never rename existing IDs or classes.", "Check the Result and Console tabs before Submit."]});
+  S.push({id: "mcq", round: "Technical Assessment", name: "MCQ – " + c.langName, min: 15, url: "mcq-" + c.lang + "/index.html?exam=1", qs: "10 questions", what: "Core " + c.langName + " MCQs: code output, concepts and image-based questions on the same skills.", tips: ["Trace code line by line, especially loops and string handling.", "Options are shuffled every attempt."]});
+  return S;
+}
+/* ----------------------------------------------------------- state */
+const ST = Object.assign({name: "", mail: "", cluster: "C1", include: {}, results: {}, order: [], cur: -1, started: 0}, LS.get("state", {}));
+const save = () => LS.set("state", ST);
+function renderSetup(){
+  $("cName").value = ST.name; $("cMail").value = ST.mail;
+  $("clusters").innerHTML = Object.entries(CLUSTERS).map(([k, c]) => `<button class="cl${ST.cluster === k ? " sel" : ""}" data-cl="${k}"><b>${c.name}</b><span>${c.tech}</span></button>`).join("");
+  const secs = plan(ST.cluster), rounds = [];
+  secs.forEach(s => { let r = rounds.find(x => x.name === s.round); if (!r){ r = {name: s.round, secs: []}; rounds.push(r); } r.secs.push(s); });
+  const col = {"Communication Assessment": "#e11d48", "Aptitude": "#d97706", "Technical Assessment": "#1a56db"};
+  $("timeline").innerHTML = rounds.map((r, i) => `<div class="rnd"><div class="rh"><span class="dot" style="background:${col[r.name]}"></span>Round ${i + 1} · ${r.name}<span class="tm">${r.secs.reduce((a, s) => a + s.min, 0)} min</span></div>` +
+    r.secs.map(s => { const res = ST.results[s.id]; return `<label class="sec"><input type="checkbox" data-inc="${s.id}" ${ST.include[s.id] !== false ? "checked" : ""}><span class="nm">${esc(s.name)}</span><span class="meta">${s.qs} · ${s.min} min</span>${res ? `<span class="st ${res.skipped ? "skip" : "done"}">${res.skipped ? "Skipped" : "Done " + pct(res) + "%"}</span>` : ""}</label>`; }).join("") + `</div>`).join("");
+  const mins = secs.filter(s => ST.include[s.id] !== false).reduce((a, s) => a + s.min, 0);
+  $("totTime").textContent = Math.floor(mins / 60) + " h " + (mins % 60) + " min (" + mins + " minutes)";
+  const doneN = secs.filter(s => ST.results[s.id]).length;
+  $("resumeNote").textContent = doneN ? `${doneN} of ${secs.length} sections finished. Start continues from the next unfinished section.` : "";
+  $("btnBegin").textContent = doneN && doneN < secs.length ? "Continue exam ▸" : doneN === secs.length ? "Retake full exam ▸" : "Start exam ▸";
+  renderReport();
+}
+const pct = r => r && r.max ? Math.round(r.score / r.max * 100) : 0;
+
+/* ----------------------------------------------------------- exam flow */
+function begin(){
+  ST.name = $("cName").value.trim(); ST.mail = $("cMail").value.trim();
+  if (!ST.name){ alert("Please enter your name."); $("cName").focus(); return; }
+  const secs = plan(ST.cluster);
+  if (secs.every(s => ST.results[s.id])) ST.results = {};
+  ST.order = secs.filter(s => ST.include[s.id] !== false).map(s => s.id);
+  if (!ST.order.length){ alert("Select at least one section."); return; }
+  ST.started = ST.started || Date.now(); save();
+  $("land").style.display = "none"; $("exam").style.display = "flex"; $("eCand").textContent = ST.name + " · " + CLUSTERS[ST.cluster].name;
+  nextSection();
+}
+function curSec(){ return plan(ST.cluster).find(s => s.id === ST.order[ST.cur]); }
+function renderSteps(){
+  const secs = plan(ST.cluster);
+  $("steps").innerHTML = ST.order.map((id, i) => { const s = secs.find(x => x.id === id), r = ST.results[id]; return `<span class="${i === ST.cur ? "cur" : r ? (r.skipped ? "skip" : "done") : ""}">${i + 1}. ${esc(s.name.replace(/^Coding – /, "").replace(/^Query – /, ""))}</span>`; }).join("");
+}
+function nextSection(){
+  ST.cur = ST.order.findIndex(id => !ST.results[id]); save();
+  if (ST.cur < 0){ finishExam(); return; }
+  const s = curSec(); renderSteps();
+  $("frame").src = "about:blank";
+  $("brief").hidden = false;
+  $("brief").innerHTML = `<div class="bcard"><div class="kick">${esc(s.round)} · Section ${ST.cur + 1} of ${ST.order.length}</div><h1>${esc(s.name)}</h1><p>${esc(s.what)}</p>
+    <div class="facts"><div><b>${s.min} min</b><span>Duration</span></div><div><b>${esc(s.qs)}</b><span>Questions</span></div><div><b>${ST.order.length - ST.cur - 1}</b><span>Sections after this</span></div></div>
+    <b>Tips</b><ul>${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    <div class="row" style="margin-top:18px;justify-content:space-between"><span class="note">The section timer starts as soon as you begin. It ends automatically when time is up.</span><button class="btn pri" id="btnGo" style="padding:11px 28px">Begin section ▸</button></div></div>`;
+  $("btnGo").onclick = () => { $("brief").hidden = true; $("frame").src = BASE + "/" + s.url; };
+}
+window.addEventListener("message", e => {
+  if (e.source !== $("frame").contentWindow) return;
+  const d = e.data || {}; if (d.type !== "exam-section-done") return;
+  const s = curSec(); if (!s || ST.results[s.id]) return;
+  ST.results[s.id] = {score: Number(d.score) || 0, max: Number(d.max) || 1, detail: d.detail || null, at: Date.now()}; save();
+  renderSteps();
+  setTimeout(() => sectionDone(s), 1200);
+});
+function sectionDone(s){
+  const r = ST.results[s.id], nextId = ST.order.find(id => !ST.results[id]);
+  const nx = nextId ? plan(ST.cluster).find(x => x.id === nextId) : null;
+  $("brief").hidden = false;
+  $("brief").innerHTML = `<div class="bcard" style="text-align:center"><div class="kick">Section complete</div><h1>${esc(s.name)}</h1><div class="big">${pct(r)}%</div><p class="note">${r.skipped ? "Skipped" : `Score ${r.score} / ${r.max}`}</p>
+    <div class="row" style="justify-content:center;margin-top:16px">${nx ? `<button class="btn" id="btnReview">Review my answers</button><button class="btn pri" id="btnNextSec">Next: ${esc(nx.name)} ▸</button>` : `<button class="btn" id="btnReview">Review my answers</button><button class="btn pri" id="btnNextSec">See final scorecard ▸</button>`}</div>
+    <p class="note" style="margin-top:12px">Take a short break if you need one. The next timer starts only when you begin the section.</p></div>`;
+  $("btnNextSec").onclick = nextSection;
+  $("btnReview").onclick = () => { $("brief").hidden = true; };
+}
+function skip(){
+  const s = curSec(); if (!s) return;
+  if (!confirm("Skip '" + s.name + "'? It will be scored as 0.")) return;
+  ST.results[s.id] = {score: 0, max: 1, skipped: true, at: Date.now()}; save();
+  $("frame").src = "about:blank"; nextSection();
+}
+function pause(){
+  if (!confirm("Pause the exam? The current section will be lost; finished sections are saved and you can continue later.")) return;
+  $("frame").src = "about:blank"; $("exam").style.display = "none"; $("land").style.display = ""; renderSetup();
+}
+function finishExam(){
+  $("frame").src = "about:blank"; $("exam").style.display = "none"; $("land").style.display = "";
+  renderSetup(); $("report").scrollIntoView({behavior: "smooth"});
+}
+/* ----------------------------------------------------------- report */
+function renderReport(){
+  const secs = plan(ST.cluster).filter(s => ST.results[s.id]);
+  if (!secs.length){ $("report").hidden = true; return; }
+  const rnd = name => { const ss = plan(ST.cluster).filter(s => s.round === name && ST.results[s.id]); return ss.length ? Math.round(ss.reduce((a, s) => a + pct(ST.results[s.id]), 0) / ss.length) : null; };
+  const comm = rnd("Communication Assessment"), apt = rnd("Aptitude"), tech = rnd("Technical Assessment");
+  const v = (val, cut, label) => val == null ? `<div class="n"><b>${label}</b>Not attempted</div>` : `<div class="${val >= cut ? "p" : "f"}"><b>${label}: ${val}%</b>${val >= cut ? "Likely to clear (target " + cut + "%+)" : "Needs more practice (target " + cut + "%+)"}</div>`;
+  const overall = Math.round(secs.reduce((a, s) => a + pct(ST.results[s.id]), 0) / secs.length);
+  $("report").hidden = false;
+  $("report").innerHTML = `<h2>Final scorecard</h2><div class="sub">${esc(ST.name)}${ST.mail ? " · " + esc(ST.mail) : ""} · ${CLUSTERS[ST.cluster].name} (${CLUSTERS[ST.cluster].tech}) · ${new Date(Math.max(...secs.map(s => ST.results[s.id].at))).toLocaleString()}</div>
+    <div class="row"><div class="big">${overall}%</div><div class="note">Overall average of the ${secs.length} section${secs.length > 1 ? "s" : ""} attempted</div></div>
+    <div class="verdict">${v(comm, 60, "Communication")}${v(apt, 55, "Aptitude")}${v(tech, 60, "Technical")}</div>
+    <table class="rep"><tr><th>Round</th><th>Section</th><th>Score</th><th>%</th><th style="width:28%"></th></tr>${secs.map(s => { const r = ST.results[s.id], p = pct(r); return `<tr><td>${esc(s.round)}</td><td>${esc(s.name)}</td><td>${r.skipped ? "Skipped" : r.score + " / " + r.max}</td><td><b>${p}%</b></td><td><div class="bar"><i style="width:${p}%;background:${p >= 60 ? "var(--ok)" : p >= 40 ? "var(--warn)" : "var(--bad)"}"></i></div></td></tr>`; }).join("")}</table>
+    <p class="note">Targets are practice benchmarks from past candidates, not official cut-offs. Re-take weak sections from the platform pages or start a new full attempt.</p>
+    <div class="row noprint" style="margin-top:10px"><button class="btn" onclick="window.print()">🖨 Print / save as PDF</button></div>`;
+}
+/* ----------------------------------------------------------- wire */
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cl]"); if (c){ if (Object.keys(ST.results).length && c.dataset.cl !== ST.cluster && !confirm("Changing the cluster resets your progress. Continue?")) return; if (c.dataset.cl !== ST.cluster) ST.results = {}; ST.cluster = c.dataset.cl; save(); renderSetup(); }
+});
+document.addEventListener("change", e => { const i = e.target.closest("[data-inc]"); if (i){ ST.include[i.dataset.inc] = i.checked; save(); renderSetup(); } });
+$("cName").oninput = e => { ST.name = e.target.value; save(); };
+$("cMail").oninput = e => { ST.mail = e.target.value; save(); };
+$("btnBegin").onclick = begin;
+$("btnSkip").onclick = skip;
+$("btnPause").onclick = pause;
+$("btnReset").onclick = () => { if (confirm("Clear all saved section results?")){ ST.results = {}; ST.started = 0; save(); renderSetup(); } };
+renderSetup();
+</script>
+</body>
+</html>

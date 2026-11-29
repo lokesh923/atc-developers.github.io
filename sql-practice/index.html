@@ -12341,6 +12341,7 @@ function finish(auto){
   $("endScore").textContent = Math.round(tot / (rows.length * SEEDS.length) * 100) + "%";
   $("endRows").innerHTML = rows.map(([q, s], i) => `<div>Question ${i + 1}: ${esc(q.text.slice(0, 90))}${q.text.length > 90 ? "…" : ""}</div><div><b>${s}/${SEEDS.length}</b> test cases</div>`).join("") +
     `<div class="note" style="grid-column:1/-1">Tip: always click Submit after your final change. Check the column count, the aliases, the WHERE conditions and the ORDER BY before submitting.</div>`;
+  if (P.get("exam") === "1") try { parent.postMessage({type: "exam-section-done", id: "sql", score: tot, max: rows.length * SEEDS.length, detail: rows.map(([q, s]) => ({q: q.text.slice(0, 60), pass: s}))}, "*"); } catch (e) {}
   $("ovEnd").hidden = false;
 }
 function renderList(){
@@ -12382,7 +12383,8 @@ function showLanding(){ $("stepFormat").hidden = true; $("stepIntro").hidden = f
 $("btnReview").onclick = () => { $("ovEnd").hidden = true; };
 document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); e.shiftKey ? submit() : run(); } });
 (() => { const d = $("drag"), L = $("left"); let x0, w0; d.onmousedown = e => { x0 = e.clientX; w0 = L.offsetWidth; document.onmousemove = m => { L.style.width = Math.max(280, Math.min(window.innerWidth - 420, w0 + m.clientX - x0)) + "px"; if (ed.refresh) ed.refresh(); }; document.onmouseup = () => document.onmousemove = null; }; })();
-if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+if (P.get("exam") === "1"){ S.mode = "exam"; startTest(); }
+else if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
 </script>
 </body>
 </html>

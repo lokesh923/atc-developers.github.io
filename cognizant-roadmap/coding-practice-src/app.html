@@ -726,6 +726,7 @@ function finish(auto){
   $("endScore").textContent = Math.round(tot / max * 100) + "%";
   $("endRows").innerHTML = rows.map(([q, s], i) => `<div>Question ${i + 1}: ${esc(q.title)}</div><div><b>${s}/8</b> test cases</div>`).join("") +
     `<div class="note" style="grid-column:1/-1">Tip: in the real test, aim to pass every Basic and Necessary case first, then handle the Corner cases (single element, zeros, negatives, very large values).</div>`;
+  if (P.get("exam") === "1") try { parent.postMessage({type: "exam-section-done", id: "coding", score: tot, max: max, detail: rows.map(([q, s]) => ({title: q.title, pass: s}))}, "*"); } catch (e) {}
   $("ovEnd").hidden = false;
 }
 function renderList(){
@@ -761,7 +762,8 @@ $("btnReview").onclick = () => { $("ovEnd").hidden = true; };
 document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); run(e.shiftKey ? "submit" : ($("chkCustom").checked ? "custom" : "sample")); } });
 (() => { const d = $("drag"), L = $("left"); let x0, w0; d.onmousedown = e => { x0 = e.clientX; w0 = L.offsetWidth; document.onmousemove = m => { L.style.width = Math.max(280, Math.min(window.innerWidth - 420, w0 + m.clientX - x0)) + "px"; if (ed.refresh) ed.refresh(); }; document.onmouseup = () => document.onmousemove = null; }; })();
 $("startNote").textContent = QS.length + " questions in the bank"; $("statQ").textContent = QS.length;
-if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+if (P.get("exam") === "1"){ S.mode = "exam"; $("selLang").value = P.get("lang") || "java"; startTest(); }
+else if (P.get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
 </script>
 </body>
 </html>

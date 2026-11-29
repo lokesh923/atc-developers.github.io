@@ -330,7 +330,7 @@ function renderHub(){
 /* ----------------------------------------------------------- engine */
 const S = {key: null, level: 0, score: 0, solved: 0, tried: 0, trail: [], end: 0, tid: 0, busy: false, queue: null, p: null, used: new Set()};
 function openIntro(k){
-  const d = GAMEDEF[k]; S.key = k;
+  const d = GAMEDEF[k]; S.key = k; $("ovResult").hidden = true;
   $("iType").textContent = d.exam; $("iTitle").textContent = d.name; $("iLead").textContent = d.lead;
   $("iRules").innerHTML = d.rules.map(r => `<li>${r}</li>`).join("");
   $("iDemo").innerHTML = demoHtml(k);
@@ -478,6 +478,7 @@ function finish(auto){
   $("rKpi").innerHTML = `<div><b>${S.level}</b><span>Levels cleared</span></div><div><b>${S.score}</b><span>Score</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.tried - S.solved}</b><span>Wrong / skipped</span></div>`;
   $("rTable").innerHTML = S.queue && S.queue.done.length ? `<table class="sum"><tr><th>Game</th><th>Level reached</th><th>Score</th><th>Accuracy</th></tr>${S.queue.done.map(r => `<tr><td>${GAMEDEF[r.k].name}</td><td>${r.lvl}</td><td>${r.score}</td><td>${r.acc}%</td></tr>`).join("")}</table>` : "";
   const more = S.queue && S.queue.list.length > S.queue.done.length;
+  if (EXAM && S.queue && !more) try { parent.postMessage({type: "exam-section-done", id: "games", score: S.queue.done.reduce((a, r) => a + r.lvl - 1, 0), max: S.queue.done.length * 12, detail: S.queue.done.map(r => ({game: GAMEDEF[r.k].name, level: r.lvl, acc: r.acc}))}, "*"); } catch (e) {}
   $("rBtns").innerHTML = more ? `<button class="btn pri" id="rNext">Next game: ${GAMEDEF[S.queue.list[S.queue.done.length]].name} ▸</button><button class="btn" id="rHub">Back to arena</button>`
     : `<button class="btn pri" id="rAgain">Play again</button><button class="btn" id="rHub">Back to arena</button>`;
   $("game").style.display = "none"; $("hub").style.display = ""; $("ovResult").hidden = false;
@@ -494,7 +495,9 @@ $("btnHow").onclick = () => { $("ovFormat").hidden = false; };
 paintSnd();
 renderHub();
 const P = new URLSearchParams(location.search);
-if (P.get("game") && GAMEDEF[P.get("game")]) openIntro(P.get("game"));
+const EXAM = P.get("exam") === "1";
+if (EXAM){ S.queue = {list: FULL.slice(), done: []}; openIntro(FULL[0]); }
+else if (P.get("game") && GAMEDEF[P.get("game")]) openIntro(P.get("game"));
 </script>
 </body>
 </html>
