@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   await p.goto('http://127.0.0.1:8766/index.html');
   await p.waitForFunction(() => !document.getElementById('btnStart').disabled, null, {timeout: 20000});
   await p.screenshot({path:'s0.png'});
-  await p.click('.mode[data-m="practice"]'); await p.click('#btnStart');
+  await p.click('#btnNext'); await p.click('.mode[data-m="practice"]'); await p.click('#btnStart');
   await p.click('#btnList'); await p.fill('#qSearch', 'bed count'); await p.click('#qList button');
   const setQ = s => p.evaluate(s => ed.setValue(s), s);
   const txt = id => p.evaluate(id => document.getElementById(id).innerText.replace(/\s+/g, ' ').slice(0, 300), id);
@@ -38,12 +38,12 @@ const { chromium } = require('playwright');
     console.log(k, r);
   }
   // exam mode
-  await p.click('#btnFinish'); await p.click('.mode[data-m="exam"]'); await p.click('#btnStart');
+  await p.click('#btnFinish'); await p.click('#btnNext'); await p.click('.mode[data-m="exam"]'); await p.click('#btnStart');
   console.log('exam', await p.evaluate(() => S.list.length + ' ' + $('timer').innerText + ' ' + $('attempted').innerText));
   await setQ("SELECT 1"); await p.click('#btnSubmit'); await p.waitForTimeout(300); console.log('exam submit', await txt('vTests'));
   await p.screenshot({path:'s3.png'});
   p.once('dialog', d => d.accept()); await p.click('#btnFinish'); await p.waitForTimeout(200); console.log('end', await txt('endRows'));
-  const m = await b.newPage({viewport:{width:390,height:844}}); await m.goto('http://127.0.0.1:8766/index.html'); await m.waitForFunction(() => !document.getElementById('btnStart').disabled); await m.click('#btnStart');
+  const m = await b.newPage({viewport:{width:390,height:844}}); await m.goto('http://127.0.0.1:8766/index.html'); await m.waitForFunction(() => !document.getElementById('btnStart').disabled); await m.screenshot({path:'m0.png'}); await m.click('#btnNext'); await m.click('#btnStart');
   console.log('mobile width', await m.evaluate(() => document.documentElement.scrollWidth)); await m.screenshot({path:'s4.png'});
   console.log('errors', errs); await b.close();
 })();
