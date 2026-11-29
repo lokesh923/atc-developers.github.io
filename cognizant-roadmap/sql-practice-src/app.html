@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Assessment – Live Practice</title>
+<style>/*CM_CSS*/</style>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#1d2433;--mut:#5d6778;--line:#dde2ea;--brand:#1a56db;--brand2:#0e3a9c;--ok:#0f9d58;--bad:#d93025;--warn:#e37400;--head:#16213e;--code:#fafbfc}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+button{font:inherit;cursor:pointer}
+.top{height:52px;background:var(--head);color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px}
+.top .logo{font-weight:700;letter-spacing:.3px;font-size:16px;white-space:nowrap}
+.top .sec{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:4px;font-size:13px;white-space:nowrap}
+.top .sp{flex:1}
+.timer{font:600 15px/1 Consolas,monospace;background:#fff;color:var(--head);padding:7px 10px;border-radius:4px;min-width:96px;text-align:center}
+.timer.low{background:#ffe1de;color:var(--bad)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:4px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b9c2cf}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand2)}
+.btn.red{background:#fff;color:var(--bad);border-color:#f0b6b1}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.top .btn{padding:6px 12px}
+.main{display:flex;height:calc(100% - 52px)}
+.pal{width:64px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px;overflow-y:auto}
+.pal .lbl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.pal button{width:40px;height:34px;border-radius:4px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;flex:none}
+.pal button.cur{border:2px solid var(--brand);color:var(--brand)}
+.pal button.att{background:#fff4e0;border-color:#f3c46b}
+.pal button.done{background:#e3f6ea;border-color:#86d3a4}
+.left{width:42%;min-width:300px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.qhead{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.qhead h2{margin:0;font-size:16px;flex:1}
+.chip{font-size:11px;padding:2px 8px;border-radius:10px;background:#eef2fb;color:var(--brand2);font-weight:600;white-space:nowrap}
+.rev{border:0;background:none;color:var(--mut);font-size:13px}
+.rev.on{color:var(--warn);font-weight:600}
+.qbody{padding:16px 20px 30px;overflow-y:auto;flex:1}
+.qbody h3{font-size:15px;margin:4px 0 12px;color:var(--brand2);font-weight:600}
+.qbox{background:#f6f8fb;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0 14px}
+.qbox p{margin:0 0 10px}
+.hdr{border-collapse:collapse;margin-top:4px}
+.hdr td{border:1.5px solid #222;padding:3px 8px;font-weight:700;font-size:13px;letter-spacing:.2px}
+.note{font-size:12.5px;color:var(--mut)}
+.qnote{background:#fff8e6;border:1px solid #f4dc9c;border-radius:6px;padding:8px 12px;font-size:13px;margin:10px 0}
+.right{flex:1;display:flex;flex-direction:column;min-width:0;background:#fff}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.bar select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.bar .sp{flex:1}
+.bar .ic{border:1px solid var(--line);background:#fff;border-radius:4px;padding:5px 9px;color:var(--mut);white-space:nowrap}
+.pane{flex:1;min-height:150px;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow:auto;display:none}
+.view.on{display:block}
+#vQuery .CodeMirror,#vQuery textarea{position:absolute;inset:0;height:100%;width:100%;font:14px/1.55 Consolas,"Courier New",monospace}
+#vQuery textarea{border:0;padding:8px 12px;resize:none;outline:none}
+.CodeMirror-gutters{background:#f7f8fa;border-right:1px solid var(--line)}
+.tabs{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line);padding:0 8px;background:#fafbfc}
+.tabs .t{border:0;background:none;padding:10px 14px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent}
+.tabs .t.on{color:var(--brand);border-bottom-color:var(--brand)}
+.tabs .sp{flex:1}
+.tabs .btn{margin:6px 0 6px 6px}
+.vpad{padding:12px 14px}
+table.res{border-collapse:collapse;font:13px Consolas,monospace;min-width:50%}
+table.res th{background:#eef2f8;text-align:left;padding:6px 10px;border:1px solid var(--line);position:sticky;top:0;font-family:"Segoe UI",Arial;font-size:12.5px}
+table.res td{padding:5px 10px;border:1px solid var(--line);white-space:pre;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+table.res td.nul{color:#9aa3b2;font-style:italic}
+.msg{padding:9px 12px;border-radius:6px;margin-bottom:10px;font-size:13.5px}
+.msg.ok{background:#e6f6ec;color:#0b6b3a;border:1px solid #9fdcb6}
+.msg.bad{background:#fdecea;color:#a1251b;border:1px solid #f3b7b1}
+.msg.info{background:#eef3fd;color:#1c3f8c;border:1px solid #c6d5f5}
+.err{font:12.5px/1.45 Consolas,monospace;white-space:pre-wrap;background:#0f1525;color:#ffb4ab;border-radius:5px;padding:9px 10px}
+.schema{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:12px 14px}
+.tbl{border:1px solid #9db4dc;border-radius:5px;overflow:hidden;font-size:12.5px;background:#fff}
+.tbl .h{background:#5b84c8;color:#fff;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.tbl .h button{border:0;background:rgba(255,255,255,.2);color:#fff;font-size:11px;padding:2px 7px;border-radius:3px}
+.tbl .c{display:flex;justify-content:space-between;gap:8px;padding:2px 9px;border-top:1px solid #eef1f6}
+.tbl .c b{font-style:italic}
+.tbl .c span:last-child{color:var(--mut);font-family:Consolas,monospace;font-size:11.5px;white-space:nowrap}
+.tbl .fk{color:var(--brand)!important}
+.tc{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;margin-bottom:8px}
+.tc .d{width:10px;height:10px;border-radius:50%;flex:none}
+.tc.p .d{background:var(--ok)}.tc.f .d{background:var(--bad)}
+.tc .n{font-weight:600;width:160px;flex:none}
+.tc .s{flex:1}.tc.p .s{color:var(--ok)}.tc.f .s{color:var(--bad)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #c8d2e6;border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ov{position:fixed;inset:0;background:rgba(14,22,40,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov[hidden]{display:none}
+.card{background:#fff;border-radius:10px;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.card.wide{max-width:980px}
+.card h1{margin:0 0 4px;font-size:22px}.card h2{font-size:16px;margin:18px 0 8px}
+.card .sub{color:var(--mut);margin-bottom:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mode{border:1.5px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;background:#fff;text-align:left}
+.mode:hover,.mode.sel{border-color:var(--brand);background:#f5f8ff}
+.mode b{display:block;font-size:15px;margin-bottom:4px}
+.mode span{color:var(--mut);font-size:13px}
+.rules{margin:0;padding-left:18px}.rules li{margin:3px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.row select,.row input{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:5px}
+.list{border:1px solid var(--line);border-radius:6px;max-height:340px;overflow-y:auto;margin-top:8px}
+.list button{display:flex;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:8px 12px;gap:10px}
+.list button:hover{background:#f5f8ff}
+.list .k{color:var(--mut);width:110px;flex:none;font-size:12px;padding-top:1px}
+.list .ok{color:var(--ok);font-weight:700;margin-left:auto;white-space:nowrap}
+.sc{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:10px 0}
+.big{font-size:34px;font-weight:700;color:var(--brand2)}
+.drag{width:5px;cursor:col-resize;flex:none}.drag:hover{background:#c9d4ea}
+@media (max-width:860px){body{overflow:auto}.main{flex-direction:column;height:auto}.pal{width:100%;flex-direction:row;overflow-x:auto;padding:6px}.left{width:100%;min-width:0}.qbody{max-height:55vh}.right{min-height:620px}.drag{display:none}.top{gap:8px;padding:0 10px}.top .sec{display:none}.top .logo{font-size:14px}.timer{min-width:0}.modes{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.tabs .t{padding:8px 9px}.card{padding:20px 16px}.tc .n{width:auto}.bar{flex-wrap:wrap}.bar b{white-space:nowrap}.qbox{overflow-x:auto}.hdr td{font-size:11px;padding:3px 5px}.schema{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">SQL Assessment</div>
+  <div class="sec" id="secName">Database Query Question</div>
+  <div class="sp"></div>
+  <button class="btn" id="btnList">☰ Questions</button>
+  <div class="timer" id="timer">00:00:00</div>
+  <button class="btn red" id="btnFinish">Finish Test</button>
+</div>
+<div class="main">
+  <div class="pal" id="pal"></div>
+  <div class="left" id="left">
+    <div class="qhead"><h2 id="qTitle">Question</h2><span class="chip" id="qChip"></span><button class="rev" id="btnRev" title="Mark this question to revisit later">☐ Revisit Later</button></div>
+    <div class="qbody" id="qBody"></div>
+  </div>
+  <div class="drag" id="drag"></div>
+  <div class="right">
+    <div class="bar">
+      <b style="font-size:13.5px">« Enter your Response</b>
+      <select id="dialect" title="Database"><option>MySQL 8.0</option></select>
+      <div class="sp"></div>
+      <span class="note" id="attempted"></span>
+      <button class="ic" id="btnReset" title="Clear the query">↺ Reset</button>
+      <button class="ic" id="btnFont" title="Font size">A±</button>
+    </div>
+    <div class="pane">
+      <div class="view on" id="vQuery"></div>
+      <div class="view" id="vSchema"></div>
+      <div class="view" id="vOutput"><div class="vpad note">Click <b>Run</b> to execute your query on the sample data.</div></div>
+      <div class="view" id="vTests"><div class="vpad note">Click <b>Submit</b> to check your query against all test cases.</div></div>
+    </div>
+    <div class="tabs">
+      <button class="t on" data-v="vQuery">Query</button>
+      <button class="t" data-v="vSchema">View Schema</button>
+      <button class="t" data-v="vOutput">Output</button>
+      <button class="t" data-v="vTests">Test Cases</button>
+      <div class="sp"></div>
+      <button class="btn" id="btnRun">Run</button>
+      <button class="btn pri" id="btnSubmit">Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovStart">
+  <div class="card">
+    <h1>SQL Assessment</h1>
+    <div class="sub">Database query questions · MySQL 8.0</div>
+    <div class="modes">
+      <button class="mode sel" data-m="exam"><b>Mock Test</b><span>2 random questions · 25 minutes · scored like the real test. Hidden test data is not shown.</span></button>
+      <button class="mode" data-m="practice"><b>Practice Mode</b><span>Pick any question from the full bank. No time limit. You can see the expected output for the sample data.</span></button>
+    </div>
+    <div class="row"><span>Question bank:</span><select id="selBank"><option value="all">All questions</option><option value="Set 1">Set 1</option><option value="Set 2">Set 2</option></select></div>
+    <h2>Instructions</h2>
+    <ul class="rules">
+      <li>Write one SQL query (MySQL 8.0 syntax) that returns exactly the columns asked, in the same order.</li>
+      <li>Open <b>View Schema</b> to see the tables and columns. Click <b>Preview</b> on a table to see its sample rows.</li>
+      <li><b>Run</b> executes your query on the sample data and shows the result in <b>Output</b>.</li>
+      <li><b>Submit</b> checks your query on the sample data and on 2 hidden datasets. The result is shown in <b>Test Cases</b>.</li>
+      <li>Your query must work on any data, not only on the sample rows. Do not hard-code IDs or values that are not given in the question.</li>
+      <li>Use ORDER BY only when the question asks for an order. Your queries are saved automatically in this browser.</li>
+    </ul>
+    <div class="row" style="margin-top:18px"><button class="btn pri" id="btnStart" style="padding:10px 26px">Start Test</button><span class="note" id="startNote">Loading database engine…</span></div>
+  </div>
+</div>
+
+<div class="ov" id="ovList" hidden>
+  <div class="card">
+    <h1>Question Bank</h1>
+    <div class="row"><input id="qSearch" placeholder="Search keyword, table or column" style="flex:1"><select id="qFilter"><option value="all">All sets</option><option value="Set 1">Set 1</option><option value="Set 2">Set 2</option></select></div>
+    <div class="list" id="qList"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovPrev" hidden>
+  <div class="card wide">
+    <h1 id="prevTitle">Table</h1>
+    <div class="sub" id="prevSub"></div>
+    <div id="prevBody" style="overflow:auto;max-height:60vh"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovEnd" hidden>
+  <div class="card">
+    <h1>Test Submitted</h1>
+    <div class="sub" id="endSub"></div>
+    <div class="big" id="endScore"></div>
+    <div class="sc" id="endRows"></div>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="btnAgain">Take another mock test</button><button class="btn" id="btnReview">Review my answers</button></div>
+  </div>
+</div>
+
+<script>/*CM_JS*/</script>
+<script>/*SQLJS*/</script>
+<script>/*COMPAT*/</script>
+<script>/*SCHEMAS*/</script>
+<script>
+const WASM_B64 = "/*WASM*/";
+const QS = /*QDATA*/;
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("sqp_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("sqp_" + k, JSON.stringify(v)); }catch(e){} }
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = new URLSearchParams(location.search);
+QS.forEach(q => q.ref = decodeURIComponent(escape(atob(q.ref))));
+const SEEDS = [1, 2, 3];
+
+/* ----------------------------------------------------------- engine */
+let SQL = null;
+const ready = (async () => {
+  const bin = Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0));
+  SQL = await initSqlJs({wasmBinary: bin});
+  $("startNote").textContent = QS.length + " questions in the bank";
+  $("btnStart").disabled = false;
+})().catch(e => { $("startNote").textContent = "Could not start the database engine: " + e.message; });
+const dbCache = {};
+function freshDB(schema, seed){
+  const db = new SQL.Database();
+  MySQLCompat.register(db);
+  SQLSchemas.build(db, schema, seed);
+  return db;
+}
+function exec(schema, seed, sql){
+  const db = freshDB(schema, seed);
+  try { return MySQLCompat.runSQL(db, sql); } finally { db.close(); }
+}
+function expected(q, seed){
+  const k = q.key + "|" + seed;
+  if (!dbCache[k]) dbCache[k] = exec(q.schema, seed, q.ref);
+  return dbCache[k];
+}
+function friendlyErr(e){
+  let m = String(e.message || e);
+  const tbl = m.match(/no such table: (\S+)/); if (tbl) return `Table '${tbl[1]}' doesn't exist. Check the table names in View Schema.`;
+  const col = m.match(/no such column: (\S+)/); if (col) return `Unknown column '${col[1]}' in the query. Check the column names in View Schema.`;
+  const fn = m.match(/no such function: (\S+)/); if (fn) return `FUNCTION ${fn[1]} is not supported here. Use a standard MySQL function (CONCAT, SUBSTRING, YEAR, ROUND, DATEDIFF…).`;
+  m = m.replace(/near "([^"]*)": syntax error/, "You have an error in your SQL syntax near '$1'");
+  if (/incomplete input/.test(m)) m = "You have an error in your SQL syntax: the query is incomplete.";
+  return m;
+}
+
+/* ----------------------------------------------------------- compare */
+function norm(v){
+  if (v === null || v === undefined) return "NULL";
+  if (typeof v === "number") return fmtNum(v);
+  const s = String(v).trim();
+  if (/^-?\d+(\.\d+)?$/.test(s)) return fmtNum(parseFloat(s));
+  return s;
+}
+function fmtNum(x){ const r = Math.round(x * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(2); }
+function cmpVals(a, b){
+  const na = parseFloat(a), nb = parseFloat(b);
+  if (a !== "NULL" && b !== "NULL" && !isNaN(na) && !isNaN(nb) && /^-?\d/.test(a) && /^-?\d/.test(b)) return na - nb;
+  return String(a).toLowerCase() < String(b).toLowerCase() ? -1 : String(a).toLowerCase() > String(b).toLowerCase() ? 1 : 0;
+}
+function check(q, got, exp){
+  if (!got || !got.columns.length) return {ok:false, why:"Your query did not return a result set. Write a SELECT query."};
+  if (got.columns.length !== exp.columns.length) return {ok:false, why:`Expected ${exp.columns.length} column${exp.columns.length > 1 ? "s" : ""}, but your query returned ${got.columns.length}.`};
+  const G = got.values.map(r => r.map(norm)), E = exp.values.map(r => r.map(norm));
+  if (G.length !== E.length) return {ok:false, why:`Expected ${E.length} row${E.length === 1 ? "" : "s"}, but your query returned ${G.length}.`};
+  const key = r => r.join("\u0001");
+  const gs = G.map(key).sort(), es = E.map(key).sort();
+  for (let i = 0; i < gs.length; i++) if (gs[i] !== es[i]) return {ok:false, why:"The rows returned do not match the expected output."};
+  if (q.order){
+    for (let i = 1; i < G.length; i++){
+      for (const [c, dir] of q.order){
+        const d = cmpVals(G[i - 1][c], G[i][c]) * (dir === "desc" ? -1 : 1);
+        if (d < 0) break;
+        if (d > 0) return {ok:false, why:"The rows are correct, but they are not in the order asked in the question."};
+      }
+    }
+  }
+  const hn = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const warn = got.columns.some((c, i) => hn(c) !== hn(q.cols[i])) ? `Column headings should be: ${q.cols.join(", ")}` : "";
+  return {ok:true, warn};
+}
+
+/* ----------------------------------------------------------- state */
+const S = {mode:"exam", list:[], cur:0, start:0, limit:0, timerId:0, done:LS.get("done", {}), font:LS.get("font", 14), ended:false, best:{}, rev:{}};
+let ed = null;
+const curQ = () => S.list[S.cur];
+const codeKey = q => "q_" + q.key;
+const STARTER = "-- Write your MySQL query below\n";
+
+function initEditor(){
+  const w = $("vQuery");
+  if (window.CodeMirror){
+    ed = CodeMirror(w, {mode:"text/x-mysql", lineNumbers:true, indentUnit:4, tabSize:4, matchBrackets:true, autoCloseBrackets:true, lineWrapping:true,
+      extraKeys:{Tab: cm => cm.replaceSelection("    ", "end")}});
+    ed.on("change", save);
+  } else {
+    const ta = document.createElement("textarea"); ta.spellcheck = false; w.appendChild(ta);
+    ta.addEventListener("input", save);
+    ed = {getValue:() => ta.value, setValue:v => ta.value = v, ta};
+  }
+  font();
+}
+function font(){ document.querySelectorAll("#vQuery .CodeMirror, #vQuery textarea").forEach(e => e.style.fontSize = S.font + "px"); if (ed && ed.refresh) ed.refresh(); }
+let st = 0;
+function save(){ clearTimeout(st); st = setTimeout(() => { const q = curQ(); if (!q) return; const v = ed.getValue(); LS.set(codeKey(q), v); const att = LS.get("att", {}); const a = !!v.replace(/--.*$/mg, "").trim(); if (!!att[q.key] !== a){ if (a) att[q.key] = 1; else delete att[q.key]; LS.set("att", att); renderPal(); } }, 300); }
+function setCode(v){ ed.setValue(v); if (ed.clearHistory){ ed.clearHistory(); ed.setCursor(ed.lineCount(), 0); setTimeout(() => ed.refresh(), 0); } }
+
+function show(v){
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
+  document.querySelectorAll(".tabs .t").forEach(x => x.classList.toggle("on", x.dataset.v === v));
+  if (v === "vQuery" && ed.refresh){ ed.refresh(); ed.focus(); }
+}
+function renderQ(){
+  const q = curQ(); if (!q) return;
+  $("qTitle").textContent = "Question " + (S.cur + 1);
+  $("qChip").textContent = S.mode === "exam" ? "Database Query" : q.set;
+  $("btnRev").classList.toggle("on", !!S.rev[q.key]); $("btnRev").textContent = (S.rev[q.key] ? "☑" : "☐") + " Revisit Later";
+  $("qBody").innerHTML =
+    `<h3>How to Attempt?</h3><p>Write an SQL query to display:</p>` +
+    `<div class="qbox"><p>${esc(q.text)}</p><p>Your output should have ${q.cols.length} column${q.cols.length > 1 ? "s" : ""} as given below:</p>` +
+    `<table class="hdr"><tr>${q.cols.map(c => `<td>${esc(c.toUpperCase())}</td>`).join("")}</tr></table></div>` +
+    (q.note ? `<div class="qnote"><b>Note:</b> ${esc(q.note)}</div>` : "") +
+    `<p>You can view the database schema by clicking the <b>View Schema</b> tab at the bottom of the query window on the right-hand side of the screen.</p>` +
+    `<p class="note">Database: ${esc(SQLSchemas.SCHEMAS[q.schema].name)} (${Object.keys(SQLSchemas.SCHEMAS[q.schema].tables).length} tables)</p>` +
+    (S.mode === "practice" ? `<div class="row"><button class="btn" id="btnExp">Show expected output (sample data)</button></div><div id="expBox" style="margin-top:10px"></div>` : "");
+  if ($("btnExp")) $("btnExp").onclick = () => {
+    const b = $("expBox"); if (b.innerHTML){ b.innerHTML = ""; return; }
+    try { b.innerHTML = tableHtml(expected(q, SEEDS[0]), 200); } catch (e) { b.textContent = e.message; }
+  };
+  $("qBody").scrollTop = 0;
+  setCode(LS.get(codeKey(q), null) || STARTER);
+  renderSchema(q);
+  const last = S.best[q.key];
+  $("vOutput").innerHTML = `<div class="vpad note">Click <b>Run</b> to execute your query on the sample data.</div>`;
+  $("vTests").innerHTML = last ? last.html : `<div class="vpad note">Click <b>Submit</b> to check your query against all test cases.</div>`;
+  show("vQuery"); renderPal();
+}
+function renderPal(){
+  const att = LS.get("att", {});
+  $("pal").innerHTML = `<div class="lbl">Q</div>` + S.list.map((q, i) =>
+    `<button data-i="${i}" class="${i === S.cur ? "cur " : ""}${(S.mode === "exam" ? (S.best[q.key] || {}).pass === 3 : S.done[q.key] === 3) ? "done" : att[q.key] ? "att" : ""}" title="${esc(q.text.slice(0, 80))}">${i + 1}${S.rev[q.key] ? "*" : ""}</button>`).join("");
+  const n = S.list.filter(q => att[q.key]).length;
+  $("attempted").textContent = S.mode === "exam" ? `Attempted: ${n}/${S.list.length}` : "";
+}
+function renderSchema(q){
+  const sc = SQLSchemas.SCHEMAS[q.schema];
+  $("vSchema").innerHTML = `<div class="vpad" style="padding-bottom:0"><b>View Schema</b> · <span class="note">${esc(sc.name)} database. PK = primary key, FK = foreign key. Click Preview to see sample rows.</span></div><div class="schema">` +
+    Object.entries(sc.tables).map(([t, cols]) => `<div class="tbl"><div class="h"><span>${esc(t)}</span><button data-t="${esc(t)}">Preview</button></div>` +
+      cols.map(([n, ty, k]) => `<div class="c">${k === "PK" ? `<b>${esc(n)}</b>` : `<span class="${k ? "fk" : ""}">${esc(n)}</span>`}<span>${esc(ty)}${k === "PK" ? " · PK" : k ? " · FK→" + esc(k.split(" ")[1]) : ""}</span></div>`).join("") + `</div>`).join("") + `</div>`;
+}
+function tableHtml(r, max){
+  if (!r || !r.columns.length) return `<div class="msg info">${esc(r && r.info ? r.info : "Query executed. No result set.")}</div>`;
+  const rows = r.values.slice(0, max);
+  return `<table class="res"><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>` +
+    rows.map(v => `<tr>${v.map(x => x === null ? `<td class="nul">NULL</td>` : `<td>${esc(typeof x === "number" && !Number.isInteger(x) ? +x.toFixed(4) : x)}</td>`).join("")}</tr>`).join("") + `</table>` +
+    `<div class="note" style="margin-top:6px">${r.values.length} row${r.values.length === 1 ? "" : "s"}${r.values.length > max ? ` (showing first ${max})` : ""}</div>`;
+}
+
+/* ----------------------------------------------------------- run / submit */
+async function run(){
+  await ready; if (S.ended) return;
+  const q = curQ(); const sql = ed.getValue(); LS.set(codeKey(q), sql);
+  show("vOutput");
+  if (!sql.replace(/--.*$/mg, "").trim()){ $("vOutput").innerHTML = `<div class="vpad"><div class="msg bad">Write a query first.</div></div>`; return; }
+  const t0 = performance.now();
+  let r;
+  try { r = exec(q.schema, SEEDS[0], sql); }
+  catch (e) { $("vOutput").innerHTML = `<div class="vpad"><div class="msg bad">Error</div><div class="err">${esc(friendlyErr(e))}</div></div>`; return; }
+  const ms = Math.round(performance.now() - t0);
+  const c = check(q, r, expected(q, SEEDS[0]));
+  $("vOutput").innerHTML = `<div class="vpad"><div class="msg ${c.ok ? "ok" : "info"}">Query executed in ${ms} ms on the sample data.${c.ok ? " The output matches the expected output for the sample data." : ""}${c.warn ? " " + esc(c.warn) + "." : ""}</div>${tableHtml(r, 500)}</div>`;
+}
+async function submit(){
+  await ready; if (S.ended) return;
+  const q = curQ(); const sql = ed.getValue(); LS.set(codeKey(q), sql);
+  show("vTests");
+  if (!sql.replace(/--.*$/mg, "").trim()){ $("vTests").innerHTML = `<div class="vpad"><div class="msg bad">Write a query first.</div></div>`; return; }
+  $("vTests").innerHTML = `<div class="vpad"><span class="spin"></span>Evaluating…</div>`;
+  await new Promise(r => setTimeout(r, 30));
+  let pass = 0, html = "", firstErr = "", warn = "";
+  SEEDS.forEach((seed, i) => {
+    let res, msg;
+    try { const r = exec(q.schema, seed, sql); const c = check(q, r, expected(q, seed)); res = c.ok; msg = c.ok ? "Passed" : c.why; if (c.warn) warn = c.warn; }
+    catch (e) { res = false; msg = "Error"; firstErr = firstErr || friendlyErr(e); }
+    if (res) pass++;
+    const name = i === 0 ? "Test Case 1 (Sample)" : `Test Case ${i + 1} (Hidden)`;
+    const showWhy = res || i === 0 || S.mode === "practice";
+    html += `<div class="tc ${res ? "p" : "f"}"><span class="d"></span><span class="n">${name}</span><span class="s">${esc(showWhy ? msg : (msg === "Error" ? "Error" : "Failed"))}</span></div>`;
+  });
+  const all = pass === SEEDS.length;
+  html = `<div class="vpad"><div class="msg ${all ? "ok" : pass ? "info" : "bad"}"><b>${pass}/${SEEDS.length} test cases passed.</b> ${all ? "Your query is correct." : pass ? "Your query works for some data but not all. Check conditions, joins, grouping and order." : ""}</div>` + html +
+    (firstErr ? `<div class="err">${esc(firstErr)}</div>` : "") + (warn ? `<div class="note" style="margin-top:8px">Tip: ${esc(warn)}.</div>` : "") + `</div>`;
+  $("vTests").innerHTML = html;
+  const prev = S.best[q.key];
+  if (!prev || pass >= prev.pass) S.best[q.key] = {pass, html};
+  if (S.mode === "practice"){ S.done[q.key] = Math.max(S.done[q.key] || 0, pass); LS.set("done", S.done); }
+  renderPal();
+}
+
+/* ----------------------------------------------------------- flow */
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+async function startTest(){
+  await ready; if (!SQL) return;
+  const bank = $("selBank").value;
+  const pool = QS.filter(q => bank === "all" || q.set === bank);
+  S.ended = false; S.best = {}; S.rev = {};
+  if (S.mode === "exam"){
+    const p = shuffle(pool); const a = p[0]; const b = p.find(x => x.schema !== a.schema) || p[1];
+    S.list = [a, b]; S.limit = 25 * 60;
+    S.list.forEach(q => { try { localStorage.removeItem("sqp_" + codeKey(q)); } catch(e){} });
+    const att = LS.get("att", {}); S.list.forEach(q => delete att[q.key]); LS.set("att", att);
+    $("secName").textContent = "Database Query Question · 2 Questions"; $("btnList").style.display = "none"; $("btnFinish").textContent = "Finish Test";
+  } else {
+    S.list = pool; S.limit = 0; $("secName").textContent = "SQL Practice · " + pool.length + " Questions"; $("btnList").style.display = ""; $("btnFinish").textContent = "Exit";
+  }
+  S.cur = 0; S.start = Date.now(); $("ovStart").hidden = true;
+  renderQ(); tick(); clearInterval(S.timerId); S.timerId = setInterval(tick, 1000);
+}
+function fmt(s){ s = Math.max(0, Math.floor(s)); return [s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, "0")).join(":"); }
+function tick(){
+  const el = (Date.now() - S.start) / 1000;
+  if (S.limit){ const left = S.limit - el; $("timer").textContent = fmt(left); $("timer").classList.toggle("low", left < 180); if (left <= 0 && !S.ended) finish(true); }
+  else $("timer").textContent = fmt(el);
+}
+function finish(auto){
+  if (S.mode === "practice"){ clearInterval(S.timerId); $("ovStart").hidden = false; return; }
+  if (!auto && !confirm("Finish the test? Your best submitted result for each question will be counted.")) return;
+  S.ended = true; clearInterval(S.timerId);
+  const rows = S.list.map(q => [q, (S.best[q.key] || {}).pass || 0]);
+  const tot = rows.reduce((a, r) => a + r[1], 0);
+  $("endSub").textContent = (auto ? "Time is over. " : "") + "Time taken: " + fmt(Math.min(S.limit, (Date.now() - S.start) / 1000));
+  $("endScore").textContent = Math.round(tot / (rows.length * SEEDS.length) * 100) + "%";
+  $("endRows").innerHTML = rows.map(([q, s], i) => `<div>Question ${i + 1}: ${esc(q.text.slice(0, 90))}${q.text.length > 90 ? "…" : ""}</div><div><b>${s}/${SEEDS.length}</b> test cases</div>`).join("") +
+    `<div class="note" style="grid-column:1/-1">Tip: always click Submit after your final change. Check the column count, the aliases, the WHERE conditions and the ORDER BY before submitting.</div>`;
+  $("ovEnd").hidden = false;
+}
+function renderList(){
+  const s = $("qSearch").value.toLowerCase(), f = $("qFilter").value;
+  $("qList").innerHTML = S.list.map((q, i) => [q, i]).filter(([q]) => (f === "all" || q.set === f) && (!s || (q.text + " " + q.cols.join(" ") + " " + q.schema + " " + Object.keys(SQLSchemas.SCHEMAS[q.schema].tables).join(" ")).toLowerCase().includes(s)))
+    .map(([q, i]) => `<button data-i="${i}"><span class="k">${esc(q.set)} · ${esc(SQLSchemas.SCHEMAS[q.schema].name.split(" ")[0])}</span><span>${i + 1}. ${esc(q.text.length > 110 ? q.text.slice(0, 110) + "…" : q.text)}</span>${S.done[q.key] === 3 ? '<span class="ok">✓ 3/3</span>' : S.done[q.key] != null ? `<span class="ok" style="color:var(--warn)">${S.done[q.key]}/3</span>` : ""}</button>`).join("") || `<div style="padding:12px" class="note">No questions match.</div>`;
+}
+function go(i){ if (i < 0 || i >= S.list.length) return; LS.set(codeKey(curQ()), ed.getValue()); S.cur = i; renderQ(); }
+function preview(t){
+  const q = curQ();
+  try {
+    const r = exec(q.schema, SEEDS[0], `SELECT * FROM "${t}"`);
+    $("prevTitle").textContent = t; $("prevSub").textContent = "Sample data · " + r.values.length + " rows. Hidden test data has the same columns but different rows.";
+    $("prevBody").innerHTML = tableHtml(r, 300); $("ovPrev").hidden = false;
+  } catch (e) { alert(e.message); }
+}
+
+/* ----------------------------------------------------------- wire */
+$("btnStart").disabled = true;
+initEditor();
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => { document.querySelectorAll(".mode").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); S.mode = b.dataset.m; $("btnStart").textContent = S.mode === "exam" ? "Start Test" : "Start Practice"; });
+$("btnStart").onclick = startTest;
+document.querySelectorAll(".tabs .t").forEach(b => b.onclick = () => show(b.dataset.v));
+$("pal").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
+$("vSchema").onclick = e => { const b = e.target.closest("[data-t]"); if (b) preview(b.dataset.t); };
+$("btnRun").onclick = run; $("btnSubmit").onclick = submit;
+$("btnReset").onclick = () => { if (confirm("Clear your query for this question?")){ setCode(STARTER); save(); show("vQuery"); } };
+$("btnFont").onclick = () => { S.font = S.font >= 18 ? 12 : S.font + 2; LS.set("font", S.font); font(); };
+$("btnRev").onclick = () => { const q = curQ(); S.rev[q.key] = !S.rev[q.key]; renderQ(); };
+$("btnFinish").onclick = () => finish(false);
+$("btnList").onclick = () => { renderList(); $("ovList").hidden = false; $("qSearch").focus(); };
+$("qSearch").oninput = renderList; $("qFilter").onchange = renderList;
+$("qList").onclick = e => { const b = e.target.closest("button"); if (b){ $("ovList").hidden = true; go(+b.dataset.i); } };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest(".ov").hidden = true);
+$("btnAgain").onclick = () => { $("ovEnd").hidden = true; $("ovStart").hidden = false; };
+$("btnReview").onclick = () => { $("ovEnd").hidden = true; };
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); e.shiftKey ? submit() : run(); } });
+(() => { const d = $("drag"), L = $("left"); let x0, w0; d.onmousedown = e => { x0 = e.clientX; w0 = L.offsetWidth; document.onmousemove = m => { L.style.width = Math.max(280, Math.min(window.innerWidth - 420, w0 + m.clientX - x0)) + "px"; if (ed.refresh) ed.refresh(); }; document.onmouseup = () => document.onmousemove = null; }; })();
+if (P.get("mode") === "practice") document.querySelector('.mode[data-m="practice"]').click();
+</script>
+</body>
+</html>
