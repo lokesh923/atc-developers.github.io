@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python MCQ – Live Practice</title>
+<style>
+:root{--ink:#1d2433;--mut:#5d6778;--line:#dfe3ea;--brand:#1a56db;--brand2:#0e3a9c;--ok:#0f9d58;--bad:#d93025;--warn:#e37400;--head:#16213e;--side:#123a7a;--acc:#1f6f5c}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.55 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;cursor:pointer}
+.top{position:fixed;top:0;left:0;right:0;height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:16px;z-index:20;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.top h1{margin:0;font-size:19px;color:var(--brand2);font-weight:700;white-space:nowrap}
+.top .sp{flex:1}
+.top .meta{font-size:12px;color:var(--mut);text-align:right;line-height:1.3}
+.clock{display:flex;align-items:flex-start;gap:6px;color:var(--brand2);font:700 30px/1 "Segoe UI",Arial;min-width:118px;justify-content:flex-end}
+.clock .u{display:flex;flex-direction:column;align-items:center}.clock small{font:400 11px/1.4 Arial;color:var(--mut)}
+.clock.low{color:var(--bad)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:5px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b7c0ce}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand2)}
+.wrap{display:flex;padding-top:64px;min-height:100%}
+.side{width:200px;flex:none;background:var(--side);color:#fff;padding:16px 14px;position:fixed;top:64px;bottom:0;left:0;overflow-y:auto}
+.side h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{height:30px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:4px;font-size:12.5px;font-weight:600;padding:0}
+.grid button.ans{background:#2ecc71;border-color:#2ecc71;color:#08331b}
+.grid button.mk{box-shadow:inset 0 -3px 0 #ffb300}
+.grid button.right{background:#2ecc71;border-color:#2ecc71;color:#08331b}.grid button.wrong{background:#ff6b6b;border-color:#ff6b6b;color:#3d0a0a}
+.legend{font-size:12px;margin-top:12px;line-height:1.9;opacity:.9}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.side .count{margin-top:12px;font-size:13px}
+.content{flex:1;min-width:0;margin-left:200px;padding:18px 34px 120px;max-width:1180px}
+.q{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.qt{display:flex;gap:10px}
+.qt .n{font-weight:700;white-space:nowrap}
+.qt .tx{flex:1}
+.mark{border:0;background:none;color:var(--mut);font-size:12.5px;white-space:nowrap}.mark.on{color:var(--warn);font-weight:600}
+pre.code{background:#0f1525;color:#e6edf7;border-radius:8px;padding:12px 14px;font:13.5px/1.5 Consolas,"Courier New",monospace;overflow-x:auto;margin:12px 0 4px 44px;max-width:860px;white-space:pre}
+.fig{margin:14px 0 4px 44px;overflow-x:auto}
+.fig pre.code{margin-left:0}
+.fig svg{max-width:100%;height:auto}
+.qt code{background:#f1f3f8;padding:1px 5px;border-radius:4px;font:13.5px Consolas,monospace}
+.ops{display:flex;gap:16px;margin:14px 0 0 0}
+.ops .l{font-weight:700;width:38px;flex:none;padding-top:6px}
+.ops ol{list-style:none;margin:0;padding:0;flex:1}
+.ops li{margin:2px 0}
+.ops label{display:flex;align-items:flex-start;gap:10px;padding:5px 8px;border-radius:6px;cursor:pointer;width:fit-content;max-width:100%}
+.ops label:hover{background:#f2f6fd}
+.ops .k{width:20px;color:var(--mut);flex:none}
+.ops input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--brand);flex:none}
+.ops .ot{white-space:pre-wrap}
+.ops .ot.mono{font:14px/1.45 Consolas,monospace}
+.ops label.sel{background:#eaf1ff}
+.ops label.right{background:#e3f6ea;outline:1px solid #8fd4a8}.ops label.wrong{background:#fdeaea;outline:1px solid #f1a9a3}
+.exp{margin:12px 0 0 54px;background:#f6f9ff;border:1px solid #d6e2fb;border-radius:8px;padding:10px 14px;font-size:14px}
+.exp b{color:var(--brand2)}
+.exp .nt{color:#8a5a00;margin-top:6px;font-size:13px}
+.chk{margin:10px 0 0 54px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#eef2fb;color:var(--brand2);font-weight:600;margin-left:6px;white-space:nowrap}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px;flex-wrap:wrap}
+.filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px;padding:12px 14px;background:#f6f8fb;border:1px solid var(--line);border-radius:8px}
+.filter select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:5px}
+.ov{position:fixed;inset:0;background:rgba(14,22,40,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov[hidden]{display:none}
+.card{background:#fff;border-radius:10px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.card h1{margin:0 0 4px;font-size:22px}.card h2{font-size:16px;margin:18px 0 8px}
+.card .sub{color:var(--mut);margin-bottom:14px}
+.big{font-size:38px;font-weight:700;color:var(--brand2)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.bars div{display:flex;align-items:center;gap:10px;font-size:13px;margin:5px 0}
+.bars .nm{width:220px;flex:none}.bars .tr{flex:1;height:10px;background:#eef1f6;border-radius:5px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--brand)}
+.bars .v{width:56px;text-align:right;color:var(--mut)}
+.land{position:fixed;inset:0;z-index:40;overflow-y:auto;background:linear-gradient(160deg,#16213e 0%,var(--acc) 55%,#eef2f8 55.1%)}
+.land[hidden]{display:none}
+.lwrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.lwrap[hidden]{display:none}
+.hero{max-width:860px;width:100%;background:#fff;border-radius:14px;padding:36px 36px;box-shadow:0 16px 50px rgba(0,0,0,.25);text-align:center}
+.hero .kick{display:inline-block;background:#eef2fb;color:var(--brand2);font-weight:700;font-size:12px;letter-spacing:.6px;padding:4px 12px;border-radius:20px;text-transform:uppercase}
+.hero h1{font-size:31px;line-height:1.2;margin:14px 0 10px;color:var(--head)}
+.hero p{color:var(--mut);font-size:15.5px;max-width:660px;margin:0 auto 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 16px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:14px 8px;display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:24px;color:var(--brand)}.stats span{font-size:12.5px;color:var(--mut)}
+.topics{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 22px}
+.topics span{background:#f3f6fb;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12.5px}
+.big2{padding:12px 30px;font-size:15px}
+.fmt{max-width:820px;max-height:none}
+.ft{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
+.ft th{width:34%;text-align:left;background:#f3f6fb;padding:9px 12px;border:1px solid var(--line);color:var(--head)}
+.ft td{padding:9px 12px;border:1px solid var(--line)}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.mode{border:1.5px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+.mode:hover,.mode.sel{border-color:var(--brand);background:#f5f8ff}
+.mode b{display:block;font-size:14.5px;margin-bottom:3px}.mode span{color:var(--mut);font-size:12.5px}
+.rules{margin:0;padding-left:18px}.rules li{margin:3px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.note{font-size:12.5px;color:var(--mut)}
+#navBtn{display:none}
+@media (max-width:860px){
+ .side{transform:translateX(-100%);transition:transform .2s;z-index:30;width:230px}.side.open{transform:none}
+ .content{margin-left:0;padding:14px 14px 110px}#navBtn{display:inline-block}
+ .top{padding:0 12px;gap:10px}.top h1{font-size:15px}.top .meta{display:none}.clock{font-size:24px;min-width:0}
+ pre.code,.fig,.exp,.chk{margin-left:0}.ops{gap:8px}.ops .l{display:none}
+ .modes,.kpi,.stats{grid-template-columns:1fr 1fr}.hero{padding:26px 18px}.hero h1{font-size:23px}.card{padding:20px 16px}.bars .nm{width:130px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="btn" id="navBtn">☰</button>
+  <h1 id="ttl"></h1>
+  <div class="sp"></div>
+  <div class="meta" id="meta"></div>
+  <div class="clock" id="clock"><div class="u"><span id="cm">00</span><small>min</small></div><span>:</span><div class="u"><span id="cs">00</span><small>sec</small></div></div>
+</div>
+<div class="wrap">
+  <aside class="side" id="side">
+    <h4>Questions</h4>
+    <div class="grid" id="grid"></div>
+    <div class="count" id="count"></div>
+    <div class="legend"><i style="background:#2ecc71"></i>Answered<br><i style="border:1px solid rgba(255,255,255,.5)"></i>Not answered<br><i style="box-shadow:inset 0 -3px 0 #ffb300;border:1px solid rgba(255,255,255,.5)"></i>Marked for review</div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="btnSideSubmit" style="width:100%">Submit Test</button></div>
+  </aside>
+  <main class="content" id="content"></main>
+</div>
+
+<div class="land" id="ovStart">
+  <div class="lwrap" id="stepIntro">
+    <div class="hero">
+      <div class="kick" id="kick"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroText"></p>
+      <div class="stats">
+        <div><b id="statQ">0</b><span>Questions in the bank</span></div>
+        <div><b>10 Q</b><span>Questions per mock test</span></div>
+        <div><b>15 min</b><span>Mock test time</span></div>
+        <div><b id="statCode">0</b><span>Code &amp; image based</span></div>
+      </div>
+      <div class="topics" id="topics"></div>
+      <button class="btn pri big2" id="btnNext">View Test Format →</button>
+    </div>
+  </div>
+  <div class="lwrap" id="stepFormat" hidden>
+    <div class="card fmt">
+      <h1>Test Format</h1>
+      <div class="sub">Read the format carefully before you start.</div>
+      <table class="ft">
+        <tr><th>Section</th><td id="fSection"></td></tr>
+        <tr><th>Mock test</th><td>10 multiple-choice questions, 15 minutes, one common timer</td></tr>
+        <tr><th>Question types</th><td id="fTypes"></td></tr>
+        <tr><th>Marking</th><td>1 mark for each correct answer, no negative marking. Options are shuffled every attempt.</td></tr>
+        <tr><th>Navigation</th><td>All questions on one page. Jump with the numbers on the left; mark questions for review.</td></tr>
+        <tr><th>Submission</th><td>Submitted automatically when the timer reaches 00 : 00.</td></tr>
+      </table>
+      <h2>Choose a mode</h2>
+      <div class="modes">
+        <button class="mode sel" data-m="mock"><b>Mock Test</b><span>10 random hard questions from all topics, 15 minutes.</span></button>
+        <button class="mode" data-m="mock20"><b>Long Mock</b><span>20 questions, 30 minutes, for deeper practice.</span></button>
+        <button class="mode" data-m="practice"><b>Practice Mode</b><span>All questions, topic filter, check each answer with its explanation.</span></button>
+      </div>
+      <h2>Instructions</h2>
+      <ul class="rules">
+        <li>Read code carefully: most questions ask for the exact output, including spacing and order.</li>
+        <li>Some questions show a diagram or a code image; answer from what the figure shows.</li>
+        <li>After submitting you get your score, topic-wise accuracy and an explanation for every question.</li>
+      </ul>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="btnBack">← Back</button><button class="btn pri" id="btnStart" style="padding:10px 26px">Start Test</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovEnd" hidden>
+  <div class="card">
+    <h1>Test Submitted</h1>
+    <div class="sub" id="endSub"></div>
+    <div class="big" id="endScore"></div>
+    <div class="kpi" id="kpi"></div>
+    <h2>Topic-wise accuracy</h2>
+    <div class="bars" id="topicBars"></div>
+    <div class="row" style="margin-top:18px"><button class="btn pri" id="btnReview">Review answers & explanations</button><button class="btn" id="btnAgain">Take another test</button></div>
+  </div>
+</div>
+
+<script>
+const TRACK = {"id":"python","name":"Python MCQ","kick":"Cluster 2 · Python · MCQ section","hero":"Attend Cognizant Actual-Level Python MCQs","text":"Hard Python MCQs covering the Cluster 2 syllabus: syntax, data structures, functions, OOP, file handling, modules and exception handling. Every code answer has been run.","section":"MCQ – Python (Skill Cluster 2)","types":"Code output, concept and image-based (code image) questions","figs":{"pyAbc":"<pre class=\"code\">from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Square(Shape):\n    def __init__(self, s):\n        self.s = s\n    def perimeter(self):\n        return 4 * self.s\n\nprint(Square(3).area())</pre>"}};
+const QBANK = [{"topic":"Syntax & Basics","q":"What is the output?","code":"print(7 // -2, -7 % 3, 2 ** 3 ** 2)","o":["-4 2 512","-3 -1 64","-4 2 64","-3 2 512"],"a":0,"e":"Floor division rounds toward −∞: 7 // −2 = −4. The modulo takes the sign of the divisor: −7 % 3 = 2. ** is right-associative: 2 ** (3 ** 2) = 2 ** 9 = 512."},{"topic":"Syntax & Basics","q":"What does this print?","code":"a = [1, 2, 3]\nb = a\na += [4]\nc = a\na = a + [5]\nprint(b, c, a)","o":["[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3, 4, 5]","[1, 2, 3] [1, 2, 3, 4] [1, 2, 3, 4, 5]","[1, 2, 3, 4, 5] [1, 2, 3, 4, 5] [1, 2, 3, 4, 5]","[1, 2, 3, 4] [1, 2, 3, 4, 5] [1, 2, 3, 4, 5]"],"a":0,"e":"+= changes the list in place, so b sees [1, 2, 3, 4]. a = a + [5] creates a new list and rebinds only a; b and c still point to the old list."},{"topic":"Syntax & Basics","q":"What is the output?","code":"x = 0 or [] or \"py\" and 0 or None\nprint(x, bool(\"False\"), 3 < 5 > 4)","o":["None True True","py False True","0 True False","None False True"],"a":0,"e":"and binds tighter than or: 0 or [] or (\"py\" and 0) or None → each is falsy until None, the last value. bool(\"False\") is True (non-empty string). 3 < 5 > 4 is chained: 3 < 5 and 5 > 4 → True."},{"topic":"Syntax & Basics","q":"What is printed?","code":"s = \"PythonCoding\"\nprint(s[::-3], s[-3:2:-2], s[100:])","o":["gdnt ionh","gdoh ionh","gdnt inh","tnd ionh"],"a":0,"e":"Indexes: P0 y1 t2 h3 o4 n5 C6 o7 d8 i9 n10 g11. s[::-3] takes 11, 8, 5, 2 → g d n t. s[-3:2:-2] starts at index 9 and steps −2 while staying above 2: 9, 7, 5, 3 → i o n h. s[100:] is an empty string (no error)."},{"topic":"Data Structures","q":"What does this print?","code":"d = {}\nd[1] = \"a\"\nd[1.0] = \"b\"\nd[True] = \"c\"\nprint(d, len({1, 1.0, True, \"1\"}))","o":["{1: 'c'} 2","{1: 'a', 1.0: 'b', True: 'c'} 4","{1: 'c'} 4","{True: 'c'} 2"],"a":0,"e":"1, 1.0 and True are equal and have the same hash, so they are the same key; the first key object (1) is kept and the value is overwritten to 'c'. The set holds 1 and '1' → 2 items."},{"topic":"Data Structures","q":"What is the output?","code":"m = [[0] * 3] * 3\nm[0][0] = 1\nn = [[0] * 3 for _ in range(3)]\nn[0][0] = 1\nprint(m[2][0], n[2][0])","o":["1 0","0 0","1 1","0 1"],"a":0,"e":"[[0]*3]*3 repeats the same inner list 3 times, so changing m[0][0] shows in every row. The list comprehension creates 3 separate lists."},{"topic":"Data Structures","q":"What does this print?","code":"t = (1, [2, 3])\ntry:\n    t[1] += [4]\nexcept TypeError:\n    print(\"TypeError\", end=\" \")\nprint(t)","o":["TypeError (1, [2, 3, 4])","(1, [2, 3, 4])","TypeError (1, [2, 3])","(1, [2, 3])"],"a":0,"e":"The list inside the tuple is extended in place first, then the assignment t[1] = ... fails because tuples are immutable. So the TypeError is raised but the list has already changed."},{"topic":"Data Structures","q":"What is printed?","code":"from collections import Counter, deque\nc = Counter(\"mississippi\")\nd = deque([1, 2, 3], maxlen=3)\nd.append(4); d.appendleft(0)\nprint(c.most_common(2), list(d))","o":["[('i', 4), ('s', 4)] [0, 2, 3]","[('s', 4), ('i', 4)] [0, 2, 3]","[('i', 4), ('s', 4)] [0, 1, 2]","[('i', 4), ('s', 4)] [2, 3, 4]"],"a":0,"e":"i and s both appear 4 times; ties keep first-seen order (i before s). With maxlen 3, append(4) drops 1 → [2, 3, 4]; appendleft(0) drops 4 → [0, 2, 3]."},{"topic":"Data Structures","q":"What does this print?","code":"a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(a - b, a ^ b, a & b <= {3, 4, 9})","o":["{1, 2} {1, 2, 5} True","{1, 2} {1, 2, 5} False","{1, 2, 5} {1, 2} True","{5} {1, 2, 5} True"],"a":0,"e":"a − b = {1, 2}; symmetric difference a ^ b = {1, 2, 5}; a & b = {3, 4}, which is a subset of {3, 4, 9} → True."},{"topic":"Data Structures","q":"What is the output?","code":"nums = [3, 1, 2]\nprint(sorted(nums, key=lambda x: -x), nums.sort(), nums)","o":["[3, 2, 1] None [1, 2, 3]","[3, 2, 1] [1, 2, 3] [1, 2, 3]","[1, 2, 3] None [3, 1, 2]","[3, 2, 1] None [3, 1, 2]"],"a":0,"e":"sorted returns a new list. list.sort() sorts in place and returns None. The arguments are evaluated left to right, so the last nums is already sorted."},{"topic":"Functions","q":"What does this print?","code":"def add(x, items=[]):\n    items.append(x)\n    return items\nprint(add(1), add(2), add(3, []))","o":["[1, 2] [1, 2] [3]","[1] [2] [3]","[1] [1, 2] [3]","[1, 2, 3] [1, 2, 3] [3]"],"a":0,"e":"The default list is created once when the function is defined and shared by every call that uses it. add(1) and add(2) return the same list object, which holds [1, 2] when printed."},{"topic":"Functions","q":"What is printed?","code":"def f(a, b=2, *args, c, **kw):\n    return a + b + sum(args) + c + len(kw)\nprint(f(1, 3, 5, 7, c=10, x=0, y=0))","o":["28","26","Error: c needs a default","24"],"a":0,"e":"a = 1, b = 3, args = (5, 7), c = 10, kw has 2 keys → 1 + 3 + 12 + 10 + 2 = 28. A parameter after *args is keyword-only, so it does not need a default."},{"topic":"Functions","q":"What does this print?","code":"x = 10\ndef outer():\n    x = 20\n    def inner():\n        nonlocal x\n        x += 1\n        return x\n    inner()\n    return x\nprint(outer(), x)","o":["21 10","21 21","11 10","20 10"],"a":0,"e":"nonlocal makes inner change outer's x (20 → 21). The global x is untouched."},{"topic":"Functions","q":"What is the output?","code":"fs = [lambda: i for i in range(3)]\ngs = [lambda i=i: i for i in range(3)]\nprint([f() for f in fs], [g() for g in gs])","o":["[2, 2, 2] [0, 1, 2]","[0, 1, 2] [0, 1, 2]","[2, 2, 2] [2, 2, 2]","[0, 1, 2] [2, 2, 2]"],"a":0,"e":"Closures look up i when called, after the loop ended (i = 2). A default argument captures the value at definition time."},{"topic":"Functions","q":"What does this generator code print?","code":"def gen():\n    yield 1\n    x = yield 2\n    yield x * 10\ng = gen()\nprint(next(g), next(g), g.send(5))","o":["1 2 50","1 2 None","1 5 50","1 2 10"],"a":0,"e":"next gives 1, next gives 2 and pauses at x = yield 2. send(5) resumes with x = 5 and yields 50."},{"topic":"Functions","q":"What is printed?","code":"def deco(fn):\n    def wrap(*a):\n        return fn(*a) * 2\n    return wrap\n@deco\n@deco\ndef sq(n):\n    return n * n\nprint(sq(3), sq.__name__)","o":["36 wrap","18 sq","36 sq","81 wrap"],"a":0,"e":"Two decorators double the result twice: 9 × 2 × 2 = 36. Without functools.wraps the function's name becomes 'wrap'."},{"topic":"OOP","q":"What does this print?","code":"class A:\n    def who(self): return \"A\"\nclass B(A):\n    def who(self): return \"B\" + super().who()\nclass C(A):\n    def who(self): return \"C\" + super().who()\nclass D(B, C):\n    def who(self): return \"D\" + super().who()\nprint(D().who(), [k.__name__ for k in D.__mro__][:3])","o":["DBCA ['D', 'B', 'C']","DBA ['D', 'B', 'A']","DCBA ['D', 'C', 'B']","DBCA ['D', 'B', 'A']"],"a":0,"e":"The MRO of D is D, B, C, A, object. super() follows the MRO, so B's super() is C, not A → DBCA."},{"topic":"OOP","q":"What is the output?","code":"class Counter:\n    count = 0\n    def __init__(self):\n        Counter.count += 1\n        self.count = 100\na = Counter(); b = Counter()\nprint(Counter.count, a.count, b.__dict__)","o":["2 100 {'count': 100}","2 2 {}","100 100 {'count': 100}","2 100 {}"],"a":0,"e":"The class attribute is increased twice. self.count = 100 creates an instance attribute that hides the class attribute for that object."},{"topic":"OOP","q":"What does this print?","code":"class Temp:\n    def __init__(self): self._c = 0\n    @property\n    def c(self): return self._c\n    @c.setter\n    def c(self, v):\n        if v < -273: raise ValueError(\"too cold\")\n        self._c = v\nt = Temp(); t.c = 25\ntry:\n    t.c = -300\nexcept ValueError as e:\n    print(t.c, e)","o":["25 too cold","-300 too cold","0 too cold","25 ValueError"],"a":0,"e":"The setter checks the value and raises before changing _c, so c stays 25. Printing the exception shows its message."},{"topic":"OOP","q":"What is printed?","code":"class V:\n    def __init__(self, x): self.x = x\n    def __add__(self, o): return V(self.x + o.x)\n    def __eq__(self, o): return self.x == o.x\n    def __repr__(self): return f\"V({self.x})\"\nprint(V(1) + V(2), V(3) == V(3), V(3) is V(3), len({1: V(1)}))","o":["V(3) True False 1","V(3) True True 1","3 True False 1","V(3) False False 1"],"a":0,"e":"__add__ returns a new V, shown with __repr__. __eq__ compares values (True) but 'is' compares identity (two different objects → False)."},{"topic":"OOP","q":"Which statement about <code>@staticmethod</code> and <code>@classmethod</code> is correct?","o":["A classmethod receives the class as its first argument and is often used as an alternative constructor","A staticmethod receives the instance automatically","A classmethod cannot be called on an instance","A staticmethod can access cls without arguments"],"a":0,"e":"@classmethod gets cls (e.g. Date.from_string(...) factories). @staticmethod gets no automatic first argument. Both can be called on the class or an instance."},{"topic":"OOP","fig":"pyAbc","q":"Look at the code in the figure. What happens when it runs?","o":["TypeError: Can't instantiate abstract class Square ... area","It prints 0","It prints None","NameError"],"a":0,"e":"Square does not implement the abstract method area(), so it is still abstract and cannot be instantiated: TypeError."},{"topic":"Exception Handling","q":"What does this print?","code":"def f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\", end=\" \")\ndef g():\n    try:\n        1 / 0\n    except ZeroDivisionError:\n        return \"except\"\n    else:\n        return \"else\"\n    finally:\n        return \"finally\"\nprint(f(), g())","o":["finally try finally","try finally finally","finally try except","try finally except"],"a":0,"e":"finally runs before f returns, printing 'finally'. In g, the return in finally replaces the return from except."},{"topic":"Exception Handling","q":"What is the output?","code":"class AppError(Exception): pass\nclass DbError(AppError): pass\ntry:\n    try:\n        raise DbError(\"db down\")\n    except AppError as e:\n        raise RuntimeError(\"wrapped\") from e\nexcept RuntimeError as r:\n    print(type(r.__cause__).__name__, r.__cause__)","o":["DbError db down","AppError db down","RuntimeError wrapped","None None"],"a":0,"e":"except AppError also catches its subclass DbError. 'raise ... from e' stores the original exception in __cause__."},{"topic":"Exception Handling","q":"What does this print?","code":"res = []\nfor x in [\"10\", \"abc\", \"0\"]:\n    try:\n        res.append(100 // int(x))\n    except ValueError:\n        res.append(\"V\")\n    except ZeroDivisionError:\n        res.append(\"Z\")\n    else:\n        res.append(\"ok\")\nprint(res)","o":["[10, 'ok', 'V', 'Z']","[10, 'V', 'Z']","[10, 'ok', 'V', 'ok', 'Z']","['ok', 'V', 'Z']"],"a":0,"e":"'10' works: 10 is added, then else adds 'ok'. 'abc' raises ValueError → 'V'. '0' raises ZeroDivisionError → 'Z' (else only runs when no exception)."},{"topic":"File Handling","q":"What is the difference between the file modes <code>'w'</code>, <code>'a'</code> and <code>'x'</code>?","o":["'w' truncates or creates, 'a' appends at the end, 'x' creates and fails if the file exists","'w' appends, 'a' truncates, 'x' opens for reading","All three create the file only if it does not exist","'x' opens in binary mode"],"a":0,"e":"'w' empties an existing file, 'a' writes at the end, 'x' is exclusive creation and raises FileExistsError if the file is already there."},{"topic":"File Handling","q":"What does this print? (the program creates the file itself)","code":"with open(\"t.txt\", \"w\") as f:\n    f.write(\"line1\\nline2\\nline3\")\nwith open(\"t.txt\") as f:\n    first = f.readline()\n    rest = f.readlines()\nprint(repr(first), len(rest), f.closed)","o":["'line1\\n' 2 True","'line1' 2 True","'line1\\n' 3 False","'line1\\n' 2 False"],"a":0,"e":"readline keeps the newline. readlines returns the remaining 2 lines. The with block closes the file, so f.closed is True."},{"topic":"File Handling","q":"Which code safely reads a large file line by line with low memory use?","o":["for line in open(path).read().split('\\n'): ...","with open(path) as f:\n    for line in f: ...","lines = open(path).readlines()","open(path).read()"],"a":1,"e":"Iterating over the file object reads one line at a time and the with statement closes the file. The other options load the whole file into memory."},{"topic":"Libraries & Modules","q":"What does the block <code>if __name__ == \"__main__\":</code> do?","o":["Runs the code only when the file is executed directly, not when it is imported","Makes the module private","Runs the code before every import","Defines the main class of the package"],"a":0,"e":"When a module is imported, __name__ is the module's name. When it is run as a script, __name__ is \"__main__\"."},{"topic":"Libraries & Modules","q":"What is printed?","code":"import itertools, functools, math\nprint(list(itertools.accumulate([1, 2, 3, 4])),\n      functools.reduce(lambda a, b: a * b, range(1, 5)),\n      math.ceil(-2.5), round(2.5), round(3.5))","o":["[1, 3, 6, 10] 24 -2 2 4","[1, 3, 6, 10] 24 -3 3 4","[1, 2, 6, 24] 24 -2 2 4","[1, 3, 6, 10] 10 -2 3 4"],"a":0,"e":"accumulate gives running sums. reduce multiplies 1 × 2 × 3 × 4 = 24. ceil(−2.5) = −2. round uses banker's rounding: 2.5 → 2, 3.5 → 4."},{"topic":"Libraries & Modules","q":"What does this print?","code":"import copy\na = [[1, 2], [3]]\nb = copy.copy(a)\nc = copy.deepcopy(a)\na[0].append(9)\nprint(b[0], c[0])","o":["[1, 2, 9] [1, 2]","[1, 2] [1, 2]","[1, 2, 9] [1, 2, 9]","[1, 2] [1, 2, 9]"],"a":0,"e":"A shallow copy creates a new outer list but shares the inner lists. deepcopy copies the inner lists too."},{"topic":"Comprehensions","q":"What is the output?","code":"print({x % 3: x for x in range(10)},\n      [y for x in [[1, 2], [3]] for y in x if y != 2])","o":["{0: 9, 1: 7, 2: 8} [1, 3]","{0: 0, 1: 1, 2: 2} [1, 3]","{0: 9, 1: 7, 2: 8} [1, 2, 3]","{0: 3, 1: 3, 2: 3} [1, 3]"],"a":0,"e":"Later keys overwrite earlier ones: the last x for remainder 0, 1, 2 are 9, 7, 8. The nested comprehension flattens the list and skips 2."},{"topic":"Iterators","q":"What does this print?","code":"it = iter([1, 2, 3, 4])\nprint(list(zip(it, it)), sum(x for x in range(4) if x % 2))","o":["[(1, 2), (3, 4)] 4","[(1, 1), (2, 2), (3, 3), (4, 4)] 4","[(1, 2), (3, 4)] 2","[(1, 3), (2, 4)] 4"],"a":0,"e":"zip pulls from the same iterator twice per tuple, so it pairs consecutive items. Odd numbers in 0..3 are 1 and 3 → 4."},{"topic":"Syntax & Basics","q":"What is printed?","code":"a = 256; b = 256\nx = [1, 2]; y = [1, 2]\nprint(a is b, x == y, x is y, type(1 / 1).__name__)","o":["True True False float","True True True float","False True False int","True False False int"],"a":0,"e":"Small integers (−5 to 256) are cached, so a is b is True in CPython. Lists with equal contents are == but different objects. / always returns a float."}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("mcq_" + TRACK.id + "_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("mcq_" + TRACK.id + "_" + k, JSON.stringify(v)); }catch(e){} }
+};
+const LETTERS = "ABCD";
+QBANK.forEach((q, i) => q.id = TRACK.id + i);
+const S = {mode:"mock", list:[], ord:{}, ans:{}, mark:{}, start:0, limit:0, tid:0, done:false, review:false, checked:{}};
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isMono = s => /\n/.test(s) || /^[\[\{(]|[;=]|\w\(|^-?\d[\d ,.:-]*$/.test(s);
+
+/* ----------------------------------------------------------- render */
+function render(){
+  const practice = S.mode === "practice";
+  const topics = [...new Set(QBANK.map(q => q.topic))];
+  let h = "";
+  if (practice) h += `<div class="filter"><b>Practice</b><span class="note">Topic:</span><select id="fTopic"><option value="all">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join("")}</select><select id="fType"><option value="all">All types</option><option value="code">Code output</option><option value="fig">Image based</option><option value="concept">Concept</option></select><span class="note" id="fCount"></span></div>`;
+  S.list.forEach((q, i) => {
+    const n = String(i + 1).padStart(2, "0"), my = S.ans[q.id], ord = S.ord[q.id];
+    const shown = S.review || (practice && S.checked[q.id]);
+    h += `<section class="q" id="q${i}"><div class="qt"><span class="n">Q ${n}.</span><div class="tx">${q.q}${practice ? `<span class="tag">${esc(q.topic)}</span>` : ""}</div>${S.review ? "" : `<button class="mark${S.mark[q.id] ? " on" : ""}" data-mk="${q.id}">${S.mark[q.id] ? "★ Marked" : "☆ Mark for review"}</button>`}</div>` +
+      (q.code ? `<pre class="code">${esc(q.code)}</pre>` : "") + (q.fig ? `<div class="fig">${TRACK.figs[q.fig]}</div>` : "") +
+      `<div class="ops"><span class="l">Ops:</span><ol>${ord.map((k, pos) => {
+        let cls = my === k ? "sel" : "";
+        if (shown){ if (k === q.a) cls = "right"; else if (my === k) cls = "wrong"; }
+        const t = q.o[k];
+        return `<li><label class="${cls}"><span class="k">${LETTERS[pos]}.</span><input type="radio" name="r_${q.id}" value="${k}" ${my === k ? "checked" : ""} ${S.review ? "disabled" : ""}><span class="ot${q.code && isMono(t) ? " mono" : ""}">${esc(t)}</span></label></li>`;
+      }).join("")}</ol></div>` +
+      (practice && !S.checked[q.id] ? `<div class="chk"><button class="btn" data-chk="${q.id}">Check answer</button></div>` : "") +
+      (shown ? expHtml(q, my) : "") + `</section>`;
+  });
+  if (!practice) h += `<div class="bottom"><span class="note" id="bottomNote"></span>${S.review ? `<button class="btn pri" id="btnExitReview">Back to start</button>` : `<button class="btn pri" id="btnSubmit">Submit Test</button>`}</div>`;
+  $("content").innerHTML = h;
+  if (practice){ $("fTopic").value = S.fTopic || "all"; $("fType").value = S.fType || "all"; applyFilter(); $("fTopic").onchange = e => { S.fTopic = e.target.value; applyFilter(); }; $("fType").onchange = e => { S.fType = e.target.value; applyFilter(); }; }
+  renderGrid();
+}
+function expHtml(q, my){
+  const ok = my === q.a, pos = S.ord[q.id].indexOf(q.a);
+  return `<div class="exp"><b>${my == null ? "Not answered." : ok ? "Correct!" : "Incorrect."}</b> Correct answer: <b>${LETTERS[pos]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}${q.note ? `<div class="nt">Note: ${esc(q.note)}</div>` : ""}</div>`;
+}
+const typeOf = q => q.fig ? "fig" : q.code ? "code" : "concept";
+function applyFilter(){
+  let n = 0;
+  S.list.forEach((q, i) => { const show = (!S.fTopic || S.fTopic === "all" || q.topic === S.fTopic) && (!S.fType || S.fType === "all" || typeOf(q) === S.fType); const el = $("q" + i); if (el) el.style.display = show ? "" : "none"; if (show) n++; });
+  if ($("fCount")) $("fCount").textContent = n + " questions";
+}
+function renderGrid(){
+  $("grid").innerHTML = S.list.map((q, i) => {
+    let c = S.ans[q.id] != null ? "ans" : "";
+    if (S.review || (S.mode === "practice" && S.checked[q.id])) c = S.ans[q.id] == null ? "" : S.ans[q.id] === q.a ? "right" : "wrong";
+    return `<button data-go="${i}" class="${c}${S.mark[q.id] ? " mk" : ""}">${i + 1}</button>`;
+  }).join("");
+  const a = S.list.filter(q => S.ans[q.id] != null).length;
+  $("count").textContent = `Answered: ${a} / ${S.list.length}`;
+  if ($("bottomNote")) $("bottomNote").textContent = S.review ? "" : `${a} of ${S.list.length} answered · ${S.list.length - a} not answered`;
+}
+
+/* ----------------------------------------------------------- flow */
+function pick(n){
+  // balance: spread over topics, include code and image questions
+  const byTopic = {}; shuffle(QBANK).forEach(q => (byTopic[q.topic] = byTopic[q.topic] || []).push(q));
+  const out = []; const keys = shuffle(Object.keys(byTopic));
+  while (out.length < Math.min(n, QBANK.length)) { let added = false; for (const k of keys) { if (out.length >= n) break; const q = byTopic[k].shift(); if (q){ out.push(q); added = true; } } if (!added) break; }
+  if (!out.some(q => q.fig)) { const f = QBANK.find(q => q.fig && !out.includes(q)); if (f) out[out.length - 1] = f; }
+  return shuffle(out);
+}
+function startTest(){
+  S.done = false; S.review = false; S.mark = {};
+  if (S.mode === "practice"){ S.list = QBANK.slice(); S.ans = LS.get("pans", {}); S.checked = LS.get("pchk", {}); S.limit = 0; S.ord = LS.get("pord", {}); S.list.forEach(q => { if (!S.ord[q.id]) S.ord[q.id] = shuffle([0, 1, 2, 3].slice(0, q.o.length)); }); LS.set("pord", S.ord); }
+  else { const n = S.mode === "mock20" ? 20 : 10; S.list = pick(n); S.ans = {}; S.checked = {}; S.limit = (n === 20 ? 30 : 15) * 60; S.ord = {}; S.list.forEach(q => S.ord[q.id] = shuffle([0, 1, 2, 3].slice(0, q.o.length))); }
+  $("ttl").textContent = TRACK.name + (S.mode === "practice" ? " Practice" : " Assessment");
+  $("meta").textContent = S.mode === "practice" ? QBANK.length + " questions · explanations on check" : S.list.length + " questions, 1 mark each";
+  $("btnSideSubmit").textContent = S.mode === "practice" ? "Exit Practice" : "Submit Test";
+  $("ovStart").hidden = true; S.start = Date.now();
+  render(); window.scrollTo(0, 0); tick(); clearInterval(S.tid); S.tid = setInterval(tick, 1000);
+}
+function tick(){
+  const el = (Date.now() - S.start) / 1000, t = S.limit ? Math.max(0, S.limit - el) : el;
+  $("cm").textContent = String(Math.floor(t / 60)).padStart(2, "0"); $("cs").textContent = String(Math.floor(t % 60)).padStart(2, "0");
+  $("clock").classList.toggle("low", !!S.limit && t < 120);
+  if (S.limit && t <= 0 && !S.done) submit(true);
+}
+function submit(auto){
+  if (S.mode === "practice"){ clearInterval(S.tid); showLanding(); return; }
+  if (S.done) return;
+  const left = S.list.filter(q => S.ans[q.id] == null).length;
+  if (!auto && !confirm(left ? `You have ${left} unanswered question(s). Submit the test now?` : "Submit the test now?")) return;
+  S.done = true; clearInterval(S.tid);
+  const right = S.list.filter(q => S.ans[q.id] === q.a).length, att = S.list.filter(q => S.ans[q.id] != null).length;
+  const used = Math.min(S.limit, (Date.now() - S.start) / 1000);
+  $("endSub").textContent = (auto ? "Time is over. " : "") + `Time taken: ${Math.floor(used / 60)} min ${Math.floor(used % 60)} sec`;
+  $("endScore").textContent = `${right} / ${S.list.length}`;
+  $("kpi").innerHTML = `<div><b>${right}</b><span>Correct</span></div><div><b>${att - right}</b><span>Wrong</span></div><div><b>${S.list.length - att}</b><span>Not answered</span></div><div><b>${att ? Math.round(right / att * 100) : 0}%</b><span>Accuracy</span></div>`;
+  const T = {}; S.list.forEach(q => { T[q.topic] = T[q.topic] || [0, 0]; T[q.topic][1]++; if (S.ans[q.id] === q.a) T[q.topic][0]++; });
+  $("topicBars").innerHTML = Object.entries(T).sort((a, b) => b[1][1] - a[1][1]).map(([t, [r, n]]) => `<div><span class="nm">${esc(t)}</span><span class="tr"><i style="width:${r / n * 100}%"></i></span><span class="v">${r}/${n}</span></div>`).join("");
+  $("ovEnd").hidden = false;
+}
+function showLanding(){ $("stepFormat").hidden = true; $("stepIntro").hidden = false; $("ovStart").hidden = false; }
+
+/* ----------------------------------------------------------- events */
+$("content").addEventListener("change", e => {
+  const r = e.target.closest("input[type=radio]"); if (!r || S.review) return;
+  const id = r.name.slice(2); S.ans[id] = +r.value;
+  r.closest("ol").querySelectorAll("label").forEach(l => l.classList.remove("sel")); r.closest("label").classList.add("sel");
+  if (S.mode === "practice") LS.set("pans", S.ans);
+  renderGrid();
+});
+$("content").addEventListener("click", e => {
+  const m = e.target.closest("[data-mk]"); if (m){ const id = m.dataset.mk; S.mark[id] = !S.mark[id]; m.classList.toggle("on", S.mark[id]); m.textContent = S.mark[id] ? "★ Marked" : "☆ Mark for review"; renderGrid(); return; }
+  const c = e.target.closest("[data-chk]"); if (c){ const id = c.dataset.chk; if (S.ans[id] == null){ alert("Select an option first."); return; } S.checked[id] = 1; LS.set("pchk", S.checked); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (e.target.id === "btnSubmit") submit(false);
+  if (e.target.id === "btnExitReview") showLanding();
+});
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const el = $("q" + b.dataset.go); if (el){ if (el.style.display === "none"){ S.fTopic = "all"; S.fType = "all"; render(); } $("q" + b.dataset.go).scrollIntoView({block:"start"}); window.scrollBy(0, -70); } $("side").classList.remove("open"); });
+$("navBtn").onclick = () => $("side").classList.toggle("open");
+$("btnSideSubmit").onclick = () => submit(false);
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => { document.querySelectorAll(".mode").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); S.mode = b.dataset.m; $("btnStart").textContent = S.mode === "practice" ? "Start Practice" : "Start Test"; });
+$("btnNext").onclick = () => { $("stepIntro").hidden = true; $("stepFormat").hidden = false; $("ovStart").scrollTop = 0; };
+$("btnBack").onclick = () => { $("stepFormat").hidden = true; $("stepIntro").hidden = false; };
+$("btnStart").onclick = startTest;
+$("btnReview").onclick = () => { $("ovEnd").hidden = true; S.review = true; render(); window.scrollTo(0, 0); };
+$("btnAgain").onclick = () => { $("ovEnd").hidden = true; showLanding(); };
+/* landing text */
+$("kick").textContent = TRACK.kick; $("heroTitle").textContent = TRACK.hero; $("heroText").textContent = TRACK.text;
+$("statQ").textContent = QBANK.length; $("statCode").textContent = QBANK.filter(q => q.code || q.fig).length;
+$("topics").innerHTML = [...new Set(QBANK.map(q => q.topic))].map(t => `<span>${esc(t)}</span>`).join("");
+$("fSection").textContent = TRACK.section; $("fTypes").textContent = TRACK.types;
+$("ttl").textContent = TRACK.name + " Assessment";
+if (new URLSearchParams(location.search).get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+</script>
+</body>
+</html>

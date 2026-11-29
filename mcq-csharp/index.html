@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# MCQ – Live Practice</title>
+<style>
+:root{--ink:#1d2433;--mut:#5d6778;--line:#dfe3ea;--brand:#1a56db;--brand2:#0e3a9c;--ok:#0f9d58;--bad:#d93025;--warn:#e37400;--head:#16213e;--side:#123a7a;--acc:#5b2c91}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.55 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;cursor:pointer}
+.top{position:fixed;top:0;left:0;right:0;height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:16px;z-index:20;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.top h1{margin:0;font-size:19px;color:var(--brand2);font-weight:700;white-space:nowrap}
+.top .sp{flex:1}
+.top .meta{font-size:12px;color:var(--mut);text-align:right;line-height:1.3}
+.clock{display:flex;align-items:flex-start;gap:6px;color:var(--brand2);font:700 30px/1 "Segoe UI",Arial;min-width:118px;justify-content:flex-end}
+.clock .u{display:flex;flex-direction:column;align-items:center}.clock small{font:400 11px/1.4 Arial;color:var(--mut)}
+.clock.low{color:var(--bad)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:5px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b7c0ce}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand2)}
+.wrap{display:flex;padding-top:64px;min-height:100%}
+.side{width:200px;flex:none;background:var(--side);color:#fff;padding:16px 14px;position:fixed;top:64px;bottom:0;left:0;overflow-y:auto}
+.side h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{height:30px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:4px;font-size:12.5px;font-weight:600;padding:0}
+.grid button.ans{background:#2ecc71;border-color:#2ecc71;color:#08331b}
+.grid button.mk{box-shadow:inset 0 -3px 0 #ffb300}
+.grid button.right{background:#2ecc71;border-color:#2ecc71;color:#08331b}.grid button.wrong{background:#ff6b6b;border-color:#ff6b6b;color:#3d0a0a}
+.legend{font-size:12px;margin-top:12px;line-height:1.9;opacity:.9}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.side .count{margin-top:12px;font-size:13px}
+.content{flex:1;min-width:0;margin-left:200px;padding:18px 34px 120px;max-width:1180px}
+.q{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.qt{display:flex;gap:10px}
+.qt .n{font-weight:700;white-space:nowrap}
+.qt .tx{flex:1}
+.mark{border:0;background:none;color:var(--mut);font-size:12.5px;white-space:nowrap}.mark.on{color:var(--warn);font-weight:600}
+pre.code{background:#0f1525;color:#e6edf7;border-radius:8px;padding:12px 14px;font:13.5px/1.5 Consolas,"Courier New",monospace;overflow-x:auto;margin:12px 0 4px 44px;max-width:860px;white-space:pre}
+.fig{margin:14px 0 4px 44px;overflow-x:auto}
+.fig pre.code{margin-left:0}
+.fig svg{max-width:100%;height:auto}
+.qt code{background:#f1f3f8;padding:1px 5px;border-radius:4px;font:13.5px Consolas,monospace}
+.ops{display:flex;gap:16px;margin:14px 0 0 0}
+.ops .l{font-weight:700;width:38px;flex:none;padding-top:6px}
+.ops ol{list-style:none;margin:0;padding:0;flex:1}
+.ops li{margin:2px 0}
+.ops label{display:flex;align-items:flex-start;gap:10px;padding:5px 8px;border-radius:6px;cursor:pointer;width:fit-content;max-width:100%}
+.ops label:hover{background:#f2f6fd}
+.ops .k{width:20px;color:var(--mut);flex:none}
+.ops input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--brand);flex:none}
+.ops .ot{white-space:pre-wrap}
+.ops .ot.mono{font:14px/1.45 Consolas,monospace}
+.ops label.sel{background:#eaf1ff}
+.ops label.right{background:#e3f6ea;outline:1px solid #8fd4a8}.ops label.wrong{background:#fdeaea;outline:1px solid #f1a9a3}
+.exp{margin:12px 0 0 54px;background:#f6f9ff;border:1px solid #d6e2fb;border-radius:8px;padding:10px 14px;font-size:14px}
+.exp b{color:var(--brand2)}
+.exp .nt{color:#8a5a00;margin-top:6px;font-size:13px}
+.chk{margin:10px 0 0 54px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#eef2fb;color:var(--brand2);font-weight:600;margin-left:6px;white-space:nowrap}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px;flex-wrap:wrap}
+.filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px;padding:12px 14px;background:#f6f8fb;border:1px solid var(--line);border-radius:8px}
+.filter select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:5px}
+.ov{position:fixed;inset:0;background:rgba(14,22,40,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov[hidden]{display:none}
+.card{background:#fff;border-radius:10px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.card h1{margin:0 0 4px;font-size:22px}.card h2{font-size:16px;margin:18px 0 8px}
+.card .sub{color:var(--mut);margin-bottom:14px}
+.big{font-size:38px;font-weight:700;color:var(--brand2)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.bars div{display:flex;align-items:center;gap:10px;font-size:13px;margin:5px 0}
+.bars .nm{width:220px;flex:none}.bars .tr{flex:1;height:10px;background:#eef1f6;border-radius:5px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--brand)}
+.bars .v{width:56px;text-align:right;color:var(--mut)}
+.land{position:fixed;inset:0;z-index:40;overflow-y:auto;background:linear-gradient(160deg,#16213e 0%,var(--acc) 55%,#eef2f8 55.1%)}
+.land[hidden]{display:none}
+.lwrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.lwrap[hidden]{display:none}
+.hero{max-width:860px;width:100%;background:#fff;border-radius:14px;padding:36px 36px;box-shadow:0 16px 50px rgba(0,0,0,.25);text-align:center}
+.hero .kick{display:inline-block;background:#eef2fb;color:var(--brand2);font-weight:700;font-size:12px;letter-spacing:.6px;padding:4px 12px;border-radius:20px;text-transform:uppercase}
+.hero h1{font-size:31px;line-height:1.2;margin:14px 0 10px;color:var(--head)}
+.hero p{color:var(--mut);font-size:15.5px;max-width:660px;margin:0 auto 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 16px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:14px 8px;display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:24px;color:var(--brand)}.stats span{font-size:12.5px;color:var(--mut)}
+.topics{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 22px}
+.topics span{background:#f3f6fb;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12.5px}
+.big2{padding:12px 30px;font-size:15px}
+.fmt{max-width:820px;max-height:none}
+.ft{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
+.ft th{width:34%;text-align:left;background:#f3f6fb;padding:9px 12px;border:1px solid var(--line);color:var(--head)}
+.ft td{padding:9px 12px;border:1px solid var(--line)}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.mode{border:1.5px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+.mode:hover,.mode.sel{border-color:var(--brand);background:#f5f8ff}
+.mode b{display:block;font-size:14.5px;margin-bottom:3px}.mode span{color:var(--mut);font-size:12.5px}
+.rules{margin:0;padding-left:18px}.rules li{margin:3px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.note{font-size:12.5px;color:var(--mut)}
+#navBtn{display:none}
+@media (max-width:860px){
+ .side{transform:translateX(-100%);transition:transform .2s;z-index:30;width:230px}.side.open{transform:none}
+ .content{margin-left:0;padding:14px 14px 110px}#navBtn{display:inline-block}
+ .top{padding:0 12px;gap:10px}.top h1{font-size:15px}.top .meta{display:none}.clock{font-size:24px;min-width:0}
+ pre.code,.fig,.exp,.chk{margin-left:0}.ops{gap:8px}.ops .l{display:none}
+ .modes,.kpi,.stats{grid-template-columns:1fr 1fr}.hero{padding:26px 18px}.hero h1{font-size:23px}.card{padding:20px 16px}.bars .nm{width:130px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="btn" id="navBtn">☰</button>
+  <h1 id="ttl"></h1>
+  <div class="sp"></div>
+  <div class="meta" id="meta"></div>
+  <div class="clock" id="clock"><div class="u"><span id="cm">00</span><small>min</small></div><span>:</span><div class="u"><span id="cs">00</span><small>sec</small></div></div>
+</div>
+<div class="wrap">
+  <aside class="side" id="side">
+    <h4>Questions</h4>
+    <div class="grid" id="grid"></div>
+    <div class="count" id="count"></div>
+    <div class="legend"><i style="background:#2ecc71"></i>Answered<br><i style="border:1px solid rgba(255,255,255,.5)"></i>Not answered<br><i style="box-shadow:inset 0 -3px 0 #ffb300;border:1px solid rgba(255,255,255,.5)"></i>Marked for review</div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="btnSideSubmit" style="width:100%">Submit Test</button></div>
+  </aside>
+  <main class="content" id="content"></main>
+</div>
+
+<div class="land" id="ovStart">
+  <div class="lwrap" id="stepIntro">
+    <div class="hero">
+      <div class="kick" id="kick"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroText"></p>
+      <div class="stats">
+        <div><b id="statQ">0</b><span>Questions in the bank</span></div>
+        <div><b>10 Q</b><span>Questions per mock test</span></div>
+        <div><b>15 min</b><span>Mock test time</span></div>
+        <div><b id="statCode">0</b><span>Code &amp; image based</span></div>
+      </div>
+      <div class="topics" id="topics"></div>
+      <button class="btn pri big2" id="btnNext">View Test Format →</button>
+    </div>
+  </div>
+  <div class="lwrap" id="stepFormat" hidden>
+    <div class="card fmt">
+      <h1>Test Format</h1>
+      <div class="sub">Read the format carefully before you start.</div>
+      <table class="ft">
+        <tr><th>Section</th><td id="fSection"></td></tr>
+        <tr><th>Mock test</th><td>10 multiple-choice questions, 15 minutes, one common timer</td></tr>
+        <tr><th>Question types</th><td id="fTypes"></td></tr>
+        <tr><th>Marking</th><td>1 mark for each correct answer, no negative marking. Options are shuffled every attempt.</td></tr>
+        <tr><th>Navigation</th><td>All questions on one page. Jump with the numbers on the left; mark questions for review.</td></tr>
+        <tr><th>Submission</th><td>Submitted automatically when the timer reaches 00 : 00.</td></tr>
+      </table>
+      <h2>Choose a mode</h2>
+      <div class="modes">
+        <button class="mode sel" data-m="mock"><b>Mock Test</b><span>10 random hard questions from all topics, 15 minutes.</span></button>
+        <button class="mode" data-m="mock20"><b>Long Mock</b><span>20 questions, 30 minutes, for deeper practice.</span></button>
+        <button class="mode" data-m="practice"><b>Practice Mode</b><span>All questions, topic filter, check each answer with its explanation.</span></button>
+      </div>
+      <h2>Instructions</h2>
+      <ul class="rules">
+        <li>Read code carefully: most questions ask for the exact output, including spacing and order.</li>
+        <li>Some questions show a diagram or a code image; answer from what the figure shows.</li>
+        <li>After submitting you get your score, topic-wise accuracy and an explanation for every question.</li>
+      </ul>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="btnBack">← Back</button><button class="btn pri" id="btnStart" style="padding:10px 26px">Start Test</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovEnd" hidden>
+  <div class="card">
+    <h1>Test Submitted</h1>
+    <div class="sub" id="endSub"></div>
+    <div class="big" id="endScore"></div>
+    <div class="kpi" id="kpi"></div>
+    <h2>Topic-wise accuracy</h2>
+    <div class="bars" id="topicBars"></div>
+    <div class="row" style="margin-top:18px"><button class="btn pri" id="btnReview">Review answers & explanations</button><button class="btn" id="btnAgain">Take another test</button></div>
+  </div>
+</div>
+
+<script>
+const TRACK = {"id":"csharp","name":"C# MCQ","kick":"Cluster 3 · C# · MCQ section","hero":"Attend Cognizant Actual-Level C# MCQs","text":"Hard C# MCQs covering the Cluster 3 syllabus: control flow, strings, arrays, date and time, OOP, collections, LINQ and exception handling. Code answers have been compiled and run.","section":"MCQ – C# (Skill Cluster 3)","types":"Code output and concept questions","figs":{"csSealed":"<pre class=\"code\">abstract class Shape {\n    public abstract double Area();\n}\nsealed class Circle : Shape {\n    public double R = 1;\n    public override double Area() => 3.14 * R * R;\n}\nclass Ring : Circle {\n    public override double Area() => base.Area() - 1;\n}</pre>"}};
+const QBANK = [{"topic":"Control Flow","q":"What is the output?","code":"using System;\nclass Program {\n    static void Main() {\n        int i = 0, s = 0;\n        do { s += i; i += 3; } while (i < 10);\n        for (int j = 10; j > 0; j /= 2) s++;\n        Console.WriteLine(s);\n    }\n}","o":["22","18","26","21"],"a":0,"e":"do-while adds 0, 3, 6, 9 = 18. The for loop runs for j = 10, 5, 2, 1 → 4 more. Total 22."},{"topic":"Control Flow","q":"What does this print?","code":"using System;\nclass Program {\n    static string Grade(object o) => o switch {\n        int n when n >= 90 => \"A\",\n        int n when n >= 75 => \"B\",\n        int => \"C\",\n        string s => \"S:\" + s.Length,\n        null => \"none\",\n        _ => \"?\"\n    };\n    static void Main() {\n        Console.WriteLine(Grade(91) + Grade(80) + Grade(10) + Grade(\"hey\") + Grade(null) + Grade(2.5));\n    }\n}","o":["ABCS:3none?","AABS:3none?","ABCS:3?none","ABCheynone?"],"a":0,"e":"Switch expression arms are checked in order with type patterns and when-guards: 91 → A, 80 → B, 10 → C, \"hey\" → S:3, null → none, 2.5 (double) → _."},{"topic":"Operators","q":"What is printed?","code":"using System;\nclass Program {\n    static void Main() {\n        int x = 10;\n        int y = x++ + --x * 2;\n        int? n = null;\n        Console.WriteLine(y + \" \" + (n ?? 7) + \" \" + (n + 5 == null));\n    }\n}","o":["30 7 True","32 7 True","30 7 False","31 null True"],"a":0,"e":"x++ gives 10 (x = 11), --x makes x 10 → 10 + 10 × 2 = 30. ?? gives 7 when n is null. Arithmetic with a null nullable gives null, so n + 5 == null is True."},{"topic":"Operators","q":"What does this print?","code":"using System;\nclass Program {\n    static void Main() {\n        int big = int.MaxValue;\n        int a = big + 1;\n        try {\n            int b = checked(big + 1);\n            Console.WriteLine(b);\n        } catch (OverflowException) {\n            Console.WriteLine(a + \" overflow\");\n        }\n    }\n}","o":["-2147483648 overflow","2147483648","2147483647 overflow","0 overflow"],"a":0,"e":"By default integer overflow wraps around to int.MinValue. Inside checked(...) the same overflow throws OverflowException."},{"topic":"String Handling","q":"What is the output?","code":"using System;\nusing System.Text;\nclass Program {\n    static void Main() {\n        string s = \"hello\";\n        s.ToUpper();\n        var sb = new StringBuilder(s);\n        sb.Replace('l', 'L', 0, 3).Append('!');\n        Console.WriteLine(s + \" \" + sb + \" \" + string.Join(\"-\", \"a,b,,c\".Split(',', StringSplitOptions.RemoveEmptyEntries)));\n    }\n}","o":["hello heLlo! a-b-c","HELLO heLLo! a-b-c","hello heLLo! a-b--c","hello heLlo! a-b--c"],"a":0,"e":"Strings are immutable; ToUpper's result is discarded. Replace(…, 0, 3) only changes 'l' within the first 3 chars (index 2) → heLlo, then '!'. RemoveEmptyEntries drops the empty item."},{"topic":"String Handling","q":"What does this print?","code":"using System;\nclass Program {\n    static void Main() {\n        string a = \"net\";\n        string b = \"ne\" + \"t\";\n        string c = new string(new[] { 'n', 'e', 't' });\n        Console.WriteLine($\"{a == c} {(object)a == (object)b} {(object)a == (object)c} {string.Compare(\"apple\", \"Apple\", StringComparison.OrdinalIgnoreCase)}\");\n    }\n}","o":["True True False 0","True False False 0","False True False 1","True True True 0"],"a":0,"e":"== on strings compares values (True). Casting to object compares references: the literal and the compile-time constant share one interned object, the new string does not. Ignore-case comparison of equal words returns 0."},{"topic":"Arrays","q":"What is the output?","code":"using System;\nclass Program {\n    static void Change(int[] arr) { arr[0] = 100; arr = new int[] { 7, 7 }; }\n    static void Main() {\n        int[] a = { 1, 2, 3 };\n        Change(a);\n        int[,] grid = new int[2, 3];\n        int[][] jag = new int[2][];\n        Console.WriteLine(a[0] + \" \" + a.Length + \" \" + grid.Length + \" \" + jag.Length + \" \" + grid.GetLength(1));\n    }\n}","o":["100 3 6 2 3","1 3 6 2 3","100 2 6 2 3","100 3 2 2 3"],"a":0,"e":"Arrays are reference types: the method changes the original element, but reassigning the parameter does not affect the caller. A [2,3] rectangular array has 6 elements; the jagged array has 2 rows."},{"topic":"Arrays","q":"What does this print?","code":"using System;\nclass Program {\n    static void Main() {\n        int[] a = { 5, 3, 9, 1 };\n        Array.Sort(a);\n        Array.Reverse(a, 1, 2);\n        Console.WriteLine(string.Join(\",\", a) + \" \" + Array.IndexOf(a, 9) + \" \" + Array.BinarySearch(new[] { 1, 3, 5 }, 4));\n    }\n}","o":["1,5,3,9 3 -3","1,3,5,9 3 -3","1,5,3,9 2 -2","9,5,3,1 0 -3"],"a":0,"e":"Sorted: 1,3,5,9. Reverse(a, 1, 2) reverses the 2 elements starting at index 1 → 1,5,3,9. 9 is at index 3. BinarySearch returns the bitwise complement of the insertion point: ~2 = −3."},{"topic":"Date and Time","q":"What is printed?","code":"using System;\nclass Program {\n    static void Main() {\n        var d = new DateTime(2024, 2, 28);\n        d.AddDays(1);\n        var e = d.AddDays(2);\n        var span = e - d;\n        Console.WriteLine(e.ToString(\"yyyy-MM-dd\") + \" \" + span.TotalHours + \" \" + DateTime.IsLeapYear(2100));\n    }\n}","o":["2024-03-01 48 False","2024-03-02 48 False","2024-03-01 48 True","2024-02-30 48 False"],"a":0,"e":"DateTime is an immutable struct, so AddDays(1) alone does nothing. Feb 28 + 2 days in 2024 (leap year) = Mar 1. The difference is a 48-hour TimeSpan. 2100 is not a leap year (divisible by 100 but not 400)."},{"topic":"OOP","q":"What is the output?","code":"using System;\nclass Animal {\n    public virtual string Speak() => \"...\";\n    public string Name() => \"Animal\";\n}\nclass Dog : Animal {\n    public override string Speak() => \"Woof\";\n    public new string Name() => \"Dog\";\n}\nclass Program {\n    static void Main() {\n        Animal a = new Dog();\n        Dog d = (Dog)a;\n        Console.WriteLine(a.Speak() + \" \" + a.Name() + \" \" + d.Name());\n    }\n}","o":["Woof Animal Dog","Woof Dog Dog","... Animal Dog","Woof Animal Animal"],"a":0,"e":"override replaces the virtual method, so a.Speak() runs Dog's. 'new' only hides the method: the call is decided by the variable type, so a.Name() is Animal and d.Name() is Dog."},{"topic":"OOP","q":"What does this print?","code":"using System;\nstruct Point { public int X; }\nclass Box { public int X; }\nclass Program {\n    static void Main() {\n        Point p1 = new Point { X = 1 }; Point p2 = p1; p2.X = 5;\n        Box b1 = new Box { X = 1 }; Box b2 = b1; b2.X = 5;\n        Console.WriteLine(p1.X + \" \" + b1.X);\n    }\n}","o":["1 5","5 5","1 1","5 1"],"a":0,"e":"Structs are value types: p2 is a copy. Classes are reference types: b1 and b2 point to the same object."},{"topic":"OOP","q":"What is printed when the object is created?","code":"using System;\nclass Base {\n    static Base() { Console.Write(\"SB \"); }\n    public Base() { Console.Write(\"B \"); }\n}\nclass Derived : Base {\n    static Derived() { Console.Write(\"SD \"); }\n    public Derived() : base() { Console.Write(\"D \"); }\n}\nclass Program {\n    static void Main() { new Derived(); new Derived(); }\n}","o":["SD SB B D B D","SB SD B D B D","SD SB B D SD SB B D","SB B SD D B D"],"a":0,"e":"Creating Derived first triggers Derived's static constructor (SD), and calling the base constructor then triggers Base's static constructor (SB). Static constructors run once; instance constructors run base first for every object."},{"topic":"OOP","fig":"csSealed","q":"Look at the code in the image. What happens when it is compiled?","o":["Compilation error: Ring cannot derive from sealed type Circle","It compiles; Ring.Area() returns 2.14","Compilation error: Shape cannot have abstract methods","It compiles but throws an exception at run time"],"a":0,"e":"A sealed class cannot be inherited, so 'class Ring : Circle' fails with error CS0509. Abstract methods in an abstract class are fine."},{"topic":"OOP","q":"Which statement about interfaces and abstract classes in C# is TRUE?","o":["A class can inherit many abstract classes but only one interface","A class can implement many interfaces but inherit only one class","Interfaces can have instance fields","Abstract classes cannot have constructors"],"a":1,"e":"C# has single class inheritance and multiple interface implementation. Interfaces cannot hold instance fields; abstract classes can have constructors (called by derived classes)."},{"topic":"OOP","q":"What does this print?","code":"using System;\nclass Account {\n    private decimal _bal;\n    public decimal Balance {\n        get => _bal;\n        private set => _bal = value < 0 ? 0 : value;\n    }\n    public string Owner { get; init; } = \"none\";\n    public void Add(decimal v) => Balance += v;\n}\nclass Program {\n    static void Main() {\n        var a = new Account { Owner = \"Riya\" };\n        a.Add(-50); a.Add(30); a.Add(-10);\n        Console.WriteLine(a.Owner + \" \" + a.Balance);\n    }\n}","o":["Riya 20","Riya 0","none 20","Riya -30"],"a":0,"e":"The private setter clamps negatives to 0: 0 + (−50) → 0, + 30 → 30, − 10 → 20. An init-only property can be set in an object initializer."},{"topic":"Collections","q":"What is the output?","code":"using System;\nusing System.Collections.Generic;\nclass Program {\n    static void Main() {\n        var d = new Dictionary<string, int> { [\"b\"] = 2, [\"a\"] = 1 };\n        d[\"a\"] = 9;\n        d.TryAdd(\"a\", 100);\n        bool ok = d.TryGetValue(\"z\", out int z);\n        var sd = new SortedDictionary<string, int>(d);\n        Console.WriteLine(d.Count + \" \" + ok + \" \" + z + \" \" + string.Join(\",\", sd.Keys) + \" \" + sd[\"a\"]);\n    }\n}","o":["2 False 0 a,b 9","3 False 0 a,b 100","2 True 0 b,a 9","2 False 0 a,b 1"],"a":0,"e":"The indexer overwrites a → 9. TryAdd does not overwrite an existing key. TryGetValue for a missing key returns false and sets the out value to default (0). SortedDictionary orders keys a, b."},{"topic":"Collections","q":"What does this print?","code":"using System;\nusing System.Collections.Generic;\nclass Program {\n    static void Main() {\n        var st = new Stack<int>(new[] { 1, 2, 3 });\n        var q = new Queue<int>(new[] { 1, 2, 3 });\n        var hs = new HashSet<int> { 1, 2, 2, 3 };\n        hs.IntersectWith(new[] { 2, 3, 4 });\n        Console.WriteLine(st.Pop() + \"\" + q.Dequeue() + \" \" + hs.Count + \" \" + st.Peek());\n    }\n}","o":["31 2 2","13 2 2","31 3 2","31 2 1"],"a":0,"e":"A stack built from {1, 2, 3} pushes in order, so Pop gives 3. A queue gives 1 first. The set {1, 2, 3} ∩ {2, 3, 4} = {2, 3}. After popping 3 the top is 2."},{"topic":"Collections","q":"What happens?","code":"using System;\nusing System.Collections.Generic;\nclass Program {\n    static void Main() {\n        var list = new List<int> { 1, 2, 3, 4 };\n        try {\n            foreach (var x in list) if (x % 2 == 0) list.Remove(x);\n        } catch (InvalidOperationException) {\n            Console.Write(\"IOE \");\n        }\n        list.RemoveAll(x => x % 2 == 0);\n        Console.WriteLine(string.Join(\",\", list));\n    }\n}","o":["IOE 1,3","1,3","IOE 1,2,3,4","1,2,3,4"],"a":0,"e":"Changing a List inside foreach throws InvalidOperationException (collection was modified) after the first removal of 2. RemoveAll then removes the remaining even number 4."},{"topic":"LINQ","q":"What is the output?","code":"using System;\nusing System.Linq;\nclass Program {\n    static void Main() {\n        var nums = new[] { 5, 3, 8, 1, 9, 2 };\n        var q = nums.Where(n => n > 2).OrderByDescending(n => n).Select(n => n * 10).Take(2);\n        nums[0] = 100;\n        Console.WriteLine(string.Join(\",\", q) + \" \" + nums.Count(n => n % 2 == 1) + \" \" + nums.Aggregate((a, b) => a - b));\n    }\n}","o":["1000,90 3 77","90,80 4 77","1000,90 3 -18","90,80 3 77"],"a":0,"e":"LINQ queries are deferred: they run when string.Join enumerates, after nums[0] became 100 → 1000, 90. Odd numbers now: 3, 1, 9 → 3. Aggregate: 100 − 3 − 8 − 1 − 9 − 2 = 77."},{"topic":"LINQ","q":"What does this print?","code":"using System;\nusing System.Linq;\nclass Program {\n    static void Main() {\n        var words = new[] { \"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\" };\n        var g = words.GroupBy(w => w[0]).Select(x => x.Key + \":\" + x.Count());\n        Console.WriteLine(string.Join(\" \", g) + \" \" + words.Any(w => w.Length > 8) + \" \" + words.First(w => w.StartsWith(\"b\")));\n    }\n}","o":["a:2 b:2 c:1 True banana","a:2 b:2 c:1 False banana","a:2 b:2 c:1 True blueberry","a:5 True banana"],"a":0,"e":"GroupBy keeps first-seen key order: a (2), b (2), c (1). 'blueberry' has 9 letters → True. First matching 'b' word is banana."},{"topic":"Exception Handling","q":"What is the output?","code":"using System;\nclass Program {\n    static int Test() {\n        int x = 1;\n        try { throw new ArgumentException(\"bad\"); }\n        catch (ArgumentException e) when (e.Message == \"bad\") { x = 2; return x; }\n        catch (Exception) { x = 3; return x; }\n        finally { x = 9; Console.Write(\"F \"); }\n    }\n    static void Main() { Console.WriteLine(Test()); }\n}","o":["F 2","F 9","2 F","F 3"],"a":0,"e":"The exception filter matches, so x = 2 and that value is returned. finally runs before the method returns (prints F) but changing x does not change the value already being returned."},{"topic":"Exception Handling","q":"What does this print?","code":"using System;\nclass Res : IDisposable {\n    string n; public Res(string n) { this.n = n; Console.Write(\"O\" + n + \" \"); }\n    public void Dispose() => Console.Write(\"D\" + n + \" \");\n}\nclass Program {\n    static void Main() {\n        try {\n            using (var a = new Res(\"1\"))\n            using (var b = new Res(\"2\")) {\n                throw new InvalidOperationException();\n            }\n        } catch (InvalidOperationException) { Console.Write(\"C\"); }\n    }\n}","o":["O1 O2 D2 D1 C","O1 O2 C D2 D1","O1 O2 D1 D2 C","O1 D1 O2 D2 C"],"a":0,"e":"using blocks dispose in reverse order (2 then 1) when the exception leaves them, before the outer catch runs."},{"topic":"Exception Handling","q":"Inside a catch block, what is the difference between <code>throw;</code> and <code>throw ex;</code>?","o":["throw; keeps the original stack trace; throw ex; resets it to the current line","They are identical","throw ex; keeps the stack trace; throw; loses it","throw; is only allowed in finally"],"a":0,"e":"Use throw; to re-throw while keeping the original stack trace. throw ex; makes it look like the exception started in the catch block."},{"topic":"Generics & Delegates","q":"What is printed?","code":"using System;\nclass Program {\n    static T Max<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) >= 0 ? a : b;\n    static void Main() {\n        Func<int, int> twice = x => x * 2;\n        Func<int, int> plus3 = x => x + 3;\n        Action<string> log = s => Console.Write(s + \"|\");\n        log += s => Console.Write(s.Length + \"|\");\n        log(\"hey\");\n        Console.WriteLine(Max(\"pear\", \"peach\") + \" \" + plus3(twice(4)) + \" \" + Max(2.5, 2));\n    }\n}","o":["hey|3|pear 11 2.5","hey|pear 11 2.5","hey|3|peach 11 2.5","3|hey|pear 14 2.5"],"a":0,"e":"A multicast delegate calls both handlers in order. Strings compare alphabetically: 'pear' > 'peach' (r > c). plus3(twice(4)) = 11. Max(2.5, 2) uses double → 2.5."},{"topic":"Generics & Delegates","q":"Which declaration correctly restricts T to reference types that have a parameterless constructor?","o":["where T : class, new()","where T : new(), class","where T : struct, new()","where T : object"],"a":0,"e":"Constraints are ordered: primary constraint (class/struct) first, new() last. struct with new() is redundant and object is not allowed as a constraint."},{"topic":"Problem Solving","q":"What is the output?","code":"using System;\nclass Program {\n    static int F(int n) => n < 10 ? n : F(Sum(n));\n    static int Sum(int n) { int s = 0; while (n > 0) { s += n % 10; n /= 10; } return s; }\n    static void Main() {\n        Console.WriteLine(F(98765) + \" \" + (7 / 2) + \" \" + (7 / 2.0) + \" \" + (-7 % 3));\n    }\n}","o":["8 3 3.5 -1","8 3.5 3.5 2","35 3 3.5 -1","8 3 3.5 2"],"a":0,"e":"Digit sum repeats: 98765 → 35 → 8. Integer division 7/2 = 3; with a double it is 3.5. In C# the remainder takes the sign of the dividend: −7 % 3 = −1."},{"topic":"Problem Solving","q":"What does this print?","code":"using System;\nclass Program {\n    static void Main() {\n        object o = 5;\n        int i = (int)o;\n        long l = i;\n        double d = 0.1 + 0.2;\n        decimal m = 0.1m + 0.2m;\n        Console.WriteLine((d == 0.3) + \" \" + (m == 0.3m) + \" \" + (o is int) + \" \" + l.GetType().Name);\n    }\n}","o":["False True True Int64","True True True Int64","False False True Int32","False True False Int64"],"a":0,"e":"double has binary rounding error, decimal stores base-10 values exactly. Boxing keeps the int type. l is declared long → System.Int64."},{"topic":"Async","q":"What does <code>await</code> do inside an <code>async</code> method?","o":["It pauses the method without blocking the thread until the awaited task completes, then continues","It creates a new thread for the method","It blocks the current thread until the task completes","It runs the task synchronously and ignores exceptions"],"a":0,"e":"await returns control to the caller while the task is running and resumes the method afterwards. Exceptions from the task are re-thrown at the await."}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("mcq_" + TRACK.id + "_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("mcq_" + TRACK.id + "_" + k, JSON.stringify(v)); }catch(e){} }
+};
+const LETTERS = "ABCD";
+QBANK.forEach((q, i) => q.id = TRACK.id + i);
+const S = {mode:"mock", list:[], ord:{}, ans:{}, mark:{}, start:0, limit:0, tid:0, done:false, review:false, checked:{}};
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isMono = s => /\n/.test(s) || /^[\[\{(]|[;=]|\w\(|^-?\d[\d ,.:-]*$/.test(s);
+
+/* ----------------------------------------------------------- render */
+function render(){
+  const practice = S.mode === "practice";
+  const topics = [...new Set(QBANK.map(q => q.topic))];
+  let h = "";
+  if (practice) h += `<div class="filter"><b>Practice</b><span class="note">Topic:</span><select id="fTopic"><option value="all">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join("")}</select><select id="fType"><option value="all">All types</option><option value="code">Code output</option><option value="fig">Image based</option><option value="concept">Concept</option></select><span class="note" id="fCount"></span></div>`;
+  S.list.forEach((q, i) => {
+    const n = String(i + 1).padStart(2, "0"), my = S.ans[q.id], ord = S.ord[q.id];
+    const shown = S.review || (practice && S.checked[q.id]);
+    h += `<section class="q" id="q${i}"><div class="qt"><span class="n">Q ${n}.</span><div class="tx">${q.q}${practice ? `<span class="tag">${esc(q.topic)}</span>` : ""}</div>${S.review ? "" : `<button class="mark${S.mark[q.id] ? " on" : ""}" data-mk="${q.id}">${S.mark[q.id] ? "★ Marked" : "☆ Mark for review"}</button>`}</div>` +
+      (q.code ? `<pre class="code">${esc(q.code)}</pre>` : "") + (q.fig ? `<div class="fig">${TRACK.figs[q.fig]}</div>` : "") +
+      `<div class="ops"><span class="l">Ops:</span><ol>${ord.map((k, pos) => {
+        let cls = my === k ? "sel" : "";
+        if (shown){ if (k === q.a) cls = "right"; else if (my === k) cls = "wrong"; }
+        const t = q.o[k];
+        return `<li><label class="${cls}"><span class="k">${LETTERS[pos]}.</span><input type="radio" name="r_${q.id}" value="${k}" ${my === k ? "checked" : ""} ${S.review ? "disabled" : ""}><span class="ot${q.code && isMono(t) ? " mono" : ""}">${esc(t)}</span></label></li>`;
+      }).join("")}</ol></div>` +
+      (practice && !S.checked[q.id] ? `<div class="chk"><button class="btn" data-chk="${q.id}">Check answer</button></div>` : "") +
+      (shown ? expHtml(q, my) : "") + `</section>`;
+  });
+  if (!practice) h += `<div class="bottom"><span class="note" id="bottomNote"></span>${S.review ? `<button class="btn pri" id="btnExitReview">Back to start</button>` : `<button class="btn pri" id="btnSubmit">Submit Test</button>`}</div>`;
+  $("content").innerHTML = h;
+  if (practice){ $("fTopic").value = S.fTopic || "all"; $("fType").value = S.fType || "all"; applyFilter(); $("fTopic").onchange = e => { S.fTopic = e.target.value; applyFilter(); }; $("fType").onchange = e => { S.fType = e.target.value; applyFilter(); }; }
+  renderGrid();
+}
+function expHtml(q, my){
+  const ok = my === q.a, pos = S.ord[q.id].indexOf(q.a);
+  return `<div class="exp"><b>${my == null ? "Not answered." : ok ? "Correct!" : "Incorrect."}</b> Correct answer: <b>${LETTERS[pos]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}${q.note ? `<div class="nt">Note: ${esc(q.note)}</div>` : ""}</div>`;
+}
+const typeOf = q => q.fig ? "fig" : q.code ? "code" : "concept";
+function applyFilter(){
+  let n = 0;
+  S.list.forEach((q, i) => { const show = (!S.fTopic || S.fTopic === "all" || q.topic === S.fTopic) && (!S.fType || S.fType === "all" || typeOf(q) === S.fType); const el = $("q" + i); if (el) el.style.display = show ? "" : "none"; if (show) n++; });
+  if ($("fCount")) $("fCount").textContent = n + " questions";
+}
+function renderGrid(){
+  $("grid").innerHTML = S.list.map((q, i) => {
+    let c = S.ans[q.id] != null ? "ans" : "";
+    if (S.review || (S.mode === "practice" && S.checked[q.id])) c = S.ans[q.id] == null ? "" : S.ans[q.id] === q.a ? "right" : "wrong";
+    return `<button data-go="${i}" class="${c}${S.mark[q.id] ? " mk" : ""}">${i + 1}</button>`;
+  }).join("");
+  const a = S.list.filter(q => S.ans[q.id] != null).length;
+  $("count").textContent = `Answered: ${a} / ${S.list.length}`;
+  if ($("bottomNote")) $("bottomNote").textContent = S.review ? "" : `${a} of ${S.list.length} answered · ${S.list.length - a} not answered`;
+}
+
+/* ----------------------------------------------------------- flow */
+function pick(n){
+  // balance: spread over topics, include code and image questions
+  const byTopic = {}; shuffle(QBANK).forEach(q => (byTopic[q.topic] = byTopic[q.topic] || []).push(q));
+  const out = []; const keys = shuffle(Object.keys(byTopic));
+  while (out.length < Math.min(n, QBANK.length)) { let added = false; for (const k of keys) { if (out.length >= n) break; const q = byTopic[k].shift(); if (q){ out.push(q); added = true; } } if (!added) break; }
+  if (!out.some(q => q.fig)) { const f = QBANK.find(q => q.fig && !out.includes(q)); if (f) out[out.length - 1] = f; }
+  return shuffle(out);
+}
+function startTest(){
+  S.done = false; S.review = false; S.mark = {};
+  if (S.mode === "practice"){ S.list = QBANK.slice(); S.ans = LS.get("pans", {}); S.checked = LS.get("pchk", {}); S.limit = 0; S.ord = LS.get("pord", {}); S.list.forEach(q => { if (!S.ord[q.id]) S.ord[q.id] = shuffle([0, 1, 2, 3].slice(0, q.o.length)); }); LS.set("pord", S.ord); }
+  else { const n = S.mode === "mock20" ? 20 : 10; S.list = pick(n); S.ans = {}; S.checked = {}; S.limit = (n === 20 ? 30 : 15) * 60; S.ord = {}; S.list.forEach(q => S.ord[q.id] = shuffle([0, 1, 2, 3].slice(0, q.o.length))); }
+  $("ttl").textContent = TRACK.name + (S.mode === "practice" ? " Practice" : " Assessment");
+  $("meta").textContent = S.mode === "practice" ? QBANK.length + " questions · explanations on check" : S.list.length + " questions, 1 mark each";
+  $("btnSideSubmit").textContent = S.mode === "practice" ? "Exit Practice" : "Submit Test";
+  $("ovStart").hidden = true; S.start = Date.now();
+  render(); window.scrollTo(0, 0); tick(); clearInterval(S.tid); S.tid = setInterval(tick, 1000);
+}
+function tick(){
+  const el = (Date.now() - S.start) / 1000, t = S.limit ? Math.max(0, S.limit - el) : el;
+  $("cm").textContent = String(Math.floor(t / 60)).padStart(2, "0"); $("cs").textContent = String(Math.floor(t % 60)).padStart(2, "0");
+  $("clock").classList.toggle("low", !!S.limit && t < 120);
+  if (S.limit && t <= 0 && !S.done) submit(true);
+}
+function submit(auto){
+  if (S.mode === "practice"){ clearInterval(S.tid); showLanding(); return; }
+  if (S.done) return;
+  const left = S.list.filter(q => S.ans[q.id] == null).length;
+  if (!auto && !confirm(left ? `You have ${left} unanswered question(s). Submit the test now?` : "Submit the test now?")) return;
+  S.done = true; clearInterval(S.tid);
+  const right = S.list.filter(q => S.ans[q.id] === q.a).length, att = S.list.filter(q => S.ans[q.id] != null).length;
+  const used = Math.min(S.limit, (Date.now() - S.start) / 1000);
+  $("endSub").textContent = (auto ? "Time is over. " : "") + `Time taken: ${Math.floor(used / 60)} min ${Math.floor(used % 60)} sec`;
+  $("endScore").textContent = `${right} / ${S.list.length}`;
+  $("kpi").innerHTML = `<div><b>${right}</b><span>Correct</span></div><div><b>${att - right}</b><span>Wrong</span></div><div><b>${S.list.length - att}</b><span>Not answered</span></div><div><b>${att ? Math.round(right / att * 100) : 0}%</b><span>Accuracy</span></div>`;
+  const T = {}; S.list.forEach(q => { T[q.topic] = T[q.topic] || [0, 0]; T[q.topic][1]++; if (S.ans[q.id] === q.a) T[q.topic][0]++; });
+  $("topicBars").innerHTML = Object.entries(T).sort((a, b) => b[1][1] - a[1][1]).map(([t, [r, n]]) => `<div><span class="nm">${esc(t)}</span><span class="tr"><i style="width:${r / n * 100}%"></i></span><span class="v">${r}/${n}</span></div>`).join("");
+  $("ovEnd").hidden = false;
+}
+function showLanding(){ $("stepFormat").hidden = true; $("stepIntro").hidden = false; $("ovStart").hidden = false; }
+
+/* ----------------------------------------------------------- events */
+$("content").addEventListener("change", e => {
+  const r = e.target.closest("input[type=radio]"); if (!r || S.review) return;
+  const id = r.name.slice(2); S.ans[id] = +r.value;
+  r.closest("ol").querySelectorAll("label").forEach(l => l.classList.remove("sel")); r.closest("label").classList.add("sel");
+  if (S.mode === "practice") LS.set("pans", S.ans);
+  renderGrid();
+});
+$("content").addEventListener("click", e => {
+  const m = e.target.closest("[data-mk]"); if (m){ const id = m.dataset.mk; S.mark[id] = !S.mark[id]; m.classList.toggle("on", S.mark[id]); m.textContent = S.mark[id] ? "★ Marked" : "☆ Mark for review"; renderGrid(); return; }
+  const c = e.target.closest("[data-chk]"); if (c){ const id = c.dataset.chk; if (S.ans[id] == null){ alert("Select an option first."); return; } S.checked[id] = 1; LS.set("pchk", S.checked); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (e.target.id === "btnSubmit") submit(false);
+  if (e.target.id === "btnExitReview") showLanding();
+});
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const el = $("q" + b.dataset.go); if (el){ if (el.style.display === "none"){ S.fTopic = "all"; S.fType = "all"; render(); } $("q" + b.dataset.go).scrollIntoView({block:"start"}); window.scrollBy(0, -70); } $("side").classList.remove("open"); });
+$("navBtn").onclick = () => $("side").classList.toggle("open");
+$("btnSideSubmit").onclick = () => submit(false);
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => { document.querySelectorAll(".mode").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); S.mode = b.dataset.m; $("btnStart").textContent = S.mode === "practice" ? "Start Practice" : "Start Test"; });
+$("btnNext").onclick = () => { $("stepIntro").hidden = true; $("stepFormat").hidden = false; $("ovStart").scrollTop = 0; };
+$("btnBack").onclick = () => { $("stepFormat").hidden = true; $("stepIntro").hidden = false; };
+$("btnStart").onclick = startTest;
+$("btnReview").onclick = () => { $("ovEnd").hidden = true; S.review = true; render(); window.scrollTo(0, 0); };
+$("btnAgain").onclick = () => { $("ovEnd").hidden = true; showLanding(); };
+/* landing text */
+$("kick").textContent = TRACK.kick; $("heroTitle").textContent = TRACK.hero; $("heroText").textContent = TRACK.text;
+$("statQ").textContent = QBANK.length; $("statCode").textContent = QBANK.filter(q => q.code || q.fig).length;
+$("topics").innerHTML = [...new Set(QBANK.map(q => q.topic))].map(t => `<span>${esc(t)}</span>`).join("");
+$("fSection").textContent = TRACK.section; $("fTypes").textContent = TRACK.types;
+$("ttl").textContent = TRACK.name + " Assessment";
+if (new URLSearchParams(location.search).get("mode") === "practice"){ document.querySelector('.mode[data-m="practice"]').click(); $("btnNext").click(); }
+</script>
+</body>
+</html>
