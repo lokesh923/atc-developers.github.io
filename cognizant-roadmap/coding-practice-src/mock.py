@@ -26,15 +26,15 @@ class H(SimpleHTTPRequestHandler):
             rc, o, e = sh(["javac", "-nowarn", "prog.java"], d, 60)
             e = "\n".join(l for l in e.splitlines() if "Picked up" not in l)
             if rc: return self.js({"status": "1", "compiler_error": e})
-            rc, o, e2 = sh(["java", "prog"], d)
+            rc, o, e2 = sh(["java", "Main"], d, 30)
         elif comp.startswith("mono"):
             open(os.path.join(d, "prog.cs"), "w").write(code)
             rc, o, e = sh(["mcs", "-out:prog.exe", "prog.cs"], d, 60)
             if rc: return self.js({"status": "1", "compiler_error": o + e})
-            rc, o, e2 = sh(["mono", "prog.exe"], d)
+            rc, o, e2 = sh(["mono", "prog.exe"], d, 30)
         else:
             open(os.path.join(d, "prog.py"), "w").write(code)
-            rc, o, e2 = sh([sys.executable, "prog.py"], d)
+            rc, o, e2 = sh([sys.executable, "-u", "prog.py"], d, 30)
         e2 = "\n".join(l for l in e2.splitlines() if "Picked up" not in l)
         self.js({"status": str(rc), "program_output": o, "program_error": e2})
     def log_message(self, *a): pass
