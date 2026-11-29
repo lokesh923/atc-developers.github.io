@@ -94,7 +94,7 @@ table.rep th{background:#f3f6fb}
       <h2 style="margin-top:22px">3. Exam flow</h2>
       <div class="sub">All sections run in this order. Untick a section to leave it out of this attempt.</div>
       <div class="timeline" id="timeline"></div>
-      <div class="warn">⏱ The full exam takes about <b id="totTime"></b>. Use Chrome or Edge, a quiet room and a working microphone (needed for Communication). Keep the internet on: coding is compiled online.</div>
+      <div class="warn">⏱ The full exam takes about <b id="totTime"></b>. Use Chrome or Edge, a quiet room and a working microphone (needed for Communication). Keep the internet on: coding is compiled online. Everything else runs inside this page.</div>
       <div class="row" style="margin-top:18px;justify-content:space-between"><span class="note" id="resumeNote"></span><div class="row"><button class="btn red" id="btnReset">Reset progress</button><button class="btn pri" id="btnBegin" style="padding:11px 28px">Start exam ▸</button></div></div>
     </div>
     <div class="panel" id="report" hidden></div>
@@ -109,7 +109,7 @@ table.rep th{background:#f3f6fb}
     <button class="btn" id="btnPause">Pause & exit</button>
   </div>
   <div id="frameWrap">
-    <iframe id="frame" title="Exam section" allow="microphone; autoplay; clipboard-write"></iframe>
+    <iframe id="frame" title="Exam section" allow="microphone *; autoplay *; clipboard-write *; clipboard-read *"></iframe>
     <div class="brief" id="brief"></div>
   </div>
 </section>
@@ -118,11 +118,23 @@ table.rep th{background:#f3f6fb}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P = new URLSearchParams(location.search);
-const BASE = (P.get("base") || "..").replace(/\/$/, "");
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem("fullexam_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem("fullexam_" + k, JSON.stringify(v)); }catch(e){} }
 };
+/* ----------------------------------------------------------- built-in sections (all inside this one file) */
+const MOD_CACHE = {};
+function moduleHtml(mod, qs){
+  if (!MOD_CACHE[mod]) { const el = document.getElementById("mod-" + mod); MOD_CACHE[mod] = el ? JSON.parse(el.textContent) : "<p>Section not found</p>"; }
+  const inject = "<script>window.__EXAMQS=" + JSON.stringify(qs) + ";<\/script>";
+  const h = MOD_CACHE[mod];
+  return /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + inject) : inject + h;
+}
+function setFrame(html){
+  const f = $("frame");
+  if (html == null) { f.removeAttribute("srcdoc"); f.src = "about:blank"; }
+  else f.srcdoc = html;
+}
 /* ----------------------------------------------------------- exam plan */
 const CLUSTERS = {
   C1: {name: "Skill Cluster 1", lang: "java", langName: "Java", tech: "Java, ANSI SQL, HTML, CSS, JavaScript"},
@@ -132,15 +144,15 @@ const CLUSTERS = {
 function plan(cl){
   const c = CLUSTERS[cl];
   const S = [
-    {id: "comm", round: "Communication Assessment", name: "Communication", min: 58, url: "comm-practice/index.html?exam=1", qs: "4 sections", what: "Reading aloud, listen and repeat, speaking on a topic, grammar and listening comprehension, with an AI voice and your microphone.", tips: ["Allow the microphone when asked.", "Speak clearly at a steady pace; avoid long pauses and filler words.", "Grammar questions may be spoken: listen fully before answering."]},
-    {id: "quant", round: "Aptitude", name: "Quantitative Aptitude", min: 30, url: "quant-practice/index.html?exam=1&paper=rnd", qs: "30 questions", what: "30 multiple-choice quant questions, including charts, graphs and tables. 1 mark each, no negative marking.", tips: ["Attempt every question: there is no negative marking.", "Skip long data-interpretation sets first and come back.", "Keep paper ready for rough work."]},
-    {id: "games", round: "Aptitude", name: "Game-Based Assessment", min: 36, url: "games-practice/index.html?exam=1", qs: "4 games × 9 min", what: "Switch, Gap, Motion and Inductive reasoning games. Each correct answer takes you to a harder level.", tips: ["Accuracy matters more than speed: wrong answers keep you on the same level.", "In the motion game plan the full path before moving.", "Sound can be turned off with the ♪ and 🔊 buttons."]},
-    {id: "coding", round: "Technical Assessment", name: "Coding – " + c.langName, min: 60, url: "coding-practice/index.html?exam=1&lang=" + c.lang, qs: "2 questions", what: "Two hands-on coding problems. Write the full program in " + c.langName + "; 8 hidden test cases per question.", tips: ["Read input exactly in the given format and print only the answer.", "Use Compile and Test before Submit.", "Partial marks are given per test case."]},
-    {id: "sql", round: "Technical Assessment", name: "Query – ANSI SQL (MySQL)", min: 25, url: "sql-practice/index.html?exam=1", qs: "2 queries", what: "Two database query questions on a real schema. Checked against hidden datasets.", tips: ["Open View Schema first.", "Match the column order and aliases exactly.", "Use ORDER BY only when the question asks for it."]}
+    {id: "comm", round: "Communication Assessment", name: "Communication", min: 58, mod: "comm", param: "?exam=1", qs: "4 sections", what: "Reading aloud, listen and repeat, speaking on a topic, grammar and listening comprehension, with an AI voice and your microphone.", tips: ["Allow the microphone when asked.", "Speak clearly at a steady pace; avoid long pauses and filler words.", "Grammar questions may be spoken: listen fully before answering."]},
+    {id: "quant", round: "Aptitude", name: "Quantitative Aptitude", min: 30, mod: "quant", param: "?exam=1&paper=rnd", qs: "30 questions", what: "30 multiple-choice quant questions, including charts, graphs and tables. 1 mark each, no negative marking.", tips: ["Attempt every question: there is no negative marking.", "Skip long data-interpretation sets first and come back.", "Keep paper ready for rough work."]},
+    {id: "games", round: "Aptitude", name: "Game-Based Assessment", min: 36, mod: "games", param: "?exam=1", qs: "4 games × 9 min", what: "Switch, Gap, Motion and Inductive reasoning games. Each correct answer takes you to a harder level.", tips: ["Accuracy matters more than speed: wrong answers keep you on the same level.", "In the motion game plan the full path before moving.", "Sound can be turned off with the ♪ and 🔊 buttons."]},
+    {id: "coding", round: "Technical Assessment", name: "Coding – " + c.langName, min: 60, mod: "coding", param: "?exam=1&lang=" + c.lang, qs: "2 questions", what: "Two hands-on coding problems. Write the full program in " + c.langName + "; 8 hidden test cases per question.", tips: ["Read input exactly in the given format and print only the answer.", "Use Compile and Test before Submit.", "Partial marks are given per test case."]},
+    {id: "sql", round: "Technical Assessment", name: "Query – ANSI SQL (MySQL)", min: 25, mod: "sql", param: "?exam=1", qs: "2 queries", what: "Two database query questions on a real schema. Checked against hidden datasets.", tips: ["Open View Schema first.", "Match the column order and aliases exactly.", "Use ORDER BY only when the question asks for it."]}
   ];
-  if (cl === "C2") S.push({id: "cloud", round: "Technical Assessment", name: "Cloud Fundamentals MCQ", min: 15, url: "mcq-cloud/index.html?exam=1", qs: "10 questions", what: "Cloud computing basics, service and deployment models, virtualization, providers and core services.", tips: ["Read scenario questions carefully: look for the keyword (elastic, hybrid, IaaS...).", "Image questions show stacks and architectures: answer from the figure."]});
-  else S.push({id: "web", round: "Technical Assessment", name: "Coding – Web UI", min: 20, url: "web-practice/index.html?exam=1", qs: "1 question", what: "Front End Simulator: complete the HTML, CSS and JavaScript objectives. Automatic test cases check each objective.", tips: ["Do the quick HTML and CSS objectives first.", "Never rename existing IDs or classes.", "Check the Result and Console tabs before Submit."]});
-  S.push({id: "mcq", round: "Technical Assessment", name: "MCQ – " + c.langName, min: 15, url: "mcq-" + c.lang + "/index.html?exam=1", qs: "10 questions", what: "Core " + c.langName + " MCQs: code output, concepts and image-based questions on the same skills.", tips: ["Trace code line by line, especially loops and string handling.", "Options are shuffled every attempt."]});
+  if (cl === "C2") S.push({id: "cloud", round: "Technical Assessment", name: "Cloud Fundamentals MCQ", min: 15, mod: "mcq-cloud", param: "?exam=1", qs: "10 questions", what: "Cloud computing basics, service and deployment models, virtualization, providers and core services.", tips: ["Read scenario questions carefully: look for the keyword (elastic, hybrid, IaaS...).", "Image questions show stacks and architectures: answer from the figure."]});
+  else S.push({id: "web", round: "Technical Assessment", name: "Coding – Web UI", min: 20, mod: "web", param: "?exam=1", qs: "1 question", what: "Front End Simulator: complete the HTML, CSS and JavaScript objectives. Automatic test cases check each objective.", tips: ["Do the quick HTML and CSS objectives first.", "Never rename existing IDs or classes.", "Check the Result and Console tabs before Submit."]});
+  S.push({id: "mcq", round: "Technical Assessment", name: "MCQ – " + c.langName, min: 15, mod: "mcq-" + c.lang, param: "?exam=1", qs: "10 questions", what: "Core " + c.langName + " MCQs: code output, concepts and image-based questions on the same skills.", tips: ["Trace code line by line, especially loops and string handling.", "Options are shuffled every attempt."]});
   return S;
 }
 /* ----------------------------------------------------------- state */
@@ -184,13 +196,13 @@ function nextSection(){
   ST.cur = ST.order.findIndex(id => !ST.results[id]); save();
   if (ST.cur < 0){ finishExam(); return; }
   const s = curSec(); renderSteps();
-  $("frame").src = "about:blank";
+  setFrame(null);
   $("brief").hidden = false;
   $("brief").innerHTML = `<div class="bcard"><div class="kick">${esc(s.round)} · Section ${ST.cur + 1} of ${ST.order.length}</div><h1>${esc(s.name)}</h1><p>${esc(s.what)}</p>
     <div class="facts"><div><b>${s.min} min</b><span>Duration</span></div><div><b>${esc(s.qs)}</b><span>Questions</span></div><div><b>${ST.order.length - ST.cur - 1}</b><span>Sections after this</span></div></div>
     <b>Tips</b><ul>${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     <div class="row" style="margin-top:18px;justify-content:space-between"><span class="note">The section timer starts as soon as you begin. It ends automatically when time is up.</span><button class="btn pri" id="btnGo" style="padding:11px 28px">Begin section ▸</button></div></div>`;
-  $("btnGo").onclick = () => { $("brief").hidden = true; $("frame").src = BASE + "/" + s.url; };
+  $("btnGo").onclick = () => { $("brief").hidden = true; setFrame(moduleHtml(s.mod, s.param)); };
 }
 window.addEventListener("message", e => {
   if (e.source !== $("frame").contentWindow) return;
@@ -214,14 +226,14 @@ function skip(){
   const s = curSec(); if (!s) return;
   if (!confirm("Skip '" + s.name + "'? It will be scored as 0.")) return;
   ST.results[s.id] = {score: 0, max: 1, skipped: true, at: Date.now()}; save();
-  $("frame").src = "about:blank"; nextSection();
+  setFrame(null); nextSection();
 }
 function pause(){
   if (!confirm("Pause the exam? The current section will be lost; finished sections are saved and you can continue later.")) return;
-  $("frame").src = "about:blank"; $("exam").style.display = "none"; $("land").style.display = ""; renderSetup();
+  setFrame(null); $("exam").style.display = "none"; $("land").style.display = ""; renderSetup();
 }
 function finishExam(){
-  $("frame").src = "about:blank"; $("exam").style.display = "none"; $("land").style.display = "";
+  setFrame(null); $("exam").style.display = "none"; $("land").style.display = "";
   renderSetup(); $("report").scrollIntoView({behavior: "smooth"});
 }
 /* ----------------------------------------------------------- report */
@@ -253,5 +265,6 @@ $("btnPause").onclick = pause;
 $("btnReset").onclick = () => { if (confirm("Clear all saved section results?")){ ST.results = {}; ST.started = 0; save(); renderSetup(); } };
 renderSetup();
 </script>
+<!--MODULES-->
 </body>
 </html>

@@ -1,20 +1,15 @@
 # Full Exam Simulator – source
 
-`../../full-exam/index.html` runs the whole Cognizant selection test in one flow:
-Round 1 Communication → Round 2 Aptitude (Quant 30 Q / 30 min, Games 4 × 9 min) →
-Round 3 Technical (cluster-wise: Coding 60 min, SQL 25 min, Web UI 20 min or Cloud MCQ 15 min, MCQ 15 min),
-then one final scorecard (printable).
+`../../full-exam/index.html` is ONE self-contained file (about 4 MB) with every section inside it:
+Communication → Quant → Games → Coding → SQL → Web UI (C1/C3) or Cloud MCQ (C2) → MCQ, then a final scorecard.
+It works when opened straight from disk (double-click), on any website and inside a Graphy iframe.
+Only coding needs the internet (programs are compiled on wandbox.org).
 
-How it works: each section is the existing platform page loaded in an iframe with `?exam=1`
-(e.g. `../coding-practice/index.html?exam=1&lang=java`). In exam mode a platform skips its own
-landing page, starts its timed test at once and, when it finishes, sends
-`{type: "exam-section-done", id, score, max, detail}` to the parent with postMessage.
-Results are saved in localStorage, so the exam can be paused and continued.
+- `shell.html` – the exam page (setup, cluster choice, section flow, scorecard).
+- `bundle.py` – `python3 bundle.py <repo root> ../../full-exam/index.html` copies the built pages of all
+  platforms into the shell as JSON blocks. Each section runs in an iframe via `srcdoc` with
+  `window.__EXAMQS` (e.g. `?exam=1&lang=java`) so the platform starts in exam mode and reports its
+  score back with `postMessage({type: "exam-section-done", ...})`.
+- `e2e3.js` – full flow test opening the file from disk; `e2e5.js` – coding compile test from disk.
 
-Deploy: keep all platform folders side by side on the same domain:
-`full-exam/`, `comm-practice/`, `quant-practice/`, `games-practice/`, `coding-practice/`, `sql-practice/`,
-`web-practice/`, `mcq-java/`, `mcq-python/`, `mcq-csharp/`, `mcq-cloud/`.
-Use `?base=https://site/path` if the platform folders live somewhere else.
-The iframe allows microphone (Communication) — the Graphy iframe must also have `allow="microphone; autoplay"`.
-
-`e2e.js`, `e2e2.js` – browser tests (serve the repository root on port 8790).
+Re-run `bundle.py` after rebuilding any platform page.
