@@ -4,7 +4,7 @@ root, out = sys.argv[1], sys.argv[2]
 H = os.path.dirname(os.path.abspath(__file__))
 shell = open(os.path.join(H, "shell.html")).read()
 MODS = {"comm": "comm-practice", "quant": "quant-practice", "games": "games-practice", "coding": "coding-practice", "sql": "sql-practice",
-        "web": "web-practice", "mcq-java": "mcq-java", "mcq-python": "mcq-python", "mcq-csharp": "mcq-csharp", "mcq-cloud": "mcq-cloud"}
+        "web": "web-practice", "mcq-java": "mcq-java", "mcq-python": "mcq-python", "mcq-csharp": "mcq-csharp", "mcq-cloud": "mcq-cloud", "mcq-genai": "mcq-genai"}
 blocks = []
 for k, d in MODS.items():
     h = open(os.path.join(root, d, "index.html"), encoding="utf-8").read()

@@ -1,7 +1,7 @@
 # Full Exam Simulator – source
 
 `../../full-exam/index.html` is ONE self-contained file (about 4 MB) with every section inside it:
-Communication → Quant → Games → Coding → SQL → Web UI (C1/C3) or Cloud MCQ (C2) → MCQ, then a final scorecard.
+Communication → Quant → Games → Coding → SQL → Web UI (C1/C3) or Cloud MCQ (C2) → MCQ → GenAI MCQ, then a final scorecard.
 It works when opened straight from disk (double-click), on any website and inside a Graphy iframe.
 Only coding needs the internet (programs are compiled on wandbox.org).
 

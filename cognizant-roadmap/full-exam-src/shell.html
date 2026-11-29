@@ -82,7 +82,7 @@ table.rep th{background:#f3f6fb}
     <div class="hero">
       <div class="kick">GenC · GenC Pro · GenC Next · 2026–2027</div>
       <h1>Cognizant Full Exam Simulator</h1>
-      <p>Take the complete selection test from start to end in one place: Communication, Aptitude (Quant + Games) and the cluster-wise Technical Assessment (Coding, SQL, Web UI / Cloud and MCQ), with the real section timers and one final scorecard.</p>
+      <p>Take the complete selection test from start to end in one place: Communication, Aptitude (Quant + Games) and the cluster-wise Technical Assessment (Coding, SQL, Web UI / Cloud, MCQ and GenAI MCQ), with the real section timers and one final scorecard.</p>
     </div>
     <div class="panel" id="setup">
       <h2>1. Candidate details</h2>
@@ -153,6 +153,7 @@ function plan(cl){
   if (cl === "C2") S.push({id: "cloud", round: "Technical Assessment", name: "Cloud Fundamentals MCQ", min: 15, mod: "mcq-cloud", param: "?exam=1", qs: "10 questions", what: "Cloud computing basics, service and deployment models, virtualization, providers and core services.", tips: ["Read scenario questions carefully: look for the keyword (elastic, hybrid, IaaS...).", "Image questions show stacks and architectures: answer from the figure."]});
   else S.push({id: "web", round: "Technical Assessment", name: "Coding – Web UI", min: 20, mod: "web", param: "?exam=1", qs: "1 question", what: "Front End Simulator: complete the HTML, CSS and JavaScript objectives. Automatic test cases check each objective.", tips: ["Do the quick HTML and CSS objectives first.", "Never rename existing IDs or classes.", "Check the Result and Console tabs before Submit."]});
   S.push({id: "mcq", round: "Technical Assessment", name: "MCQ – " + c.langName, min: 15, mod: "mcq-" + c.lang, param: "?exam=1", qs: "10 questions", what: "Core " + c.langName + " MCQs: code output, concepts and image-based questions on the same skills.", tips: ["Trace code line by line, especially loops and string handling.", "Options are shuffled every attempt."]});
+  S.push({id: "genai", round: "Technical Assessment", name: "GenAI MCQ", min: 15, mod: "mcq-genai", param: "?exam=1", qs: "10 questions", what: "Generative AI MCQs: LLM basics, tokens and embeddings, transformers, prompt engineering, temperature and top-p, RAG, fine-tuning, risks, agents and evaluation.", tips: ["Read scenario questions carefully: look for the key term (RAG, fine-tuning, prompt injection...).", "Image questions show a pipeline or model diagram: answer from the figure."]});
   return S;
 }
 /* ----------------------------------------------------------- state */
