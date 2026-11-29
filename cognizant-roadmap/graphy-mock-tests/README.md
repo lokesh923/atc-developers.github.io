@@ -22,3 +22,13 @@ unique format id (`fmt`), and `Mock.finish()` refuses to build a set with a repe
 Sources are in `src/`: `mock1.py`, and `common.py` + `mock2.py` … `mock6.py`. Every answer is computed
 and checked with `assert` before the Word file is written; correct options are spread evenly over A–D.
 Build with `python3 src/mockN.py <out_dir>` (needs matplotlib and python-docx).
+
+## Game-based mock tests
+
+`Cognizant_Games_Mock_Test_1_Graphy.docx` – Game Based Aptitude Mock Test 1: 30 image-based questions, 5 from each game,
+in increasing difficulty: Switch (find the operator code, last one with two operators), Gap (complete a 4×4 / 5×5 symbol
+grid), Motion (fewest moves to get the ball to the hole), Grid (symmetry: vertical, horizontal, not-symmetric, both axes,
+180° rotation), Inductive (odd one out by shape, colour, fill, count parity, shapes-equal-sides), Digit (fill the
+equation with different digits 1–9). Set the duration to 30 minutes in Graphy. `Games_Mock_Test_1_answer_key.txt` has
+the key. `src/games1.py` builds it; every answer comes from a solver (BFS for Motion, backtracking for Gap, brute force for
+Digit) and is asserted to be the only correct option.

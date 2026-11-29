@@ -12,8 +12,9 @@ COL = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2", "#edc948", "#b07aa
 
 
 class Mock:
-    def __init__(self, n, out):
+    def __init__(self, n, out, subject="Quantitative Aptitude", tag="quant", fname="Cognizant_Quant_Mock_Test", title="Quantitative Aptitude", intro=()):
         self.n, self.out = n, out
+        self.subject, self.tag, self.fname, self.title, self.intro = subject, tag, fname, title, list(intro)
         self.img = os.path.join(out, f"img{n}"); os.makedirs(self.img, exist_ok=True)
         self.Q = []
 
@@ -31,7 +32,7 @@ class Mock:
         return self.save(fig, name)
 
     def add(self, fmt, topic, text, options, answer, expl, diff="Medium", img=None, fixed=False):
-        assert len(options) == 4 and len(set(options)) == 4, (text, options)
+        assert 4 <= len(options) <= 5 and len(set(options)) == len(options), (text, options)
         assert answer in options, (text, answer, options)
         assert diff in ("Easy", "Medium", "Hard")
         self.Q.append(dict(fmt=fmt, topic=topic, text=text, options=list(options), right=options.index(answer) + 1,
@@ -44,7 +45,9 @@ class Mock:
         rnd = random.Random(2026 + n)
         pool = [1, 2, 3, 4] * 8
         for q in Q:
-            if q["fixed"]: pool.remove(q["right"])
+            if len(q["options"]) != 4: q["fixed"] = True
+        for q in Q:
+            if q["fixed"] and q["right"] in pool: pool.remove(q["right"])
         pool = pool[:]; rnd.shuffle(pool)
         free = [q for q in Q if not q["fixed"]]
         # keep the most balanced choice: drop the surplus from the most common positions
@@ -55,14 +58,14 @@ class Mock:
             others.insert(tgt - 1, ans); q["options"] = others; q["right"] = tgt
 
         doc = Document(); st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11)
-        for line in ["INSTRUCTIONS:", f"Cognizant GenC 2026-27 · Quantitative Aptitude · Mock Test {n}",
+        for line in ["INSTRUCTIONS:", f"Cognizant GenC 2026-27 · {self.title} · Mock Test {n}",
                      "30 questions · 30 minutes · 1 mark each · no negative marking",
-                     "Set the test duration to 30 minutes in Graphy after import."]:
+                     "Set the test duration to 30 minutes in Graphy after import."] + self.intro:
             doc.add_paragraph(line)
         for i, q in enumerate(Q, 1):
             P = doc.add_paragraph
-            P("{QUESTION BEGINS}"); P(f"{{QUESTION NUMBER}} {i}"); P("{SUBJECT} Quantitative Aptitude")
-            P(f"{{TOPIC}} {q['topic']}"); P(f"{{TAGS}} cognizant, genc, quant, mock test {n}, {q['diff'].lower()}")
+            P("{QUESTION BEGINS}"); P(f"{{QUESTION NUMBER}} {i}"); P(f"{{SUBJECT}} {self.subject}")
+            P(f"{{TOPIC}} {q['topic']}"); P(f"{{TAGS}} cognizant, genc, {self.tag}, mock test {n}, {q['diff'].lower()}")
             P("{QUESTION TYPE} SINGLECORRECT")
             para = doc.add_paragraph(); lines = q["text"].split("<br>")
             para.add_run("{QUESTION TEXT} " + lines[0])
@@ -71,14 +74,14 @@ class Mock:
             if q["img"]:
                 r = para.add_run(); r.add_break(); r.add_picture(q["img"], width=Inches(4.8))
             for k in range(1, 11):
-                P(f"{{OPTION {k}}} {q['options'][k - 1]}" if k <= 4 else f"{{OPTION {k}}}")
+                P(f"{{OPTION {k}}} {q['options'][k - 1]}" if k <= len(q["options"]) else f"{{OPTION {k}}}")
             P(f"{{RIGHT ANSWER}} {q['right']}"); P(f"{{EXPLANATION}} {q['expl']}")
             P("{CORRECT MARKS} 1"); P("{NEGATIVE MARKS} 0"); P(f"{{DIFFICULTY}} {q['diff']}"); P("{QUESTION ENDS}"); P("")
-        path = os.path.join(self.out, f"Cognizant_Quant_Mock_Test_{n}_Graphy.docx"); doc.save(path)
-        with open(os.path.join(self.out, f"Mock_Test_{n}_answer_key.txt"), "w") as f:
+        path = os.path.join(self.out, f"{self.fname}_{n}_Graphy.docx"); doc.save(path)
+        with open(os.path.join(self.out, f"{self.fname.replace('Cognizant_', '').replace('Quant_', '')}_{n}_answer_key.txt"), "w") as f:
             for i, q in enumerate(Q, 1):
                 f.write(f"Q{i:02d} [{q['topic']}] answer: option {q['right']} = {q['options'][q['right'] - 1]}\n")
-        with open(os.path.join(self.out, f"mock{n}_meta.json"), "w") as f:
+        with open(os.path.join(self.out, f"{self.fname}_{n}_meta.json"), "w") as f:
             json.dump([dict(fmt=q["fmt"], topic=q["topic"], text=q["text"]) for q in Q], f, indent=1)
         print(path, "images:", sum(1 for q in Q if q["img"]),
               "positions:", dict(sorted(collections.Counter(q["right"] for q in Q).items())),
