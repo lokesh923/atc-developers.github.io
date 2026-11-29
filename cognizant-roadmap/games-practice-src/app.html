@@ -3,132 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game-Based Assessment – Live Practice</title>
+<title>Game Arena – Game-Based Assessment Practice</title>
 <style>
-:root{--ink:#1d2433;--mut:#5d6778;--line:#dfe3ea;--brand:#1a56db;--brand2:#0e3a9c;--ok:#16a34a;--bad:#dc2626;--yel:#ffb800;--head:#16213e}
+:root{--bg:#0b1020;--bg2:#121a33;--card:#151f3d;--line:#26335c;--ink:#e9eefb;--mut:#9aa8cc;--ok:#22c55e;--bad:#f43f5e;--gold:#fbbf24;--brand:#7c5cff;--brand2:#22d3ee}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{font:15px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f4f6fa}
+body{font:15px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button{font:inherit;cursor:pointer}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:6px;font-weight:600;white-space:nowrap}
-.btn:hover{border-color:#b7c0ce}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.play{background:#22a447;border-color:#22a447;color:#fff;font-size:17px;padding:9px 26px;border-radius:4px}
-.btn.play:hover{background:#1b8a3b}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-/* hub */
-#hub{min-height:100vh;background:var(--yel);padding:28px 18px 50px}
-.hubhead{max-width:1040px;margin:0 auto 24px;text-align:center;color:#2b1d00}
-.hubhead h1{margin:0;font-size:30px;line-height:1.2}
-.hubhead p{margin:8px auto 0;max-width:700px;font-size:15.5px}
-.hubhead .full{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.cards{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 20px}
-.gcard{display:flex;flex-direction:column;align-items:center;text-align:center}
-.tile{width:132px;height:132px;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.gcard h3{margin:14px 0 2px;font-size:17px;font-weight:500;color:#2b1d00}
-.gcard .meta{font-size:12.5px;color:#5a4300;margin-bottom:10px}
-.gcard .best{font-size:12px;color:#5a4300;margin-top:6px;min-height:18px}
-/* game screen */
-#game{display:none;min-height:100vh;flex-direction:column}
-.gtop{height:58px;background:var(--head);color:#fff;display:flex;align-items:center;gap:16px;padding:0 18px}
-.gtop h2{margin:0;font-size:17px;white-space:nowrap}
+.btn{border:1px solid var(--line);background:#1b2547;color:var(--ink);padding:8px 16px;border-radius:10px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#4a5a8f}
+.btn.pri{background:linear-gradient(135deg,var(--brand),#5b8cff);border:0;color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.btn.go{background:linear-gradient(135deg,#22d3ee,#3b82f6);border:0;color:#04121f;font-weight:700}
+/* ---------------- hub */
+#hub{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.25),transparent),radial-gradient(900px 500px at -10% 30%,rgba(34,211,238,.15),transparent),var(--bg);padding:34px 18px 60px}
+#hub::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.hwrap{max-width:1080px;margin:0 auto;position:relative}
+.hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.eyebrow{font:700 12px/1 Consolas,monospace;letter-spacing:2px;color:var(--brand2);text-transform:uppercase}
+.hhead h1{margin:10px 0 6px;font-size:36px;line-height:1.1;letter-spacing:-.5px}
+.hhead h1 span{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hhead p{margin:0;color:var(--mut);max-width:620px}
+.hstats{display:flex;gap:10px}
+.hstat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center;min-width:96px}
+.hstat b{display:block;font-size:22px}.hstat span{font-size:11.5px;color:var(--mut)}
+.glist{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gc{position:relative;display:flex;gap:16px;align-items:center;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:18px;overflow:hidden;transition:transform .15s,border-color .15s}
+.gc:hover{transform:translateY(-2px);border-color:#4a5a8f}
+.gc::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--glow);opacity:.18;filter:blur(8px)}
+.gc .ic{width:88px;height:88px;border-radius:22px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--glow2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.gc .bd{flex:1;min-width:0}
+.gc .tg{font:700 11px/1 Consolas,monospace;letter-spacing:1px;color:var(--mut);text-transform:uppercase}
+.gc h3{margin:6px 0 2px;font-size:20px}
+.gc .ds{font-size:13.5px;color:var(--mut);margin-bottom:10px}
+.gc .lv{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.gc .lv .bar{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}.gc .lv .bar i{display:block;height:100%;background:var(--glow)}
+.gc .play{margin-left:auto;align-self:center;z-index:1}
+.full{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(124,92,255,.18),rgba(34,211,238,.12));border:1px solid #3a3f8a;border-radius:18px;padding:16px 18px}
+.full b{font-size:16px}.full span{color:var(--mut);font-size:13.5px}
+/* ---------------- game */
+#game{display:none;min-height:100vh;flex-direction:column;background:radial-gradient(900px 500px at 50% -20%,rgba(124,92,255,.22),transparent),var(--bg)}
+.gtop{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(11,16,32,.7);backdrop-filter:blur(6px)}
+.gtop h2{margin:0;font-size:16px;white-space:nowrap}
+.lvbadge{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--brand),#5b8cff);padding:6px 14px;border-radius:999px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.lvbadge small{font-weight:600;opacity:.85}
+.trail{display:flex;gap:4px}.trail i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15)}.trail i.ok{background:var(--ok)}.trail i.no{background:var(--bad)}
 .gtop .sp{flex:1}
-.pill{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:14px;font-size:13px;white-space:nowrap}
-.timer{font:700 18px/1 Consolas,monospace;background:#fff;color:var(--head);padding:7px 10px;border-radius:5px;min-width:74px;text-align:center}
-.timer.low{background:#ffe1de;color:var(--bad)}
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px 40px;position:relative}
-.ask{font-size:16px;font-weight:600;margin:0 0 16px;text-align:center}
-.sub{color:var(--mut);font-size:13.5px;text-align:center;margin:-8px 0 14px}
-.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.symrow{display:flex;gap:6px;background:#fff;padding:8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.symrow .cell{width:52px;height:52px;border:1px solid #e3e6ec;border-radius:6px;display:flex;align-items:center;justify-content:center}
-.op{margin:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.op .box{background:#fff;border:2px solid #9fb7e6;border-radius:24px;padding:6px 26px;font:700 20px/1 Consolas,monospace;letter-spacing:3px;min-width:110px;text-align:center}
-.op .box.q{background:#fff8e1;border-color:var(--yel)}
-.arrow{color:#8fb000;font-size:22px;line-height:1}
-.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.opt{background:#fff;border:2px solid #d9dee8;border-radius:8px;padding:10px 18px;font:700 19px/1 Consolas,monospace;letter-spacing:2px;color:#c0392b}
-.opt:hover{border-color:var(--brand)}
-.opt.sym{padding:8px}
-.opt.ok{border-color:var(--ok);background:#e9f9ef}.opt.no{border-color:var(--bad);background:#fdeaea}
-.lgrid{display:grid;gap:4px;background:#244a8f;padding:8px;border-radius:10px}
-.lgrid .c{width:58px;height:58px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;font:800 28px/1 Arial;color:#555}
-.lgrid .c.qq{background:#fff8e1;outline:3px solid var(--yel)}
-.dg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
-.dg .fig{background:#fff;border:1px solid #d8dde6;border-radius:6px;padding:6px}
-.dg .sign{font:400 34px/1 Arial;color:#333}
+.pill{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
+.timer{font:700 18px/1 Consolas,monospace;background:#0f172a;border:1px solid var(--line);padding:8px 12px;border-radius:10px;min-width:80px;text-align:center}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 14px 44px;position:relative}
+.ask{font-size:17px;font-weight:700;margin:0 0 6px;text-align:center}
+.sub{color:var(--mut);font-size:13.5px;text-align:center;margin:0 0 16px}
+.panel{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center}
+.symrow{display:flex;gap:6px;background:#f8fafc;padding:8px;border-radius:12px}
+.symrow .cell{width:50px;height:50px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px #e2e8f0;display:flex;align-items:center;justify-content:center}
+.symrow.q{background:rgba(251,191,36,.12);outline:2px dashed var(--gold)}
+.symrow.q .cell{background:transparent;box-shadow:none;color:var(--gold);font:800 24px Arial}
+.chain{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.chain .ar{width:2px;height:14px;background:linear-gradient(var(--brand2),var(--brand))}
+.chain .box{background:#0f172a;border:1.5px solid #4b5fa8;border-radius:12px;padding:7px 22px;font:800 20px/1 Consolas,monospace;letter-spacing:4px;min-width:120px;text-align:center}
+.chain .box.q{border-color:var(--gold);color:var(--gold)}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.opt{background:#121a33;border:1.5px solid var(--line);border-radius:12px;padding:11px 18px;font:800 19px/1 Consolas,monospace;letter-spacing:3px;color:#c7d2fe}
+.opt:hover{border-color:var(--brand2)}
+.opt.row{padding:6px;letter-spacing:0}.opt.row .symrow{padding:5px}.opt.row .symrow .cell{width:34px;height:34px}
+.opt.sym{padding:8px;background:#f8fafc}
+.opt.ok{border-color:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.35)}.opt.no{border-color:var(--bad);box-shadow:0 0 0 3px rgba(244,63,94,.35)}
+.lgrid{display:grid;gap:5px;background:#1e2a55;padding:9px;border-radius:14px}
+.lgrid .c{width:54px;height:54px;background:#f8fafc;border-radius:8px;display:flex;align-items:center;justify-content:center;font:800 26px/1 Arial;color:#b45309}
+.lgrid .c.qq{background:#fef3c7;box-shadow:0 0 0 3px var(--gold)}
+.dg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.dg .fig{background:#f8fafc;border-radius:12px;padding:6px}
+.dg .sign{font:300 34px/1 Arial;color:var(--mut)}
 .yn{display:flex;gap:14px;margin-top:20px}
-.yn .btn{font-size:17px;padding:10px 34px}
-.ex{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#eef2f9;padding:10px;border-radius:10px}
-.figc{width:96px;height:96px;background:#fff;border:1px solid #d8dde6;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.optc{padding:4px;border:3px solid transparent;border-radius:12px;background:none}
-.optc:hover .figc{border-color:var(--brand)}
+.yn .opt{letter-spacing:1px;padding:11px 34px}
+.ex{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.04);border:1px dashed var(--line);padding:10px;border-radius:14px}
+.figc{width:92px;height:92px;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.optc{padding:4px;border:3px solid transparent;border-radius:15px;background:none}
+.optc:hover .figc{box-shadow:0 0 0 2px var(--brand2)}
 .optc.ok{border-color:var(--ok)}.optc.no{border-color:var(--bad)}
-.board{display:grid;gap:3px;background:#2d2d2d;padding:8px;border-radius:10px;user-select:none;touch-action:manipulation}
-.board .c{width:56px;height:56px;background:#d9d9d9;border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative}
-.board .c.can{background:#cfe8ff;cursor:pointer}
-.board .c.rock{background:#9a9a9a}
-.board .c.rock::before,.board .c.rock::after{content:"";position:absolute;width:70%;height:3px;background:#efefef;transform:rotate(45deg)}
-.board .c.rock::after{transform:rotate(-45deg)}
-.board .p{width:84%;height:84%;border-radius:4px;cursor:pointer}
-.board .p.ball{border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#c0262d)}
-.board .p.blk{background:linear-gradient(135deg,#8e5cc4,#5b2c91)}
-.board .p.sel{outline:3px solid #ffd400;outline-offset:2px}
-.board .hole{width:62%;height:62%;border-radius:50%;background:#111;box-shadow:inset 0 0 0 4px #555}
-.mstat{display:flex;gap:16px;margin:14px 0 6px;font-weight:600}
-.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:8px 22px;border-radius:20px;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}.toast.ok{background:var(--ok)}.toast.no{background:var(--bad)}
+.board{display:grid;gap:4px;background:#0f172a;padding:9px;border-radius:14px;border:1px solid var(--line);user-select:none;touch-action:manipulation}
+.board .c{width:54px;height:54px;background:#1e2a4f;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative}
+.board .c.can{background:#1f4a6e;box-shadow:inset 0 0 0 2px var(--brand2);cursor:pointer}
+.board .c.rock{background:repeating-linear-gradient(45deg,#3b4468 0 6px,#323a5c 6px 12px)}
+.board .p{width:80%;height:80%;border-radius:8px;cursor:pointer;position:absolute}
+.board .p.ball{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#b45309)}
+.board .p.blk{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+.board .p.sel{box-shadow:0 0 0 3px #fff,0 0 14px 3px rgba(255,255,255,.5)}
+.board .hole{width:60%;height:60%;border-radius:50%;background:#000;box-shadow:0 0 0 4px #22d3ee,0 0 16px 4px rgba(34,211,238,.6)}
+.mstat{display:flex;gap:16px;margin:0 0 12px;font-weight:600}
+.snd{display:flex;gap:6px}.snd button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}.snd button.off{opacity:.45;text-decoration:line-through}
+.banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;transition:all .25s;z-index:60;text-align:center;padding:18px 34px;border-radius:20px;font-weight:800;font-size:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.banner small{display:block;font-size:14px;font-weight:600;opacity:.9;margin-top:2px}
+.banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.banner.ok{background:linear-gradient(135deg,#16a34a,#22d3ee)}.banner.no{background:linear-gradient(135deg,#e11d48,#7c3aed)}
 /* overlays */
-.ov{position:fixed;inset:0;background:rgba(14,22,40,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov{position:fixed;inset:0;background:rgba(3,6,15,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
 .ov[hidden]{display:none}
-.card{background:#fff;border-radius:12px;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;padding:24px 26px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
-.card h1{margin:0 0 4px;font-size:22px}.card h2{font-size:16px;margin:16px 0 6px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.card h1{margin:0 0 4px;font-size:23px}.card h2{font-size:15px;margin:16px 0 6px;color:var(--brand2);text-transform:uppercase;letter-spacing:1px}
 .card .lead{color:var(--mut);margin-bottom:10px}
 .card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
-.demo{margin:12px 0;padding:12px;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:center}
+.demo{margin:12px 0;padding:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:center}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.kpi div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
-.big{font-size:36px;font-weight:700;color:var(--brand2)}
+.kpi div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:rgba(255,255,255,.03)}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.big{font-size:38px;font-weight:800;background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
 table.sum{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 table.sum th,table.sum td{border:1px solid var(--line);padding:7px 10px;text-align:left}
-table.sum th{background:#f3f6fb}
-@media (max-width:760px){
- .cards{grid-template-columns:1fr 1fr;gap:26px 10px}.tile{width:112px;height:112px}.hubhead h1{font-size:23px}
- .gtop{gap:8px;padding:0 10px}.gtop h2{font-size:14px}.pill.lvl{display:none}
- .symrow .cell{width:40px;height:40px}.lgrid .c{width:46px;height:46px}.board .c{width:44px;height:44px}
- .figc{width:74px;height:74px}.kpi{grid-template-columns:1fr 1fr}.opt{padding:8px 10px;font-size:16px}
+table.sum th{background:rgba(255,255,255,.04)}
+@media (max-width:820px){
+ .glist{grid-template-columns:1fr}.hhead h1{font-size:27px}.gc .ic{width:70px;height:70px}
+ .gtop{gap:8px;padding:10px;flex-wrap:wrap}.gtop h2{font-size:14px}.trail{display:none}
+ .symrow .cell{width:38px;height:38px}.lgrid .c{width:44px;height:44px}.board .c{width:42px;height:42px}
+ .figc{width:70px;height:70px}.kpi{grid-template-columns:1fr 1fr}.opt{padding:9px 11px;font-size:16px;letter-spacing:2px}
+ .opt.row .symrow .cell{width:26px;height:26px}
 }
+@media (max-width:420px){.symrow .cell{width:33px;height:33px}.lgrid .c{width:40px;height:40px}.board .c{width:38px;height:38px}}
 </style>
 </head>
 <body>
 <section id="hub">
-  <div class="hubhead">
-    <h1>Attend Cognizant Actual Game-Based Challenges</h1>
-    <p>Practise the game-based round (after the quant section): deductive, inductive, grid and complex-planning challenges. Each game runs for 9 minutes. The puzzles get harder as you answer correctly, just like the real test.</p>
-    <div class="full"><button class="btn pri" id="btnFull">▶ Play full section (4 games × 9 min)</button><button class="btn" id="btnHow">Test format</button></div>
+  <div class="hwrap">
+    <div class="hhead">
+      <div>
+        <div class="eyebrow">Round 1 · Game-based section</div>
+        <h1>Game <span>Arena</span></h1>
+        <p>Practice the game-based round of the Cognizant test. Every correct answer takes you to the next level, and each new level is harder than the last. Each game runs for 9 minutes.</p>
+      </div>
+      <div class="hstats"><div class="snd"><button data-snd="music">♪ Music</button><button data-snd="fx">🔊 Sounds</button></div><div class="hstat"><b id="hsTotal">0</b><span>Levels cleared</span></div><div class="hstat"><b>5</b><span>Games</span></div></div>
+    </div>
+    <div class="glist" id="glist"></div>
+    <div class="full"><div><b>Full section run</b><br><span>Symbol Switch → Grid Gap → Ball Path → Rule Finder · 4 × 9 minutes, like the real round</span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnHow">Test format</button><button class="btn pri" id="btnFull">Start full run ▸</button></div></div>
   </div>
-  <div class="cards" id="cards"></div>
 </section>
 
 <section id="game">
   <div class="gtop">
     <h2 id="gName">Game</h2>
-    <span class="pill lvl" id="gLevel">Level 1</span>
-    <span class="pill" id="gScore">Score 0</span>
+    <div class="lvbadge"><small>LEVEL</small><span id="gLevel">1</span></div>
+    <div class="trail" id="trail"></div>
     <div class="sp"></div>
+    <div class="snd"><button data-snd="music" title="Background music">♪</button><button data-snd="fx" title="Sound effects">🔊</button></div>
+    <span class="pill" id="gScore">Score 0</span>
     <div class="timer" id="gTimer">09:00</div>
     <button class="btn" id="btnQuit">Exit</button>
   </div>
   <div class="stage" id="stage"></div>
 </section>
+<div class="banner" id="banner"></div>
 
 <div class="ov" id="ovIntro" hidden>
   <div class="card">
+    <div class="eyebrow" id="iType"></div>
     <h1 id="iTitle"></h1>
     <div class="lead" id="iLead"></div>
     <h2>How to play</h2>
     <ul id="iRules"></ul>
     <div class="demo" id="iDemo"></div>
-    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="iBack">← Back</button><button class="btn pri" id="iStart" style="padding:10px 28px">Start (9:00)</button></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="iBack">← Back</button><button class="btn pri" id="iStart" style="padding:10px 28px">Start at Level 1 ▸</button></div>
   </div>
 </div>
 
@@ -148,11 +179,10 @@ table.sum th{background:#f3f6fb}
     <h1>Test Format</h1>
     <div class="lead">The game-based section comes after the 30 quant questions in Round 1.</div>
     <table class="sum">
-      <tr><th>Games</th><td>4 games: Switch (deductive), Gap / Deductive grid, Motion (complex planning) and Inductive reasoning. Grid Challenge is extra practice.</td></tr>
-      <tr><th>Time</th><td>9 minutes per game, about 36 minutes in total</td></tr>
-      <tr><th>Scoring</th><td>Points for every puzzle solved. Puzzles get harder after correct answers, so accuracy matters more than guessing.</td></tr>
+      <tr><th>Games in the test</th><td>4 games of 9 minutes each: switch-type (deductive), gap-type (deductive), motion-type (complex planning) and inductive reasoning. Line Logic (grid-type) is extra practice.</td></tr>
+      <tr><th>Levels</th><td>Each correct answer moves you to the next level. Higher levels use more symbols, bigger grids, longer chains and new question patterns.</td></tr>
+      <tr><th>Scoring</th><td>Clearing level N gives N points, so going deep matters more than guessing fast. A wrong answer keeps you on the same level with a new puzzle.</td></tr>
       <tr><th>Maths needed</th><td>None. These games test logic, patterns and planning.</td></tr>
-      <tr><th>Tips</th><td>Read the first example carefully, keep a steady speed, and in Motion plan the full path before moving.</td></tr>
     </table>
     <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn pri" data-close>Got it</button></div>
   </div>
@@ -163,25 +193,27 @@ table.sum th{background:#f3f6fb}
 const G = window.GAMES;
 const $ = id => document.getElementById(id);
 const LS = {
-  get(k, d){ try{ const v = localStorage.getItem("gms_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem("gms_" + k, JSON.stringify(v)); }catch(e){} }
+  get(k, d){ try{ const v = localStorage.getItem("arena_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("arena_" + k, JSON.stringify(v)); }catch(e){} }
 };
 /* ----------------------------------------------------------- drawing */
-const SYM_COL = ["#7cb518", "#2f6fdb", "#e67e22", "#d63031", "#8e44ad", "#00a3a3"];
-function sym(i, s){
-  s = s || 34; const c = SYM_COL[i], h = s / 2;
-  const body = [
-    `<circle cx="${h}" cy="${h}" r="${h * .78}" fill="${c}"/>`,
-    `<rect x="${s * .14}" y="${s * .14}" width="${s * .72}" height="${s * .72}" rx="2" fill="${c}"/>`,
-    `<polygon points="${h},${s * .1} ${s * .92},${s * .88} ${s * .08},${s * .88}" fill="${c}"/>`,
+const SYM_COL = ["#16a34a", "#2563eb", "#ea580c", "#dc2626", "#7c3aed", "#0891b2", "#db2777", "#854d0e"];
+function symBody(i, s){
+  const c = SYM_COL[i], h = s / 2;
+  return [
+    `<circle cx="${h}" cy="${h}" r="${h * .74}" fill="${c}"/>`,
+    `<rect x="${s * .16}" y="${s * .16}" width="${s * .68}" height="${s * .68}" rx="${s * .08}" fill="${c}"/>`,
+    `<polygon points="${h},${s * .1} ${s * .92},${s * .86} ${s * .08},${s * .86}" fill="${c}"/>`,
     `<path d="M${s * .38} ${s * .1}h${s * .24}v${s * .28}h${s * .28}v${s * .24}h${s * -.28}v${s * .28}h${s * -.24}v${s * -.28}h${s * -.28}v${s * -.24}h${s * .28}z" fill="${c}"/>`,
-    `<path d="M${s * .15} ${s * .15}L${s * .85} ${s * .85}M${s * .85} ${s * .15}L${s * .15} ${s * .85}" stroke="${c}" stroke-width="${s * .2}" stroke-linecap="round"/>`,
-    `<polygon points="${h},${s * .06} ${s * .62},${s * .38} ${s * .96},${s * .4} ${s * .7},${s * .62} ${s * .78},${s * .95} ${h},${s * .76} ${s * .22},${s * .95} ${s * .3},${s * .62} ${s * .04},${s * .4} ${s * .38},${s * .38}" fill="${c}"/>`
+    `<path d="M${s * .18} ${s * .18}L${s * .82} ${s * .82}M${s * .82} ${s * .18}L${s * .18} ${s * .82}" stroke="${c}" stroke-width="${s * .18}" stroke-linecap="round"/>`,
+    `<polygon points="${h},${s * .06} ${s * .62},${s * .38} ${s * .96},${s * .4} ${s * .7},${s * .62} ${s * .78},${s * .95} ${h},${s * .76} ${s * .22},${s * .95} ${s * .3},${s * .62} ${s * .04},${s * .4} ${s * .38},${s * .38}" fill="${c}"/>`,
+    `<polygon points="${h},${s * .06} ${s * .94},${h} ${h},${s * .94} ${s * .06},${h}" fill="${c}"/>`,
+    `<path d="M${h} ${s * .86} C ${s * .1} ${s * .52}, ${s * .14} ${s * .12}, ${h} ${s * .3} C ${s * .86} ${s * .12}, ${s * .9} ${s * .52}, ${h} ${s * .86}z" fill="${c}"/>`
   ][i];
-  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${body}</svg>`;
 }
-const FCOL = {red: "#d63031", blue: "#2f6fdb", green: "#22a447", orange: "#e67e22"};
-function shapeSvg(shape, color, fill, x, y, s, id){
+const sym = (i, s) => { s = s || 32; return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${symBody(i, s)}</svg>`; };
+const FCOL = {red: "#dc2626", blue: "#2563eb", green: "#16a34a", orange: "#ea580c"};
+function shapeSvg(shape, color, fill, x, y, s){
   const c = FCOL[color], f = fill === "solid" ? c : fill === "striped" ? `url(#st_${color})` : "#fff";
   const a = `fill="${f}" stroke="${c}" stroke-width="2"`;
   if (shape === "circle") return `<circle cx="${x + s / 2}" cy="${y + s / 2}" r="${s / 2 - 1}" ${a}/>`;
@@ -192,95 +224,155 @@ function shapeSvg(shape, color, fill, x, y, s, id){
 }
 const STRIPES = `<defs>${Object.entries(FCOL).map(([k, c]) => `<pattern id="st_${k}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2.2" height="5" fill="${c}"/></pattern>`).join("")}</defs>`;
 function fig(x, size){
-  size = size || 84; const pos = {1: [[.5, .5]], 2: [[.28, .5], [.72, .5]], 3: [[.28, .3], [.72, .3], [.5, .72]], 4: [[.28, .28], [.72, .28], [.28, .72], [.72, .72]]}[x.count];
+  size = size || 80; const pos = {1: [[.5, .5]], 2: [[.28, .5], [.72, .5]], 3: [[.28, .3], [.72, .3], [.5, .72]], 4: [[.28, .28], [.72, .28], [.28, .72], [.72, .72]]}[x.count];
   const s = x.count === 1 ? size * .5 : size * .34;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${STRIPES}${pos.map(([px, py]) => shapeSvg(x.shape, x.color, x.fill, px * size - s / 2, py * size - s / 2, s)).join("")}</svg>`;
 }
 function dotFig(p, list, size){
-  size = size || 120; const n = p.n, g = size / (n + 1);
+  size = size || 110; const n = p.n, g = size / (n + 1);
   const P = (r, c) => [(c + 1) * g, (r + 1) * g];
-  let s = list.map(i => { const [r1, c1, r2, c2] = p.segs[i]; const [x1, y1] = P(r1, c1), [x2, y2] = P(r2, c2); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="3" stroke-linecap="round"/>`; }).join("");
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++){ const [x, y] = P(r, c); s += `<circle cx="${x}" cy="${y}" r="3" fill="#555"/>`; }
+  let s = list.map(i => { const [r1, c1, r2, c2] = p.segs[i]; const [x1, y1] = P(r1, c1), [x2, y2] = P(r2, c2); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>`; }).join("");
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++){ const [x, y] = P(r, c); s += `<circle cx="${x}" cy="${y}" r="2.8" fill="#64748b"/>`; }
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${s}</svg>`;
 }
+const row = (a, cls) => `<div class="symrow${cls ? " " + cls : ""}">${a.map(i => `<div class="cell">${i < 0 ? "?" : sym(i)}</div>`).join("")}</div>`;
+
+
+/* ----------------------------------------------------------- sound (generated live with Web Audio: no audio files, no copyright) */
+const SND = (() => {
+  let ctx = null, master = null, musicGain = null, fxGain = null, musicTimer = 0, step = 0;
+  const pref = LS.get("snd", {music: true, fx: true});
+  const ensure = () => {
+    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = .9; master.connect(ctx.destination);
+    fxGain = ctx.createGain(); fxGain.gain.value = .5; fxGain.connect(master);
+    musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
+    // soft echo for the music
+    const dl = ctx.createDelay(); dl.delayTime.value = .33; const fb = ctx.createGain(); fb.gain.value = .32; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1800;
+    musicGain.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+    return true;
+  };
+  const tone = (freq, dur, type, vol, when, dest, glideTo) => {
+    const t = ctx.currentTime + (when || 0), o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t); if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(dest || fxGain); o.start(t); o.stop(t + dur + .05);
+  };
+  const N = m => 440 * Math.pow(2, (m - 69) / 12);
+  const fx = {
+    click: () => tone(1250, .05, "triangle", .18),
+    move: () => { tone(520, .07, "sine", .22); tone(780, .05, "sine", .08, .02); },
+    good: () => [72, 76, 79].forEach((m, i) => tone(N(m), .32, "sine", .25, i * .07)),
+    bad: () => { tone(220, .28, "sawtooth", .12, 0, null, 150); tone(160, .3, "square", .05, .05); },
+    level: () => [67, 72, 76, 79, 84].forEach((m, i) => tone(N(m), .25, "triangle", .2, i * .06)),
+    tick: () => tone(1800, .03, "square", .08),
+    start: () => [60, 67, 72].forEach((m, i) => tone(N(m), .4, "sine", .2, i * .12)),
+    end: () => [72, 67, 64, 60].forEach((m, i) => tone(N(m), .45, "sine", .18, i * .14))
+  };
+  // generative ambient music: a slow chord pad + a gentle pentatonic melody, different every time
+  const CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  const SCALE = [69, 72, 74, 76, 79, 81, 84];
+  const beat = () => {
+    if (!ctx) return;
+    const ch = CHORDS[Math.floor(step / 8) % CHORDS.length];
+    if (step % 8 === 0) ch.forEach(m => tone(N(m), 3.6, "triangle", .05, 0, musicGain));
+    if (step % 8 === 0) tone(N(ch[0] - 12), 3.2, "sine", .09, 0, musicGain);
+    if (Math.random() < .55) tone(N(SCALE[Math.floor(Math.random() * SCALE.length)]), .9, "sine", .05, 0, musicGain);
+    step++;
+  };
+  return {
+    pref,
+    play(name){ if (!pref.fx || !ensure()) return; try { fx[name] && fx[name](); } catch (e) {} },
+    musicOn(){ if (!pref.music || !ensure()) return; clearInterval(musicTimer); musicGain.gain.cancelScheduledValues(ctx.currentTime); musicGain.gain.linearRampToValueAtTime(.9, ctx.currentTime + 1.5); beat(); musicTimer = setInterval(beat, 450); },
+    musicOff(){ clearInterval(musicTimer); musicTimer = 0; if (ctx) { musicGain.gain.cancelScheduledValues(ctx.currentTime); musicGain.gain.linearRampToValueAtTime(0, ctx.currentTime + .6); } },
+    get playing(){ return !!musicTimer; },
+    toggle(kind){ pref[kind] = !pref[kind]; LS.set("snd", pref); if (kind === "music") { if (pref.music) this.musicOn(); else this.musicOff(); } paintSnd(); }
+  };
+})();
+function paintSnd(){ document.querySelectorAll("[data-snd]").forEach(b => b.classList.toggle("off", !SND.pref[b.dataset.snd])); }
 
 /* ----------------------------------------------------------- game definitions */
 const GAMEDEF = {
-  gap: {name: "Deductive Challenge", short: "Gap challenge", kind: "Deductive reasoning", min: 9,
-    lead: "Fill the missing symbol so that no row or column has the same symbol twice.",
-    rules: ["Each row and each column must contain every symbol exactly once.", "Some cells are empty. Look at the rows and columns that cross the ? cell.", "Pick the only symbol that can go in the ? cell.", "Harder levels use a bigger grid and more empty cells."]},
-  switch: {name: "Switch Challenge", short: "Switch challenge", kind: "Deductive reasoning", min: 9,
-    lead: "Find the code of the operator that changed the order of the symbols.",
-    rules: ["The top row goes into the operator and comes out as the bottom row.", "A code like 3142 means: 1st output = 3rd input, 2nd output = 1st input, 3rd output = 4th input, 4th output = 2nd input.", "Pick the code that turns the top row into the bottom row.", "In harder levels two operators are used one after another; one code is given and you find the other."]},
-  grid: {name: "Grid Challenge", short: "Grid challenge", kind: "Visual reasoning", min: 9,
+  switch: {name: "Symbol Switch", exam: "Switch-type · Deductive", glow: "#22d3ee", glow2: "linear-gradient(135deg,#0e7490,#22d3ee)",
+    lead: "Symbols pass through code boxes that change their order. Work out the missing code, the output row or the input row.",
+    rules: ["A code like 3142 means: 1st output = 3rd input, 2nd = 1st, 3rd = 4th, 4th = 2nd.", "Levels 1–2: find the code. Then new patterns arrive: find the output row, find the input row.", "Higher levels add more symbols (up to 7) and chains of 2–3 code boxes, where one box is unknown.", "Every correct answer = next level. A wrong answer keeps you on the same level."]},
+  gap: {name: "Grid Gap", exam: "Gap-type · Deductive", glow: "#fbbf24", glow2: "linear-gradient(135deg,#b45309,#fbbf24)",
+    lead: "Fill the ? so that no symbol repeats in any row or column.",
+    rules: ["Each row and each column holds every symbol exactly once.", "Use the symbols already placed in the ? cell's row and column, and the empty cells around them.", "Grids grow from 4 × 4 to 6 × 6 and more cells are hidden as you level up.", "Only one symbol can go in the ? cell."]},
+  grid: {name: "Line Logic", exam: "Grid-type · Visual reasoning", glow: "#a78bfa", glow2: "linear-gradient(135deg,#5b21b6,#a78bfa)",
     lead: "Check whether the line-figure equation is correct.",
-    rules: ["Each figure is a set of lines on a dot grid.", "A − B removes the lines of B from A. A + B joins the lines of both figures.", "Answer Yes if the figure after = is exactly the result, otherwise No.", "Harder levels use a 4 × 4 dot grid and more lines."]},
-  inductive: {name: "Inductive Challenge", short: "Inductive reasoning", kind: "Pattern finding", min: 9,
-    lead: "Spot the rule that all the example figures follow, and pick the option that follows it too.",
-    rules: ["Look at the shape, colour, fill (solid, outline, striped) and number of shapes.", "All five examples follow one hidden rule.", "Exactly one option follows the same rule. Pick it.", "Harder levels use rules that link two features, like 'every hexagon is green'."]},
-  motion: {name: "Motion Challenge", short: "Motion challenge", kind: "Complex planning", min: 9,
-    lead: "Move the red ball into the black hole in as few moves as possible.",
-    rules: ["Click a piece (the ball or a purple block) to select it, then click an empty neighbouring cell (or use the arrow keys). One step = one move.", "Grey crossed cells are fixed and cannot move. Blocks cannot go into the hole.", "Move blocks out of the way and reach the hole within the target number of moves for full points.", "Reset restarts the same puzzle. Skip gives a new one with no points."]}
+    rules: ["Figures are lines drawn on dot grids.", "A − B removes B's lines from A. A + B joins all lines of both.", "Answer Yes if the figure after = is exactly the result, otherwise No.", "Higher levels use 4 × 4 and 5 × 5 grids and chains like A + B − C."]},
+  inductive: {name: "Rule Finder", exam: "Pattern-type · Inductive", glow: "#f472b6", glow2: "linear-gradient(135deg,#9d174d,#f472b6)",
+    lead: "Find the hidden rule behind a set of figures.",
+    rules: ["Look at shape, colour, fill (solid, outline, striped) and the number of shapes.", "Pattern 1: five examples follow a rule. Pick the option that follows it too.", "Pattern 2 (from Level 4): four figures follow a rule and one breaks it. Pick the odd one.", "Higher levels use rules that link two features, like 'only hexagons are green'."]},
+  motion: {name: "Ball Path", exam: "Motion-type · Complex planning", glow: "#34d399", glow2: "linear-gradient(135deg,#047857,#34d399)",
+    lead: "Bring the gold ball into the glowing hole in as few moves as possible.",
+    rules: ["Tap a piece (the ball or a purple block), then tap a highlighted cell next to it, or use the arrow keys. One step = one move.", "Striped cells are walls. Blocks can move but cannot go into the hole.", "Reach the hole within the target moves for full points. The board grows from 5 × 5 to 7 × 7.", "Reset restarts the same board; Skip gives a new board on the same level."]}
 };
-const ORDER = ["gap", "switch", "grid", "inductive", "motion"];
+const ORDER = ["switch", "gap", "motion", "inductive", "grid"];
 const FULL = ["switch", "gap", "motion", "inductive"];
-function tileSvg(k){
-  if (k === "gap") return `<div class="tile" style="background:#0f3478">${(() => { let s = '<svg width="96" height="96" viewBox="0 0 96 96">'; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) s += `<rect x="${c * 24 + 1}" y="${r * 24 + 1}" width="22" height="22" fill="#fff"/>`; s += `<g transform="translate(73,3)">${sym(2, 18).replace(/<\/?svg[^>]*>/g, "")}</g><g transform="translate(3,27)">${sym(3, 18).replace(/<\/?svg[^>]*>/g, "")}</g><g transform="translate(51,27)">${sym(1, 18).replace(/<\/?svg[^>]*>/g, "")}</g><g transform="translate(27,75)">${sym(0, 18).replace(/<\/?svg[^>]*>/g, "")}</g><text x="60" y="91" font-size="18" font-weight="800" text-anchor="middle" fill="#555">?</text></svg>`; return s; })()}</div>`;
-  if (k === "switch") return `<div class="tile" style="background:linear-gradient(#1593e6,#0b6cc0)"><svg width="110" height="110" viewBox="0 0 110 110"><rect x="4" y="6" width="102" height="18" fill="#fff"/>${[0, 1, 4, 3, 2].map((s, i) => `<g transform="translate(${8 + i * 20},8)">${sym(s, 14).replace(/<\/?svg[^>]*>/g, "")}</g>`).join("")}<rect x="30" y="44" width="50" height="16" rx="8" fill="#fff"/><text x="55" y="56" font-size="10" text-anchor="middle" font-weight="700">42315</text><path d="M55 28v12M55 64v12" stroke="#a7d400" stroke-width="4"/><rect x="4" y="82" width="102" height="18" fill="#fff"/>${[3, 4, 1, 0, 2].map((s, i) => `<g transform="translate(${8 + i * 20},84)">${sym(s, 14).replace(/<\/?svg[^>]*>/g, "")}</g>`).join("")}</svg></div>`;
-  if (k === "grid") { const p = {n: 3, segs: G.gridPuzzle(0).segs}; return `<div class="tile" style="background:#c9ecff"><svg width="112" height="112" viewBox="0 0 112 112"><text x="56" y="14" font-size="10" text-anchor="middle" fill="#333">Correct?</text><g transform="translate(6,20)">${dotFig(p, [1, 6, 9], 44).replace(/<\/?svg[^>]*>/g, "")}</g><text x="56" y="47" font-size="16" text-anchor="middle">−</text><g transform="translate(62,20)">${dotFig(p, [6, 3], 44).replace(/<\/?svg[^>]*>/g, "")}</g><text x="56" y="76" font-size="16" text-anchor="middle">=</text><g transform="translate(34,70)">${dotFig(p, [1, 9], 42).replace(/<\/?svg[^>]*>/g, "")}</g></svg></div>`; }
-  if (k === "inductive") return `<div class="tile" style="background:#c8c8c8"><svg width="96" height="96" viewBox="0 0 96 96">${STRIPES}<rect x="1" y="1" width="94" height="94" fill="#fff" stroke="#222"/>${[["triangle", "blue"], ["circle", "red"], ["square", "green"], ["hexagon", "orange"], ["hexagon", "orange"], ["square", "green"], ["circle", "red"], ["square", "green"], ["hexagon", "orange"]].map(([sh, co], i) => shapeSvg(sh, co, "solid", (i % 3) * 31 + 7, Math.floor(i / 3) * 31 + 7, 20)).join("")}<path d="M32 1v94M63 1v94M1 32h94M1 63h94" stroke="#222"/></svg></div>`;
-  return `<div class="tile" style="background:#2d2d2d"><svg width="80" height="104" viewBox="0 0 80 104">${[..."rxxbpkrpxlldrnr"].map((t, i) => { const x = (i % 3) * 26 + 2, y = Math.floor(i / 3) * 20 + 2; const col = {r: "#d9d9d9", x: "#9a9a9a", b: "#c0262d", p: "#8e5cc4", k: "#111", l: "#3aa8e0", d: "#f2c200", n: "#1f2f8f"}[t]; return t === "b" || t === "k" ? `<rect x="${x}" y="${y}" width="24" height="18" fill="#d9d9d9"/><circle cx="${x + 12}" cy="${y + 9}" r="7" fill="${col}"/>` : `<rect x="${x}" y="${y}" width="24" height="18" fill="${col}"/>`; }).join("")}</svg></div>`;
+function iconSvg(k){
+  if (k === "switch") return `<svg width="62" height="62" viewBox="0 0 62 62"><rect x="4" y="5" width="54" height="14" rx="4" fill="#fff"/>${[0, 1, 2, 5].map((s, i) => `<g transform="translate(${8 + i * 12},7)">${symBody(s, 10)}</g>`).join("")}<rect x="16" y="25" width="30" height="12" rx="6" fill="#0f172a"/><text x="31" y="34" font-size="8" font-weight="800" text-anchor="middle" fill="#fbbf24" font-family="Consolas">2413</text><rect x="4" y="43" width="54" height="14" rx="4" fill="#fff"/>${[1, 5, 0, 2].map((s, i) => `<g transform="translate(${8 + i * 12},45)">${symBody(s, 10)}</g>`).join("")}</svg>`;
+  if (k === "gap") { let s = `<svg width="60" height="60" viewBox="0 0 60 60">`; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) s += `<rect x="${3 + c * 19}" y="${3 + r * 19}" width="16" height="16" rx="3" fill="#fff"/>`; const pl = [[0, 0, 1], [1, 1, 6], [2, 2, 4], [0, 2, 3]]; pl.forEach(([r, c, i]) => s += `<g transform="translate(${4 + c * 19},${4 + r * 19})">${symBody(i, 14)}</g>`); return s + `<text x="49" y="34" font-size="13" font-weight="900" text-anchor="middle" fill="#b45309">?</text></svg>`; }
+  if (k === "grid") return `<svg width="62" height="62" viewBox="0 0 62 62"><rect x="2" y="12" width="24" height="24" rx="4" fill="#fff"/><path d="M8 18 L20 30 M8 30 L20 18" stroke="#1e293b" stroke-width="2.5"/><text x="31" y="29" font-size="14" text-anchor="middle" fill="#fff">−</text><rect x="36" y="12" width="24" height="24" rx="4" fill="#fff"/><path d="M42 18 L54 30" stroke="#1e293b" stroke-width="2.5"/><text x="31" y="50" font-size="14" text-anchor="middle" fill="#fff">=</text><rect x="19" y="38" width="24" height="22" rx="4" fill="#fff"/><path d="M25 54 L37 42" stroke="#1e293b" stroke-width="2.5"/></svg>`;
+  if (k === "inductive") return `<svg width="62" height="62" viewBox="0 0 62 62">${STRIPES}<rect x="3" y="3" width="26" height="26" rx="5" fill="#fff"/>${shapeSvg("triangle", "blue", "solid", 7, 7, 18)}<rect x="33" y="3" width="26" height="26" rx="5" fill="#fff"/>${shapeSvg("triangle", "red", "striped", 37, 7, 18)}<rect x="3" y="33" width="26" height="26" rx="5" fill="#fff"/>${shapeSvg("triangle", "green", "outline", 7, 37, 18)}<rect x="33" y="33" width="26" height="26" rx="5" fill="#fef3c7"/><text x="46" y="52" font-size="16" font-weight="900" text-anchor="middle" fill="#b45309">?</text></svg>`;
+  return `<svg width="62" height="62" viewBox="0 0 62 62">${[...Array(16)].map((_, i) => { const x = (i % 4) * 15 + 1, y = Math.floor(i / 4) * 15 + 1; const t = [5, 6, 10].includes(i) ? "w" : i === 12 ? "b" : i === 3 ? "h" : [9, 13].includes(i) ? "k" : ""; const fill = t === "w" ? "#3b4468" : "#1e2a4f"; return `<rect x="${x}" y="${y}" width="13" height="13" rx="3" fill="${fill}"/>` + (t === "b" ? `<circle cx="${x + 6.5}" cy="${y + 6.5}" r="5" fill="#f59e0b"/>` : t === "h" ? `<circle cx="${x + 6.5}" cy="${y + 6.5}" r="4" fill="#000" stroke="#22d3ee" stroke-width="2"/>` : t === "k" ? `<rect x="${x + 2}" y="${y + 2}" width="9" height="9" rx="2" fill="#8b5cf6"/>` : ""); }).join("")}</svg>`;
 }
 
 /* ----------------------------------------------------------- hub */
 function renderHub(){
-  const best = LS.get("best", {});
-  $("cards").innerHTML = ORDER.map(k => `<div class="gcard">${tileSvg(k)}<h3>${GAMEDEF[k].name}</h3><div class="meta">${GAMEDEF[k].kind} · ${GAMEDEF[k].min} min</div><button class="btn play" data-play="${k}">Play</button><div class="best">${best[k] != null ? "Best score: " + best[k] : ""}</div></div>`).join("");
+  const best = LS.get("bestLevel", {});
+  $("glist").innerHTML = ORDER.map(k => { const d = GAMEDEF[k], b = best[k] || 0; return `<div class="gc" style="--glow:${d.glow};--glow2:${d.glow2}"><div class="ic">${iconSvg(k)}</div><div class="bd"><div class="tg">${d.exam}</div><h3>${d.name}</h3><div class="ds">${d.lead}</div><div class="lv"><span>Best: Level ${b}</span><span class="bar"><i style="width:${Math.min(100, b / 15 * 100)}%"></i></span><span>9 min</span></div></div><button class="btn go play" data-play="${k}">Play ▸</button></div>`; }).join("");
+  $("hsTotal").textContent = Object.values(best).reduce((a, b) => a + b, 0);
 }
 
 /* ----------------------------------------------------------- engine */
-const S = {key: null, level: 0, score: 0, solved: 0, tried: 0, streak: 0, miss: 0, maxLevel: 0, end: 0, tid: 0, busy: false, queue: null, results: [], p: null};
+const S = {key: null, level: 0, score: 0, solved: 0, tried: 0, trail: [], end: 0, tid: 0, busy: false, queue: null, p: null, used: new Set()};
 function openIntro(k){
   const d = GAMEDEF[k]; S.key = k;
-  $("iTitle").textContent = d.name; $("iLead").textContent = d.lead;
+  $("iType").textContent = d.exam; $("iTitle").textContent = d.name; $("iLead").textContent = d.lead;
   $("iRules").innerHTML = d.rules.map(r => `<li>${r}</li>`).join("");
   $("iDemo").innerHTML = demoHtml(k);
-  $("iStart").textContent = "Start (" + String(d.min).padStart(2, "0") + ":00)";
   $("ovIntro").hidden = false;
 }
 function demoHtml(k){
-  if (k === "switch") return `<div style="text-align:center"><div class="symrow" style="display:inline-flex">${[0, 1, 2, 3].map(i => `<div class="cell">${sym(i, 26)}</div>`).join("")}</div><div class="op"><span class="arrow">▼</span><span class="box">3142</span><span class="arrow">▼</span></div><div class="symrow" style="display:inline-flex">${[2, 0, 3, 1].map(i => `<div class="cell">${sym(i, 26)}</div>`).join("")}</div><div class="sub" style="margin-top:8px">3142: output 1 = input 3, output 2 = input 1, output 3 = input 4, output 4 = input 2.</div></div>`;
-  if (k === "gap") return `<div><div class="lgrid" style="grid-template-columns:repeat(3,40px)">${[[0, 1, 2], [1, 2, 0], [2, 0, -2]].flat().map(v => `<div class="c" style="width:40px;height:40px">${v === -2 ? "?" : sym(v, 24)}</div>`).join("")}</div><div class="sub" style="margin-top:8px">Last row has the triangle and circle, last column also has the triangle and circle, so ? = square.</div></div>`;
-  if (k === "grid") { const p = {n: 3, segs: G.gridPuzzle(0).segs}; return `<div class="dg"><div class="fig">${dotFig(p, [0, 1, 6], 80)}</div><span class="sign">−</span><div class="fig">${dotFig(p, [1], 80)}</div><span class="sign">=</span><div class="fig">${dotFig(p, [0, 6], 80)}</div><span style="font-weight:700;color:var(--ok)">Yes</span></div>`; }
-  if (k === "inductive") return `<div style="text-align:center"><div class="ex">${[{shape: "circle", color: "blue", fill: "solid", count: 2}, {shape: "square", color: "blue", fill: "outline", count: 1}, {shape: "triangle", color: "blue", fill: "striped", count: 3}].map(x => `<div class="figc">${fig(x, 70)}</div>`).join("")}</div><div class="sub" style="margin-top:8px">Here the rule is "every figure is blue", so the blue option is the answer.</div></div>`;
-  return `<div style="text-align:center;font-size:14px;color:var(--mut)">Red ball = the piece to bring home · Black circle = hole · Purple = movable block · Grey crossed = fixed wall.<br>Plan first: the target shows the fewest moves possible.</div>`;
+  if (k === "switch") return `<div style="display:flex;flex-direction:column;align-items:center">${row([0, 1, 2, 3])}<div class="chain"><span class="ar"></span><span class="box">3142</span><span class="ar"></span></div>${row([2, 0, 3, 1])}<div class="sub" style="margin:10px 0 0">3142 → output 1 = input 3 (triangle), output 2 = input 1 (circle) …</div></div>`;
+  if (k === "gap") return `<div style="text-align:center"><div class="lgrid" style="grid-template-columns:repeat(3,auto);display:inline-grid">${[0, 1, 2, 1, 2, 0, 2, 0, -1].map(v => `<div class="c" style="width:42px;height:42px">${v < 0 ? "?" : sym(v, 24)}</div>`).join("")}</div><div class="sub" style="margin:10px 0 0">Last row has triangle and circle, last column has triangle and circle → ? = square.</div></div>`;
+  if (k === "grid") { const p = {n: 3, segs: G.gridPuzzle(0).segs}; return `<div class="dg"><div class="fig">${dotFig(p, [0, 1, 6], 76)}</div><span class="sign">−</span><div class="fig">${dotFig(p, [1], 76)}</div><span class="sign">=</span><div class="fig">${dotFig(p, [0, 6], 76)}</div><b style="color:var(--ok)">Yes</b></div>`; }
+  if (k === "inductive") return `<div style="text-align:center"><div class="ex">${[{shape: "circle", color: "blue", fill: "solid", count: 2}, {shape: "square", color: "blue", fill: "outline", count: 1}, {shape: "triangle", color: "blue", fill: "striped", count: 3}].map(x => `<div class="figc">${fig(x, 64)}</div>`).join("")}</div><div class="sub" style="margin:10px 0 0">Rule here: every figure is blue → pick the blue option.</div></div>`;
+  return `<div class="sub" style="margin:0">Gold ball = the piece to bring home · Glowing circle = hole · Purple = movable block · Striped = wall.<br>Plan the whole route first: the target shows the fewest possible moves.</div>`;
 }
 function startGame(k){
   $("ovIntro").hidden = true; $("ovResult").hidden = true;
-  Object.assign(S, {key: k, level: 0, score: 0, solved: 0, tried: 0, streak: 0, miss: 0, maxLevel: 0, busy: false});
-  S.end = Date.now() + GAMEDEF[k].min * 60000;
+  Object.assign(S, {key: k, level: 0, score: 0, solved: 0, tried: 0, trail: [], busy: false, used: new Set()});
+  S.end = Date.now() + 9 * 60000;
   $("hub").style.display = "none"; $("game").style.display = "flex";
   $("gName").textContent = GAMEDEF[k].name;
   clearInterval(S.tid); S.tid = setInterval(tick, 250); tick();
+  SND.play("start"); SND.musicOn();
   next();
 }
 function tick(){
   const left = Math.max(0, S.end - Date.now()), s = Math.ceil(left / 1000);
   $("gTimer").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
   $("gTimer").classList.toggle("low", s <= 60);
+  if (s <= 10 && s > 0 && s !== S.lastTick) { S.lastTick = s; SND.play("tick"); }
   if (left <= 0) finish(true);
 }
-function hud(){ $("gLevel").textContent = "Level " + (S.level + 1); $("gScore").textContent = "Score " + S.score; }
-function toast(ok, txt){
-  let t = document.querySelector(".toast"); if (!t){ t = document.createElement("div"); t.className = "toast"; $("stage").appendChild(t); }
-  t.className = "toast show " + (ok ? "ok" : "no"); t.textContent = txt || (ok ? "Correct ✓" : "Wrong ✗");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 700);
+function hud(){
+  $("gLevel").textContent = S.level + 1; $("gScore").textContent = "Score " + S.score;
+  $("trail").innerHTML = S.trail.slice(-10).map(t => `<i class="${t ? "ok" : "no"}"></i>`).join("");
+}
+function banner(ok, title, sub){
+  const b = $("banner"); b.className = "banner show " + (ok ? "ok" : "no"); b.innerHTML = title + (sub ? `<small>${sub}</small>` : "");
+  clearTimeout(b._h); b._h = setTimeout(() => b.classList.remove("show"), 900);
 }
 function grade(ok, pts){
-  S.tried++;
-  if (ok){ S.solved++; S.score += pts != null ? pts : (S.level + 1); S.streak++; S.miss = 0; if (S.streak >= 2){ S.level = Math.min(S.level + 1, 14); S.streak = 0; } }
-  else { S.miss++; S.streak = 0; if (S.miss >= 2){ S.level = Math.max(0, S.level - 1); S.miss = 0; } }
-  S.maxLevel = Math.max(S.maxLevel, S.level);
+  S.tried++; S.trail.push(ok);
+  if (ok){ SND.play("good"); setTimeout(() => SND.play("level"), 260); S.solved++; S.score += pts != null ? pts : S.level + 1; banner(true, `Level ${S.level + 1} cleared ✓`, `Next: Level ${S.level + 2}`); S.level++; }
+  else { SND.play("bad"); }
+  if (!ok) banner(false, "Not quite ✗", `Try another puzzle on Level ${S.level + 1}`);
   hud();
 }
 function next(){
@@ -288,21 +380,26 @@ function next(){
   hud(); S.busy = false;
   const k = S.key, L = S.level, st = $("stage");
   if (k === "switch"){
-    const p = S.p = G.switchPuzzle(L);
-    const row = a => `<div class="symrow">${a.map(i => `<div class="cell">${sym(i)}</div>`).join("")}</div>`;
-    const code = o => o.map(i => i + 1).join("");
-    const ops = p.chain === 1 ? `<div class="op"><span class="arrow">▼</span><span class="box q">?</span><span class="arrow">▼</span></div>`
-      : (p.unknownFirst ? `<div class="op"><span class="arrow">▼</span><span class="box q">?</span><span class="arrow">▼</span><span class="box">${code(p.known)}</span><span class="arrow">▼</span></div>` : `<div class="op"><span class="arrow">▼</span><span class="box">${code(p.known)}</span><span class="arrow">▼</span><span class="box q">?</span><span class="arrow">▼</span></div>`);
-    st.innerHTML = `<p class="ask">Which code changed the order of the symbols?</p>${row(p.input)}${ops}${row(p.output)}<div class="opts">${p.options.map((o, i) => `<button class="opt" data-a="${i}">${code(o)}</button>`).join("")}</div>`;
+    const p = S.p = G.switchPuzzle(L, S.used);
+    const boxes = p.ops.map((o, i) => `<span class="ar"></span><span class="box${p.variant === "op" && i === p.unknown ? " q" : ""}">${p.variant === "op" && i === p.unknown ? "?" : G.code(o)}</span>`).join("") + `<span class="ar"></span>`;
+    const top = p.variant === "in" ? row(p.input.map(() => -1), "q") : row(p.input);
+    const bot = p.variant === "out" ? row(p.output.map(() => -1), "q") : row(p.output);
+    const ask = p.variant === "op" ? "Which code is missing?" : p.variant === "out" ? "What comes out at the bottom?" : "What went in at the top?";
+    const opts = p.variant === "op" ? p.options.map((c, i) => `<button class="opt" data-a="${i}">${c}</button>`).join("") : p.rows.map((r, i) => `<button class="opt row" data-a="${i}">${row(r)}</button>`).join("");
+    st.innerHTML = `<p class="ask">${ask}</p><p class="sub">${p.n} symbols · ${p.ops.length} code box${p.ops.length > 1 ? "es" : ""}</p><div class="panel">${top}<div class="chain">${boxes}</div>${bot}</div><div class="opts">${opts}</div>`;
   } else if (k === "gap"){
     const p = S.p = G.gapPuzzle(L);
-    st.innerHTML = `<p class="ask">Which symbol goes in the ? cell?</p><p class="sub">No row or column may repeat a symbol.</p><div class="lgrid" style="grid-template-columns:repeat(${p.n},auto)">${p.grid.flat().map((v, i) => `<div class="c${Math.floor(i / p.n) === p.tr && i % p.n === p.tc ? " qq" : ""}">${Math.floor(i / p.n) === p.tr && i % p.n === p.tc ? "?" : v >= 0 ? sym(v) : ""}</div>`).join("")}</div><div class="opts">${[...Array(p.n).keys()].map(i => `<button class="opt sym" data-a="${i}">${sym(i, 40)}</button>`).join("")}</div>`;
+    st.innerHTML = `<p class="ask">Which symbol goes in the ? cell?</p><p class="sub">${p.n} × ${p.n} grid · no row or column may repeat a symbol</p><div class="lgrid" style="grid-template-columns:repeat(${p.n},auto)">${p.grid.flat().map((v, i) => { const q = Math.floor(i / p.n) === p.tr && i % p.n === p.tc; return `<div class="c${q ? " qq" : ""}">${q ? "?" : v >= 0 ? sym(v) : ""}</div>`; }).join("")}</div><div class="opts">${p.choices.map(s => `<button class="opt sym" data-a="${s}">${sym(s, 38)}</button>`).join("")}</div>`;
   } else if (k === "grid"){
-    const p = S.p = G.gridPuzzle(L), sz = p.n === 3 ? 120 : 140;
-    st.innerHTML = `<p class="ask">Correct?</p><div class="dg"><div class="fig">${dotFig(p, p.A, sz)}</div><span class="sign">${p.op === "-" ? "−" : "+"}</span><div class="fig">${dotFig(p, p.B, sz)}</div><span class="sign">=</span><div class="fig">${dotFig(p, p.C, sz)}</div></div><div class="yn"><button class="btn opt" style="color:var(--ok)" data-a="0">Yes</button><button class="btn opt" style="color:var(--bad)" data-a="1">No</button></div>`;
+    const p = S.p = G.gridPuzzle(L), sz = p.n === 3 ? 110 : p.n === 4 ? 120 : 130;
+    let eq = `<div class="fig">${dotFig(p, p.figs[0], sz)}</div>`;
+    p.ops.forEach((op, i) => eq += `<span class="sign">${op === "-" ? "−" : "+"}</span><div class="fig">${dotFig(p, p.figs[i + 1], sz)}</div>`);
+    eq += `<span class="sign">=</span><div class="fig" style="box-shadow:0 0 0 3px var(--gold)">${dotFig(p, p.C, sz)}</div>`;
+    st.innerHTML = `<p class="ask">Is this equation correct?</p><p class="sub">${p.n} × ${p.n} dots · ${p.ops.length + 1} figures</p><div class="dg">${eq}</div><div class="yn"><button class="opt" style="color:#86efac" data-a="0">Yes</button><button class="opt" style="color:#fda4af" data-a="1">No</button></div>`;
   } else if (k === "inductive"){
     const p = S.p = G.inductivePuzzle(L);
-    st.innerHTML = `<p class="ask">These figures follow a hidden rule</p><div class="ex">${p.examples.map(x => `<div class="figc">${fig(x)}</div>`).join("")}</div><p class="ask" style="margin-top:22px">Which figure follows the same rule?</p><div class="opts">${p.options.map((x, i) => `<button class="optc" data-a="${i}"><div class="figc">${fig(x)}</div></button>`).join("")}</div>`;
+    if (p.variant === "fits") st.innerHTML = `<p class="ask">These figures follow a hidden rule</p><p class="sub">Pattern: find the one that fits</p><div class="ex">${p.examples.map(x => `<div class="figc">${fig(x)}</div>`).join("")}</div><p class="ask" style="margin-top:22px">Which option follows the same rule?</p><div class="opts">${p.options.map((x, i) => `<button class="optc" data-a="${i}"><div class="figc">${fig(x)}</div></button>`).join("")}</div>`;
+    else st.innerHTML = `<p class="ask">Four of these figures follow a rule. Which one breaks it?</p><p class="sub">Pattern: odd one out</p><div class="opts">${p.options.map((x, i) => `<button class="optc" data-a="${i}"><div class="figc" style="width:104px;height:104px">${fig(x, 90)}</div></button>`).join("")}</div>`;
   } else {
     S.p = G.motionPuzzle(L); S.m = {ball: S.p.ball.slice(), blocks: S.p.blocks.map(b => b.slice()), sel: "ball", moves: 0};
     drawMotion();
@@ -311,27 +408,25 @@ function next(){
 function answer(i){
   if (S.busy) return; S.busy = true;
   const ok = i === S.p.answer;
-  const btns = [...document.querySelectorAll("[data-a]")];
-  btns.forEach(b => { if (+b.dataset.a === S.p.answer) b.classList.add("ok"); else if (+b.dataset.a === i) b.classList.add("no"); });
-  grade(ok); toast(ok);
-  S.results.push({game: S.key, ok});
-  setTimeout(next, ok ? 450 : 1100);
+  document.querySelectorAll("[data-a]").forEach(b => { if (+b.dataset.a === S.p.answer) b.classList.add("ok"); else if (+b.dataset.a === i) b.classList.add("no"); });
+  if (!ok && S.p.rule) setTimeout(() => { const s = document.querySelector(".sub"); if (s) s.innerHTML = "Rule: " + S.p.rule; }, 50);
+  grade(ok);
+  setTimeout(next, ok ? 750 : 1700);
 }
 /* motion */
 function drawMotion(){
   const p = S.p, m = S.m, w = p.w;
-  const at = (r, c) => m.ball[0] === r && m.ball[1] === c ? "ball" : (m.blocks.findIndex(b => b[0] === r && b[1] === c) + 1 ? "b" + m.blocks.findIndex(b => b[0] === r && b[1] === c) : null);
+  const at = (r, c) => { if (m.ball[0] === r && m.ball[1] === c) return "ball"; const j = m.blocks.findIndex(b => b[0] === r && b[1] === c); return j >= 0 ? "b" + j : null; };
   const rock = (r, c) => p.rocks.some(x => x[0] === r && x[1] === c);
   const selPos = m.sel === "ball" ? m.ball : m.blocks[+m.sel.slice(1)];
   let h = "";
   for (let r = 0; r < p.h; r++) for (let c = 0; c < w; c++){
     const piece = at(r, c), isHole = p.hole[0] === r && p.hole[1] === c;
     let cls = "c" + (rock(r, c) ? " rock" : "");
-    const adj = selPos && Math.abs(selPos[0] - r) + Math.abs(selPos[1] - c) === 1 && !piece && !rock(r, c) && !(isHole && m.sel !== "ball");
-    if (adj) cls += " can";
-    h += `<div class="${cls}" data-r="${r}" data-c="${c}">${isHole ? '<span class="hole"></span>' : ""}${piece ? `<span class="p ${piece === "ball" ? "ball" : "blk"}${piece === m.sel ? " sel" : ""}" data-piece="${piece}" style="position:absolute"></span>` : ""}</div>`;
+    if (selPos && Math.abs(selPos[0] - r) + Math.abs(selPos[1] - c) === 1 && !piece && !rock(r, c) && !(isHole && m.sel !== "ball")) cls += " can";
+    h += `<div class="${cls}" data-r="${r}" data-c="${c}">${isHole ? '<span class="hole"></span>' : ""}${piece ? `<span class="p ${piece === "ball" ? "ball" : "blk"}${piece === m.sel ? " sel" : ""}" data-piece="${piece}"></span>` : ""}</div>`;
   }
-  $("stage").innerHTML = `<p class="ask">Move the red ball into the hole</p><div class="mstat"><span>Moves: <b id="mMoves">${m.moves}</b></span><span>Target: <b>${p.best}</b> moves</span></div><div class="board" id="board" style="grid-template-columns:repeat(${w},auto)">${h}</div><div class="row" style="margin-top:14px"><button class="btn" id="mReset">↺ Reset</button><button class="btn" id="mSkip">Skip ⏭</button></div><p class="sub" style="margin-top:12px">Select a piece, then click a highlighted cell (or use arrow keys).</p>`;
+  $("stage").innerHTML = `<p class="ask">Bring the gold ball into the hole</p><div class="mstat"><span>Moves: <b>${m.moves}</b></span><span>Target: <b>${p.best}</b></span><span class="sub" style="margin:0">${p.w} × ${p.h} board</span></div><div class="board" style="grid-template-columns:repeat(${w},auto)">${h}</div><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="mReset">↺ Reset</button><button class="btn" id="mSkip">Skip ⏭</button></div>`;
 }
 function moveTo(r, c){
   const p = S.p, m = S.m;
@@ -341,16 +436,19 @@ function moveTo(r, c){
   if ((m.ball[0] === r && m.ball[1] === c) || m.blocks.some(b => b[0] === r && b[1] === c)) return;
   const hole = p.hole[0] === r && p.hole[1] === c;
   if (hole && m.sel !== "ball") return;
-  pos[0] = r; pos[1] = c; m.moves++;
+  pos[0] = r; pos[1] = c; m.moves++; SND.play("move");
   if (m.sel === "ball" && hole){
-    const pts = m.moves <= p.best ? S.level + 1 + 1 : Math.max(1, Math.ceil((S.level + 1) / 2));
-    grade(true, pts); S.results.push({game: "motion", ok: true, moves: m.moves, best: p.best});
-    toast(true, m.moves <= p.best ? "Perfect! ✓" : "Solved in " + m.moves + " moves");
-    drawMotion(); S.busy = true; setTimeout(next, 800); return;
+    const perfect = m.moves <= p.best;
+    drawMotion(); S.busy = true;
+    grade(true, perfect ? S.level + 2 : S.level + 1);
+    if (!perfect) banner(true, `Level ${S.level} cleared ✓`, `${m.moves} moves (best ${p.best}) · Next: Level ${S.level + 1}`);
+    setTimeout(next, 900); return;
   }
   drawMotion();
 }
 document.addEventListener("click", e => {
+  const sb = e.target.closest("[data-snd]"); if (sb){ SND.toggle(sb.dataset.snd); if (sb.dataset.snd === "music" && SND.pref.music && $("game").style.display !== "flex") setTimeout(() => SND.musicOff(), 2500); return; }
+  if (e.target.closest("button, .board .c")) SND.play("click");
   const pl = e.target.closest("[data-play]"); if (pl){ S.queue = null; openIntro(pl.dataset.play); return; }
   if (e.target.closest("[data-close]")) e.target.closest(".ov").hidden = true;
   if ($("game").style.display !== "flex") return;
@@ -359,7 +457,7 @@ document.addEventListener("click", e => {
     const pc = e.target.closest("[data-piece]"); if (pc){ S.m.sel = pc.dataset.piece; drawMotion(); return; }
     const cell = e.target.closest(".board .c"); if (cell){ moveTo(+cell.dataset.r, +cell.dataset.c); return; }
     if (e.target.id === "mReset"){ S.m = {ball: S.p.ball.slice(), blocks: S.p.blocks.map(b => b.slice()), sel: "ball", moves: 0}; drawMotion(); return; }
-    if (e.target.id === "mSkip"){ grade(false); S.results.push({game: "motion", ok: false}); next(); return; }
+    if (e.target.id === "mSkip"){ S.tried++; S.trail.push(false); hud(); next(); return; }
   }
 });
 document.addEventListener("keydown", e => {
@@ -369,32 +467,31 @@ document.addEventListener("keydown", e => {
 });
 function finish(auto){
   clearInterval(S.tid); if ($("game").style.display !== "flex") return;
-  const k = S.key, acc = S.tried ? Math.round(S.solved / S.tried * 100) : 0;
-  const best = LS.get("best", {}); best[k] = Math.max(best[k] || 0, S.score); LS.set("best", best);
-  const row = {k, score: S.score, solved: S.solved, tried: S.tried, acc, lvl: S.maxLevel + 1};
-  if (S.queue) S.queue.done.push(row);
+  SND.musicOff(); SND.play("end");
+  const k = S.key, acc = S.tried ? Math.round(S.solved / S.tried * 100) : 0, reached = S.level + 1;
+  const best = LS.get("bestLevel", {}); best[k] = Math.max(best[k] || 0, S.level); LS.set("bestLevel", best);
+  const rowd = {k, score: S.score, solved: S.solved, tried: S.tried, acc, lvl: reached};
+  if (S.queue) S.queue.done.push(rowd);
   $("rTitle").textContent = auto ? "Time is up" : "Game ended";
-  $("rLead").textContent = GAMEDEF[k].name;
-  $("rScore").textContent = "Score " + S.score;
-  $("rKpi").innerHTML = `<div><b>${S.solved}</b><span>Solved</span></div><div><b>${S.tried - S.solved}</b><span>Wrong / skipped</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.maxLevel + 1}</b><span>Highest level</span></div>`;
-  let tbl = "";
-  if (S.queue && S.queue.done.length){
-    tbl = `<table class="sum"><tr><th>Game</th><th>Score</th><th>Solved</th><th>Accuracy</th><th>Level</th></tr>${S.queue.done.map(r => `<tr><td>${GAMEDEF[r.k].name}</td><td>${r.score}</td><td>${r.solved}/${r.tried}</td><td>${r.acc}%</td><td>${r.lvl}</td></tr>`).join("")}</table>`;
-  }
-  $("rTable").innerHTML = tbl;
+  $("rLead").textContent = GAMEDEF[k].name + " · " + GAMEDEF[k].exam;
+  $("rScore").textContent = "Reached Level " + reached;
+  $("rKpi").innerHTML = `<div><b>${S.level}</b><span>Levels cleared</span></div><div><b>${S.score}</b><span>Score</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.tried - S.solved}</b><span>Wrong / skipped</span></div>`;
+  $("rTable").innerHTML = S.queue && S.queue.done.length ? `<table class="sum"><tr><th>Game</th><th>Level reached</th><th>Score</th><th>Accuracy</th></tr>${S.queue.done.map(r => `<tr><td>${GAMEDEF[r.k].name}</td><td>${r.lvl}</td><td>${r.score}</td><td>${r.acc}%</td></tr>`).join("")}</table>` : "";
   const more = S.queue && S.queue.list.length > S.queue.done.length;
-  $("rBtns").innerHTML = more ? `<button class="btn pri" id="rNext">Next game: ${GAMEDEF[S.queue.list[S.queue.done.length]].name} →</button><button class="btn" id="rHub">Back to games</button>`
-    : `<button class="btn pri" id="rAgain">Play again</button><button class="btn" id="rHub">Back to games</button>`;
+  $("rBtns").innerHTML = more ? `<button class="btn pri" id="rNext">Next game: ${GAMEDEF[S.queue.list[S.queue.done.length]].name} ▸</button><button class="btn" id="rHub">Back to arena</button>`
+    : `<button class="btn pri" id="rAgain">Play again</button><button class="btn" id="rHub">Back to arena</button>`;
   $("game").style.display = "none"; $("hub").style.display = ""; $("ovResult").hidden = false;
   if ($("rNext")) $("rNext").onclick = () => openIntro(S.queue.list[S.queue.done.length]);
   if ($("rAgain")) $("rAgain").onclick = () => { S.queue = null; openIntro(k); };
   $("rHub").onclick = () => { S.queue = null; $("ovResult").hidden = true; renderHub(); };
+  renderHub();
 }
-$("btnQuit").onclick = () => { if (confirm("Exit this game? Your score so far will be shown.")) finish(false); };
+$("btnQuit").onclick = () => { if (confirm("Exit this game? Your result so far will be shown.")) finish(false); };
 $("iStart").onclick = () => startGame(S.key);
 $("iBack").onclick = () => { $("ovIntro").hidden = true; if (S.queue && !S.queue.done.length) S.queue = null; };
 $("btnFull").onclick = () => { S.queue = {list: FULL.slice(), done: []}; openIntro(FULL[0]); };
 $("btnHow").onclick = () => { $("ovFormat").hidden = false; };
+paintSnd();
 renderHub();
 const P = new URLSearchParams(location.search);
 if (P.get("game") && GAMEDEF[P.get("game")]) openIntro(P.get("game"));

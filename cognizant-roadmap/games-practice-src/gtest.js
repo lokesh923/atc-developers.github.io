@@ -1,16 +1,14 @@
 require('./games.js'); const G = globalThis.GAMES;
-let t = Date.now();
-for (let L = 0; L < 12; L++) {
-  const s = G.switchPuzzle(L), g = G.gapPuzzle(L), m = G.motionPuzzle(L), i = G.inductivePuzzle(L), d = G.gridPuzzle(L);
-  // verify switch answer
-  const run = op => s.chain === 2 ? (s.unknownFirst ? G.applyOp(G.applyOp(s.input, op), s.known) : G.applyOp(G.applyOp(s.input, s.known), op)) : G.applyOp(s.input, op);
-  const okS = s.options.filter(o => run(o).join() === s.output.join()).length === 1 && run(s.options[s.answer]).join() === s.output.join();
-  const blanks = g.grid.flat().filter(x => x < 0).length;
-  const okI = i.options.filter((o, k) => k === i.answer).length === 1;
-  console.log('L' + L, 'switch n' + s.n + ' chain' + s.chain + ' ok=' + okS, '| gap n' + g.n + ' blanks ' + blanks, '| motion ' + m.w + 'x' + m.h + ' best ' + m.best + ' blocks ' + m.blocks.length, '| ind: ' + i.rule, '| grid ' + d.op + ' ans ' + d.answer + ' A' + d.A.length + ' B' + d.B.length + ' C' + d.C.length);
+const used = new Set(); const codes = []; let bad = 0;
+for (let L = 0; L < 14; L++) {
+  const t = Date.now();
+  const s = G.switchPuzzle(L, used), g = G.gapPuzzle(L), m = G.motionPuzzle(L), i = G.inductivePuzzle(L), d = G.gridPuzzle(L);
+  // verify switch
+  const run = (inp, ops) => ops.reduce((a, o) => G.applyOp(a, o), inp);
+  let okS;
+  if (s.variant === 'op') { const parse = c => [...c].map(x => +x - 1); const cnt = s.options.filter(c => run(s.input, s.ops.map((o, k) => k === s.unknown ? parse(c) : o)).join() === s.output.join()).length; okS = cnt === 1; codes.push(...s.options); }
+  else { const tgt = s.variant === 'out' ? s.output : s.input; okS = s.rows.filter(r => r.join() === tgt.join()).length === 1 && s.rows[s.answer].join() === tgt.join(); }
+  if (!okS) bad++;
+  console.log(`L${L + 1} switch ${s.variant} n${s.n} chain${s.ops.length} ok=${okS} [${s.ops.map(G.code).join(' ')}] | gap ${g.n}x${g.n} blanks ${g.grid.flat().filter(x => x < 0).length} | motion ${m.w}x${m.h} best ${m.best} | ind ${i.variant} | grid ${d.n} ops ${d.ops.join('')} | ${Date.now() - t}ms`);
 }
-console.log('ms', Date.now() - t);
-// timing of slow generators
-t = Date.now(); for (let k = 0; k < 20; k++) G.motionPuzzle(8); console.log('motion L8 x20 ms', Date.now() - t);
-t = Date.now(); for (let k = 0; k < 20; k++) G.gapPuzzle(9); console.log('gap L9 x20 ms', Date.now() - t);
-t = Date.now(); for (let k = 0; k < 50; k++) G.inductivePuzzle(9); console.log('ind L9 x50 ms', Date.now() - t);
+console.log('switch bad', bad, 'codes sample', codes.slice(0, 12).join(' '));
