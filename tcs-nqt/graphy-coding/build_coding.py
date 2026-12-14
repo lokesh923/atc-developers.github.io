@@ -18,6 +18,17 @@ def tests_dedup(tests):
     for a,b in tests:
         if a not in seen:seen.add(a);o.append((a,b))
     return o
+def chat_text(q):
+    st=lambda x:html.unescape(re.sub(r'<[^>]+>','',x))
+    o=[q['name'],'','Problem Statement','']
+    for p in q['statement']:
+        if p.startswith('<table'):
+            rows=re.findall(r'<tr>(.*?)</tr>',p);o+=['  |  '.join(st(c) for c in re.findall(r'<t[hd]>(.*?)</t[hd]>',r)) for r in rows]+['']
+        elif p.startswith('<ul>'):o+=[st(x) for x in re.findall(r'<li>(.*?)</li>',p)]+['']
+        else:o+=[st(p),'']
+    o+=['Input Format','']+[st(x) for x in q['input']]+['','Output Format','',st(q['output']),'','Constraints','']+[st(x) for x in q['constraints']]+['']
+    for i,(a,b,w) in enumerate(q['samples'],1):o+=[f'Sample {i}','','Input',a,'','Output',b,'','Explanation: '+st(w),'']
+    return '\n'.join(o)
 def build(q,n):
     rnd=random.Random(n*7919)
     small=[q['gen'](rnd,True) for _ in range(300)]
@@ -35,6 +46,7 @@ def build(q,n):
     ttl=f"Actual Coding Q{n} (2026 Exam)"
     txt=f"TITLE:\n{ttl}\n\nTAGS:\n{q['tags']}\n\nPROBLEM:\n{html.unescape(plain)}\n"+''.join(f"\n===== TEST CASE # {i} =====\nInput:\n{a}\nOutput:\n{b}\n" for i,(a,b) in enumerate(tests_dedup(tests),1))
     open(f'{OUT}/{base}.txt','w').write(txt)
+    open(f'{OUT}/{base}_chat.txt','w').write(chat_text(q))
     return dict(n=n,title=f"Actual Coding Q{n} (2026 Exam)",tags=q['tags'],base=base,tests=tt,html=problem_html(q))
 def run_all():
     res=[build(q,i+1) for i,q in enumerate(Q)]

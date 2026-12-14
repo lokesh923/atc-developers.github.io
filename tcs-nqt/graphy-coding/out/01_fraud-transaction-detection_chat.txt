@@ -1,0 +1,61 @@
+Fraud Transaction Detection
+
+Problem Statement
+
+You are given N bank transactions. Each transaction has four values: Sender, Receiver, Amount and Timestamp (in seconds).
+
+A transaction is considered fraud if there is another transaction such that:
+
+Sender, Receiver and Amount are the same in both, and
+the difference between their timestamps is ≤ 60 seconds.
+
+Find and print all such fraud transactions. Both transactions of a matching pair are fraud. Print them in the same order in which they were given in the input, each exactly as it appeared. If there is no fraud transaction, print None.
+
+Input Format
+
+The first line contains an integer N, the number of transactions.
+Each of the next N lines contains: Sender Receiver Amount Timestamp, separated by single spaces.
+Sender and Receiver are uppercase words, Amount has exactly two decimal places, Timestamp is an integer.
+
+Output Format
+
+Print every fraud transaction on its own line, in input order, in the format Sender Receiver Amount Timestamp. If there are none, print None.
+
+Constraints
+
+1 ≤ N ≤ 100000
+1 ≤ length of Sender, Receiver ≤ 10 (uppercase letters or digits)
+0.00 ≤ Amount ≤ 1000000.00 (exactly two decimal places)
+0 ≤ Timestamp ≤ 1000000000
+Transactions may not be sorted by timestamp. Two transactions can have the same timestamp.
+
+Sample 1
+
+Input
+5
+ANU JON 200.50 1000
+ANU JON 200.50 1050
+RAM SAM 300.00 2000
+ANU JON 200.50 2000
+RAM SAM 300.00 2050
+
+Output
+ANU JON 200.50 1000
+ANU JON 200.50 1050
+RAM SAM 300.00 2000
+RAM SAM 300.00 2050
+
+Explanation: Transactions 1 and 2 (ANU → JON, 200.50) are 50 seconds apart, so both are fraud. Transactions 3 and 5 (RAM → SAM, 300.00) are 50 seconds apart, so both are fraud. Transaction 4 matches the same sender, receiver and amount as 1 and 2, but its timestamp 2000 is 950 seconds away, so it is not fraud.
+
+Sample 2
+
+Input
+3
+ANU JON 100.00 500
+ANU JON 100.00 561
+ANU JON 150.00 520
+
+Output
+None
+
+Explanation: The first two are 61 seconds apart (more than 60), and the third has a different amount, so no transaction is fraud.
