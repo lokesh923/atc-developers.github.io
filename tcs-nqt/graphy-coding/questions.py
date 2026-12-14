@@ -136,4 +136,39 @@ Q.append(dict(name='Valid Soldier Arrangement with Allowed Values',
   ('3\n3\n2 3 4\n3','0','The first soldier must be 1, but 1 is not in values[], so no arrangement is possible.')],
  gen=agen,parse=aparse,fmt=lambda t:f"{t[0]}\n{len(t[1])}\n{' '.join(map(str,t[1]))}\n{t[2]}",ref=aref,brute=abrute,
  edge=[(1,[1],1),(1,[1,2],2),(1,[2],2),(2,[1],1),(2,[1,2],2),(3,[1,2],1),(2,[1,2,3],1),(5,[1,2,3,4,5],1),(6,[1,2],2),(10**6,[1,2],1),(10**6,[1,2],2),(10**6,list(range(1,1001)),1000),(10**6,list(range(1,1001)),1)],nbig=3,nsmall=8))
+
+# ---------------- Q5 Balloon
+def bref(t):
+    w,Y=t;c=0;tot=0
+    for x in sorted(w):
+        if tot+x>Y:break
+        tot+=x;c+=1
+    return c
+def bbrute(t):
+    from itertools import combinations
+    w,Y=t;best=0
+    for mask in range(1<<len(w)):
+        sm=0;k=0
+        for i in range(len(w)):
+            if mask>>i&1:sm+=w[i];k+=1
+        if sm<=Y and k>best:best=k
+    return best
+def bparse(a):
+    L=a.strip().split('\n');return (list(map(int,L[1].split())),int(L[2]))
+def bgen(r,small):
+    if small:
+        n=r.randint(1,9);return ([r.randint(1,12) for _ in range(n)],r.randint(0,40))
+    n=r.randint(90000,100000);w=[r.randint(1,10**9) for _ in range(n)]
+    return (w,r.randint(10**13,10**14))
+Q.append(dict(name='Maximum People in a Balloon (Weight Constraint)',
+ tags='Advanced Coding,Greedy,Sorting,Arrays,Algorithms,TCS Coding,Programming',actual=True,
+ statement=['You are given:','<ul><li><b>n</b> → the number of persons</li><li><b>W[]</b> → an array of the weights of the persons (in kg)</li><li><b>Y</b> → the maximum capacity of the balloon (in kg)</li></ul>','<b>Task:</b> Find the <b>maximum number of people</b> that can fly in the balloon such that the <b>total weight does not exceed Y</b>.'],
+ input=['The first line contains an integer n, the number of persons.','The second line contains n space-separated integers: W[0], W[1], ..., W[n-1].','The third line contains an integer Y, the capacity of the balloon.'],
+ output='Print a single integer: the maximum number of people that can fly in the balloon. If not even one person can fly, print 0.',
+ constraints=['1 ≤ n ≤ 100000','1 ≤ W[i] ≤ 1000000000','0 ≤ Y ≤ 100000000000000 (10^14). The total weight can be larger than the range of a 32-bit integer.','A total weight exactly equal to Y is allowed.'],
+ samples=[('5\n70 40 90 50 60\n200','3','The three lightest people weigh 40, 50 and 60, a total of 150 kg, which is within 200 kg. Adding the next lightest (70 kg) makes 220 kg, which exceeds 200 kg. So the maximum is 3 people.'),
+  ('3\n100 200 300\n50','0','Every person is heavier than 50 kg, so nobody can fly.'),
+  ('4\n10 20 30 40\n60','3','10 + 20 + 30 = 60, exactly equal to the capacity, which is allowed. Adding 40 would exceed it. So the answer is 3.')],
+ gen=bgen,parse=bparse,fmt=lambda t:f"{len(t[0])}\n{' '.join(map(str,t[0]))}\n{t[1]}",ref=bref,brute=bbrute,
+ edge=[([5],5),([5],4),([5],0),([1,1,1],3),([1,1,1],2),([10**9]*5,5*10**9),([10**9]*5,5*10**9-1),([3,3,3,3],6),([7,1,7,1],2),([2,9,4,6],100)],nbig=3,nsmall=8))
 if __name__=='__main__':run_all()

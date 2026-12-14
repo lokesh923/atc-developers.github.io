@@ -1,0 +1,97 @@
+Maximum People in a Balloon (Weight Constraint)
+
+
+Problem Statement
+
+
+You are given:
+
+n → the number of persons
+
+W[] → an array of the weights of the persons (in kg)
+
+Y → the maximum capacity of the balloon (in kg)
+
+Task: Find the maximum number of people that can fly in the balloon such that the total weight does not exceed Y.
+
+
+Input Format
+
+
+The first line contains an integer n, the number of persons.
+
+The second line contains n space-separated integers: W[0], W[1], ..., W[n-1].
+
+The third line contains an integer Y, the capacity of the balloon.
+
+
+Output Format
+
+
+Print a single integer: the maximum number of people that can fly in the balloon. If not even one person can fly, print 0.
+
+
+Constraints
+
+
+1 ≤ n ≤ 100000
+
+1 ≤ W[i] ≤ 1000000000
+
+0 ≤ Y ≤ 100000000000000 (10^14). The total weight can be larger than the range of a 32-bit integer.
+
+A total weight exactly equal to Y is allowed.
+
+
+Sample 1
+
+
+Input
+
+5
+70 40 90 50 60
+200
+
+
+Output
+
+3
+
+
+Explanation: The three lightest people weigh 40, 50 and 60, a total of 150 kg, which is within 200 kg. Adding the next lightest (70 kg) makes 220 kg, which exceeds 200 kg. So the maximum is 3 people.
+
+
+Sample 2
+
+
+Input
+
+3
+100 200 300
+50
+
+
+Output
+
+0
+
+
+Explanation: Every person is heavier than 50 kg, so nobody can fly.
+
+
+Sample 3
+
+
+Input
+
+4
+10 20 30 40
+60
+
+
+Output
+
+3
+
+
+Explanation: 10 + 20 + 30 = 60, exactly equal to the capacity, which is allowed. Adding 40 would exceed it. So the answer is 3.
