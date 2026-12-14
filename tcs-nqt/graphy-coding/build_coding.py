@@ -20,16 +20,24 @@ def tests_dedup(tests):
     return o
 def chat_text(q):
     st=lambda x:html.unescape(re.sub(r'<[^>]+>','',x.replace('<sup>','^')))
-    o=[q['name'],'','Problem Statement','']
+    G='\n\n'   # one empty line between items
+    S='\n\n\n'  # two empty lines between sections / after headings
+    def items(L):return G.join(L)
+    sec=[q['name'],'Problem Statement']
+    body=[]
     for p in q['statement']:
         if p.startswith('<table'):
-            rows=re.findall(r'<tr>(.*?)</tr>',p);o+=['  |  '.join(st(c) for c in re.findall(r'<t[hd]>(.*?)</t[hd]>',r)) for r in rows]+['']
-        elif p.startswith('<ol>'):o+=[f'{i}. '+st(x) for i,x in enumerate(re.findall(r'<li>(.*?)</li>',p),1)]+['']
-        elif p.startswith('<ul>'):o+=[st(x) for x in re.findall(r'<li>(.*?)</li>',p)]+['']
-        else:o+=[st(p),'']
-    o+=['Input Format','']+[st(x) for x in q['input']]+['','Output Format','',st(q['output']),'','Constraints','']+[st(x) for x in q['constraints']]+['']
-    for i,(a,b,w) in enumerate(q['samples'],1):o+=[f'Sample {i}','','Input',a,'','Output',b,'','Explanation: '+st(w),'']
-    return '\n'.join(o)
+            rows=re.findall(r'<tr>(.*?)</tr>',p);body.append('\n'.join('  |  '.join(st(c) for c in re.findall(r'<t[hd]>(.*?)</t[hd]>',r)) for r in rows))
+        elif p.startswith('<ol>'):body.append(items([f'{i}. '+st(x) for i,x in enumerate(re.findall(r'<li>(.*?)</li>',p),1)]))
+        elif p.startswith('<ul>'):body.append(items([st(x) for x in re.findall(r'<li>(.*?)</li>',p)]))
+        else:body.append(st(p))
+    out=q['name']+S+'Problem Statement'+S+items(body)
+    out+=S+'Input Format'+S+items([st(x) for x in q['input']])
+    out+=S+'Output Format'+S+st(q['output'])
+    out+=S+'Constraints'+S+items([st(x) for x in q['constraints']])
+    for i,(a,b_,w) in enumerate(q['samples'],1):
+        out+=S+f'Sample {i}'+S+'Input'+G+a+S+'Output'+G+b_+S+'Explanation: '+st(w)
+    return out+'\n'
 def build(q,n):
     rnd=random.Random(n*7919)
     small=[q['gen'](rnd,True) for _ in range(300)]
