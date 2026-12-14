@@ -1,0 +1,31 @@
+<h2>Maximum Product Subset</h2>
+<h3>Problem Statement</h3>
+<p>You are given an array of integers (it can include <b>negative</b>, <b>zero</b> and <b>positive</b> numbers).</p>
+<p><b>Task:</b> Find the <b>maximum product</b> possible by multiplying <b>any non-empty subset</b> of the elements.</p>
+<h3>Input Format</h3>
+<ul><li>The first line contains an integer N, the number of elements.</li><li>The second line contains N space-separated integers.</li></ul>
+<h3>Output Format</h3>
+<p>Print a single integer: the maximum product of any non-empty subset.</p>
+<h3>Constraints</h3>
+<ul><li>1 ≤ N ≤ 18</li><li>−10 ≤ each element ≤ 10</li><li>The answer always fits in a 64-bit signed integer (at most 10^18).</li><li>The subset must contain at least one element.</li></ul>
+<h3>Sample 1</h3>
+<p><b>Input</b></p>
+<pre>4
+-1 2 3 4</pre>
+<p><b>Output</b></p>
+<pre>24</pre>
+<p><b>Explanation:</b> Choose the subset [2, 3, 4]. Product = 24. Including −1 would make the product negative.</p>
+<h3>Sample 2</h3>
+<p><b>Input</b></p>
+<pre>5
+-2 -3 0 5 -1</pre>
+<p><b>Output</b></p>
+<pre>30</pre>
+<p><b>Explanation:</b> There are three negative numbers, an odd count. Leave out the one with the smallest absolute value (−1) and ignore the 0. The subset [−2, −3, 5] gives a product of 30.</p>
+<h3>Sample 3</h3>
+<p><b>Input</b></p>
+<pre>1
+-7</pre>
+<p><b>Output</b></p>
+<pre>-7</pre>
+<p><b>Explanation:</b> There is only one element, so the subset must be [−7] and the product is −7.</p>

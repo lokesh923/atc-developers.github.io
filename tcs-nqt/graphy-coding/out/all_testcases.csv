@@ -11645,3 +11645,59 @@ Actual Coding Q5 (2026 Exam),23,"2
 Actual Coding Q5 (2026 Exam),24,"8
 8 7 6 11 3 3 8 5
 5",1
+Actual Coding Q6 (2026 Exam),1,"4
+-1 2 3 4",24
+Actual Coding Q6 (2026 Exam),2,"5
+-2 -3 0 5 -1",30
+Actual Coding Q6 (2026 Exam),3,"1
+-7",-7
+Actual Coding Q6 (2026 Exam),4,"1
+0",0
+Actual Coding Q6 (2026 Exam),5,"1
+-1",-1
+Actual Coding Q6 (2026 Exam),6,"1
+5",5
+Actual Coding Q6 (2026 Exam),7,"2
+-1 0",0
+Actual Coding Q6 (2026 Exam),8,"3
+0 0 0",0
+Actual Coding Q6 (2026 Exam),9,"2
+-3 -2",6
+Actual Coding Q6 (2026 Exam),10,"2
+-3 1",1
+Actual Coding Q6 (2026 Exam),11,"3
+-3 0 1",1
+Actual Coding Q6 (2026 Exam),12,"3
+-1 -1 -1",1
+Actual Coding Q6 (2026 Exam),13,"18
+-10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 10",100000000000000000
+Actual Coding Q6 (2026 Exam),14,"18
+10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10",1000000000000000000
+Actual Coding Q6 (2026 Exam),15,"18
+-10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10",1000000000000000000
+Actual Coding Q6 (2026 Exam),16,"18
+-10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 -10 1",10000000000000000
+Actual Coding Q6 (2026 Exam),17,"2
+0 -4",0
+Actual Coding Q6 (2026 Exam),18,"18
+4 -8 8 6 7 -9 4 5 0 -10 0 -6 9 -9 -7 8 2 -10",1755758592000
+Actual Coding Q6 (2026 Exam),19,"18
+2 -7 0 -5 10 -6 -6 -9 8 -9 9 -7 5 5 9 5 5 9",10416243600000
+Actual Coding Q6 (2026 Exam),20,"18
+9 5 7 3 -6 -7 5 -9 9 -10 9 -8 6 -10 -9 -5 6 -8",299987815680000
+Actual Coding Q6 (2026 Exam),21,"4
+-3 4 -2 4",96
+Actual Coding Q6 (2026 Exam),22,"5
+0 1 -4 0 -1",4
+Actual Coding Q6 (2026 Exam),23,"5
+3 0 -1 2 -3",18
+Actual Coding Q6 (2026 Exam),24,"5
+-1 5 0 -3 2",30
+Actual Coding Q6 (2026 Exam),25,"5
+0 5 0 -1 4",20
+Actual Coding Q6 (2026 Exam),26,"6
+4 -2 -3 -1 -4 -5",480
+Actual Coding Q6 (2026 Exam),27,"9
+3 2 4 -5 2 5 3 5 5",18000
+Actual Coding Q6 (2026 Exam),28,"8
+-4 -3 -5 2 4 -5 -3 -1",7200

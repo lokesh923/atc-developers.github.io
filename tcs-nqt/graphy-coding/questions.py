@@ -171,4 +171,40 @@ Q.append(dict(name='Maximum People in a Balloon (Weight Constraint)',
   ('4\n10 20 30 40\n60','3','10 + 20 + 30 = 60, exactly equal to the capacity, which is allowed. Adding 40 would exceed it. So the answer is 3.')],
  gen=bgen,parse=bparse,fmt=lambda t:f"{len(t[0])}\n{' '.join(map(str,t[0]))}\n{t[1]}",ref=bref,brute=bbrute,
  edge=[([5],5),([5],4),([5],0),([1,1,1],3),([1,1,1],2),([10**9]*5,5*10**9),([10**9]*5,5*10**9-1),([3,3,3,3],6),([7,1,7,1],2),([2,9,4,6],100)],nbig=3,nsmall=8))
+
+# ---------------- Q6 Max product subset
+def mref(a):
+    nz=[x for x in a if x!=0];has0=len(nz)<len(a)
+    if not nz:return 0
+    neg=[x for x in nz if x<0]
+    if len(neg)%2:
+        nz.remove(max(neg))   # negative with smallest absolute value
+    if not nz:return 0 if has0 else max(a)
+    p=1
+    for x in nz:p*=x
+    return p
+def mbrute(a):
+    best=None
+    for mask in range(1,1<<len(a)):
+        p=1
+        for i in range(len(a)):
+            if mask>>i&1:p*=a[i]
+        if best is None or p>best:best=p
+    return best
+def mparse(t):
+    L=t.strip().split('\n');return list(map(int,L[1].split()))
+def mgen(r,small):
+    if small:return [r.randint(-5,5) for _ in range(r.randint(1,9))]
+    return [r.choice([r.randint(-10,10),r.randint(-10,-5),r.randint(5,10)]) for _ in range(18)]
+Q.append(dict(name='Maximum Product Subset',
+ tags='Advanced Coding,Arrays,Greedy,Math,Subset,Algorithms,TCS Coding,Programming',actual=True,
+ statement=['You are given an array of integers (it can include <b>negative</b>, <b>zero</b> and <b>positive</b> numbers).','<b>Task:</b> Find the <b>maximum product</b> possible by multiplying <b>any non-empty subset</b> of the elements.'],
+ input=['The first line contains an integer N, the number of elements.','The second line contains N space-separated integers.'],
+ output='Print a single integer: the maximum product of any non-empty subset.',
+ constraints=['1 ≤ N ≤ 18','−10 ≤ each element ≤ 10','The answer always fits in a 64-bit signed integer (at most 10^18).','The subset must contain at least one element.'],
+ samples=[('4\n-1 2 3 4','24','Choose the subset [2, 3, 4]. Product = 24. Including −1 would make the product negative.'),
+  ('5\n-2 -3 0 5 -1','30','There are three negative numbers, an odd count. Leave out the one with the smallest absolute value (−1) and ignore the 0. The subset [−2, −3, 5] gives a product of 30.'),
+  ('1\n-7','-7','There is only one element, so the subset must be [−7] and the product is −7.')],
+ gen=mgen,parse=mparse,fmt=lambda a:f"{len(a)}\n{' '.join(map(str,a))}",ref=mref,brute=mbrute,
+ edge=[[0],[-1],[5],[-1,0],[0,0,0],[-3,-2],[-3,1],[-3,0,1],[-1,-1,-1],[-10]*17+[10],[10]*18,[-10]*18,[-10]*17+[1],[0,-4]],nbig=3,nsmall=8))
 if __name__=='__main__':run_all()
