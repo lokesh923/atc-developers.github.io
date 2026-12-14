@@ -1,0 +1,47 @@
+Sort the Pairs
+
+Problem Statement
+
+You are given N pairs of integers. Sort them as follows:
+
+By the first element of the pair, in ascending order.
+If the first elements are equal, sort by the second element, in ascending order.
+
+Print the sorted pairs. Pairs that are exactly equal are all kept (nothing is removed).
+
+Input Format
+
+The first line contains an integer N, the number of pairs.
+The second line contains the N pairs separated by a comma and a space. Each pair is written as two integers separated by a space, for example: 3 6, 2 4, 7 8
+
+Output Format
+
+Print the sorted pairs on a single line, in the same style as the input: each pair as two integers separated by a space, and the pairs separated by a comma and a space.
+
+Constraints
+
+1 ≤ N ≤ 100000
+−1000000000 ≤ each integer ≤ 1000000000
+Pairs may repeat. First elements may repeat.
+
+Sample 1
+
+Input
+3
+3 6, 2 4, 7 8
+
+Output
+2 4, 3 6, 7 8
+
+Explanation: The first elements are 3, 2 and 7. In ascending order they are 2, 3, 7, so the pairs are 2 4, 3 6, 7 8.
+
+Sample 2
+
+Input
+5
+5 2, 1 9, 5 -3, 1 4, 5 2
+
+Output
+1 4, 1 9, 5 -3, 5 2, 5 2
+
+Explanation: The pairs with first element 1 come first, ordered by second element: 1 4 then 1 9. The pairs with first element 5 follow, ordered by second element: -3, 2, 2. The repeated pair 5 2 is kept twice.

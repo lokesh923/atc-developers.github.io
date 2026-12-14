@@ -73,4 +73,31 @@ Q.append(dict(name='Gym Membership – Minimum Total Cost',
  gen=lambda r,small:r.randint(1,45) if small else r.randint(900000,1000000),
  parse=lambda a:int(a.strip()),fmt=lambda m:str(m),ref=gref,brute=gbrute,
  edge=[1,2,3,4,6,9,12,18,21,27,1000000,999999,999996,999993],nbig=3,nsmall=8))
+
+# ---------------- Q3 Sort pairs
+def sref(p):return ', '.join(f'{a} {b}' for a,b in sorted(p))
+def sbrute(p):
+    p=list(p)
+    for i in range(len(p)):
+        for j in range(len(p)-1-i):
+            x,y=p[j],p[j+1]
+            if x[0]>y[0] or (x[0]==y[0] and x[1]>y[1]):p[j],p[j+1]=y,x
+    return ', '.join(f'{a} {b}' for a,b in p)
+def sparse(a):
+    L=a.strip().split('\n');return [tuple(map(int,c.split())) for c in L[1].split(',')]
+def sgen(r,small):
+    n=r.randint(1,8) if small else r.randint(2500,3000)
+    lo,hi=(-4,4) if small else (-10**9,10**9)
+    if not small:return [(r.choice([r.randint(lo,hi),r.randint(-50,50)]),r.randint(lo,hi)) for _ in range(n)]
+    return [(r.randint(lo,hi),r.randint(lo,hi)) for _ in range(n)]
+Q.append(dict(name='Sort the Pairs',
+ tags='Advanced Coding,Sorting,Pairs,Custom Comparator,Arrays,TCS Coding,Programming',actual=True,
+ statement=['You are given <b>N pairs</b> of integers. Sort them as follows:','<ul><li>By the <b>first element</b> of the pair, in <b>ascending</b> order.</li><li>If the first elements are equal, sort by the <b>second element</b>, in <b>ascending</b> order.</li></ul>','Print the sorted pairs. Pairs that are exactly equal are all kept (nothing is removed).'],
+ input=['The first line contains an integer N, the number of pairs.','The second line contains the N pairs separated by a comma and a space. Each pair is written as two integers separated by a space, for example: 3 6, 2 4, 7 8'],
+ output='Print the sorted pairs on a single line, in the same style as the input: each pair as two integers separated by a space, and the pairs separated by a comma and a space.',
+ constraints=['1 ≤ N ≤ 100000','−1000000000 ≤ each integer ≤ 1000000000','Pairs may repeat. First elements may repeat.'],
+ samples=[('3\n3 6, 2 4, 7 8','2 4, 3 6, 7 8','The first elements are 3, 2 and 7. In ascending order they are 2, 3, 7, so the pairs are 2 4, 3 6, 7 8.'),
+  ('5\n5 2, 1 9, 5 -3, 1 4, 5 2','1 4, 1 9, 5 -3, 5 2, 5 2','The pairs with first element 1 come first, ordered by second element: 1 4 then 1 9. The pairs with first element 5 follow, ordered by second element: -3, 2, 2. The repeated pair 5 2 is kept twice.')],
+ gen=sgen,parse=sparse,fmt=lambda p:f"{len(p)}\n"+', '.join(f'{a} {b}' for a,b in p),ref=sref,brute=sbrute,
+ edge=[[(1,1)],[(0,0),(0,0)],[(2,1),(1,2)],[(-5,3),(-5,-3),(-6,0)],[(10**9,-10**9),(-10**9,10**9),(10**9,10**9)],[(3,3),(3,2),(3,1),(3,0)]],nbig=4,nsmall=8))
 if __name__=='__main__':run_all()
