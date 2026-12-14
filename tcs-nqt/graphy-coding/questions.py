@@ -100,4 +100,40 @@ Q.append(dict(name='Sort the Pairs',
   ('5\n5 2, 1 9, 5 -3, 1 4, 5 2','1 4, 1 9, 5 -3, 5 2, 5 2','The pairs with first element 1 come first, ordered by second element: 1 4 then 1 9. The pairs with first element 5 follow, ordered by second element: -3, 2, 2. The repeated pair 5 2 is kept twice.')],
  gen=sgen,parse=sparse,fmt=lambda p:f"{len(p)}\n"+', '.join(f'{a} {b}' for a,b in p),ref=sref,brute=sbrute,
  edge=[[(1,1)],[(0,0),(0,0)],[(2,1),(1,2)],[(-5,3),(-5,-3),(-6,0)],[(10**9,-10**9),(-10**9,10**9),(10**9,10**9)],[(3,3),(3,2),(3,1),(3,0)]],nbig=4,nsmall=8))
+
+# ---------------- Q4 Soldier arrangement
+MOD=10**9+7
+def aref(t):
+    N,vals,end=t;vs=set(vals);m=len(vs)
+    if 1 not in vs or end not in vs:return 0
+    e,o=(1,0) if end==1 else (0,1)
+    for _ in range(N-1):
+        e,o=o,(e*(m-1)+o*(m-2))%MOD
+    return e%MOD
+def abrute(t):
+    from itertools import product
+    N,vals,end=t;c=0
+    for s in product(vals,repeat=N):
+        if s[0]==1 and s[-1]==end and all(s[i]!=s[i+1] for i in range(N-1)):c+=1
+    return c%MOD
+def aparse(a):
+    L=a.strip().split('\n');return (int(L[0]),list(map(int,L[2].split())),int(L[3]))
+def agen(r,small):
+    if small:
+        vals=r.sample(range(1,7),r.randint(1,4))
+        if r.random()<.8 and 1 not in vals:vals[0]=1
+        return (r.randint(1,7),vals,r.choice(vals) if r.random()<.9 else r.randint(1,7))
+    m=r.randint(2,1000);vals=[1]+r.sample(range(2,10**9),m-1);r.shuffle(vals)
+    return (r.randint(900000,10**6),vals,r.choice(vals))
+Q.append(dict(name='Valid Soldier Arrangement with Allowed Values',
+ tags='Advanced Coding,Dynamic Programming,Combinatorics,Counting,Modular Arithmetic,TCS Coding,Programming',actual=True,
+ statement=['You are given:','<ul><li><b>N</b> → the total number of soldiers</li><li><b>values[]</b> → an array of allowed numbers (size = R, all distinct)</li><li><b>end</b> → the required number of the last soldier</li></ul>','Arrange the soldiers in a straight line such that:','<ol><li>Each soldier’s number is chosen from <b>values[]</b> (a number may be used any number of times).</li><li>No two adjacent soldiers have the same number.</li><li>The first soldier must have number = <b>1</b>.</li><li>The last soldier must have number = <b>end</b>.</li></ol>','Find the <b>total number of valid arrangements</b>. Since the answer can be very large, print it modulo <b>1000000007</b> (10<sup>9</sup> + 7).'],
+ input=['The first line contains an integer N.','The second line contains an integer R, the size of values[].','The third line contains R space-separated distinct integers: values[].','The fourth line contains an integer end.'],
+ output='Print a single integer: the number of valid arrangements modulo 1000000007. If there is no valid arrangement, print 0.',
+ constraints=['1 ≤ N ≤ 1000000','1 ≤ R ≤ 1000','1 ≤ values[i] ≤ 1000000000, all values distinct','1 ≤ end ≤ 1000000000','If 1 or end is missing from values[], the answer is 0.'],
+ samples=[('4\n4\n1 2 3 4\n3','7','The line is 1 _ _ 3. The second soldier is 2, 3 or 4 (not 1). The third soldier cannot be 3 (it would equal the last soldier) and cannot equal the second one. Second = 2: third can be 1 or 4 (2 ways). Second = 3: third can be 1, 2 or 4 (3 ways). Second = 4: third can be 1 or 2 (2 ways). Total = 2 + 3 + 2 = 7.'),
+  ('3\n2\n1 2\n1','1','Only 1 2 1 works: the numbers must alternate and both the first and the last soldier are 1.'),
+  ('3\n3\n2 3 4\n3','0','The first soldier must be 1, but 1 is not in values[], so no arrangement is possible.')],
+ gen=agen,parse=aparse,fmt=lambda t:f"{t[0]}\n{len(t[1])}\n{' '.join(map(str,t[1]))}\n{t[2]}",ref=aref,brute=abrute,
+ edge=[(1,[1],1),(1,[1,2],2),(1,[2],2),(2,[1],1),(2,[1,2],2),(3,[1,2],1),(2,[1,2,3],1),(5,[1,2,3,4,5],1),(6,[1,2],2),(10**6,[1,2],1),(10**6,[1,2],2),(10**6,list(range(1,1001)),1000),(10**6,list(range(1,1001)),1)],nbig=3,nsmall=8))
 if __name__=='__main__':run_all()

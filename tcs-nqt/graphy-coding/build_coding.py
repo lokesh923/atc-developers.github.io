@@ -19,11 +19,12 @@ def tests_dedup(tests):
         if a not in seen:seen.add(a);o.append((a,b))
     return o
 def chat_text(q):
-    st=lambda x:html.unescape(re.sub(r'<[^>]+>','',x))
+    st=lambda x:html.unescape(re.sub(r'<[^>]+>','',x.replace('<sup>','^')))
     o=[q['name'],'','Problem Statement','']
     for p in q['statement']:
         if p.startswith('<table'):
             rows=re.findall(r'<tr>(.*?)</tr>',p);o+=['  |  '.join(st(c) for c in re.findall(r'<t[hd]>(.*?)</t[hd]>',r)) for r in rows]+['']
+        elif p.startswith('<ol>'):o+=[f'{i}. '+st(x) for i,x in enumerate(re.findall(r'<li>(.*?)</li>',p),1)]+['']
         elif p.startswith('<ul>'):o+=[st(x) for x in re.findall(r'<li>(.*?)</li>',p)]+['']
         else:o+=[st(p),'']
     o+=['Input Format','']+[st(x) for x in q['input']]+['','Output Format','',st(q['output']),'','Constraints','']+[st(x) for x in q['constraints']]+['']

@@ -1,0 +1,76 @@
+Valid Soldier Arrangement with Allowed Values
+
+Problem Statement
+
+You are given:
+
+N → the total number of soldiers
+values[] → an array of allowed numbers (size = R, all distinct)
+end → the required number of the last soldier
+
+Arrange the soldiers in a straight line such that:
+
+1. Each soldier’s number is chosen from values[] (a number may be used any number of times).
+2. No two adjacent soldiers have the same number.
+3. The first soldier must have number = 1.
+4. The last soldier must have number = end.
+
+Find the total number of valid arrangements. Since the answer can be very large, print it modulo 1000000007 (10^9 + 7).
+
+Input Format
+
+The first line contains an integer N.
+The second line contains an integer R, the size of values[].
+The third line contains R space-separated distinct integers: values[].
+The fourth line contains an integer end.
+
+Output Format
+
+Print a single integer: the number of valid arrangements modulo 1000000007. If there is no valid arrangement, print 0.
+
+Constraints
+
+1 ≤ N ≤ 1000000
+1 ≤ R ≤ 1000
+1 ≤ values[i] ≤ 1000000000, all values distinct
+1 ≤ end ≤ 1000000000
+If 1 or end is missing from values[], the answer is 0.
+
+Sample 1
+
+Input
+4
+4
+1 2 3 4
+3
+
+Output
+7
+
+Explanation: The line is 1 _ _ 3. The second soldier is 2, 3 or 4 (not 1). The third soldier cannot be 3 (it would equal the last soldier) and cannot equal the second one. Second = 2: third can be 1 or 4 (2 ways). Second = 3: third can be 1, 2 or 4 (3 ways). Second = 4: third can be 1 or 2 (2 ways). Total = 2 + 3 + 2 = 7.
+
+Sample 2
+
+Input
+3
+2
+1 2
+1
+
+Output
+1
+
+Explanation: Only 1 2 1 works: the numbers must alternate and both the first and the last soldier are 1.
+
+Sample 3
+
+Input
+3
+3
+2 3 4
+3
+
+Output
+0
+
+Explanation: The first soldier must be 1, but 1 is not in values[], so no arrangement is possible.
