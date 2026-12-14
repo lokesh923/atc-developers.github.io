@@ -13,6 +13,11 @@ def problem_html(q):
     for i,(a,b,why) in enumerate(q['samples'],1):
         h+=f"<h3>Sample {i}</h3>\n<p><b>Input</b></p>\n<pre>{html.escape(a)}</pre>\n<p><b>Output</b></p>\n<pre>{html.escape(b)}</pre>\n<p><b>Explanation:</b> {why}</p>\n"
     return h
+def tests_dedup(tests):
+    seen=set();o=[]
+    for a,b in tests:
+        if a not in seen:seen.add(a);o.append((a,b))
+    return o
 def build(q,n):
     rnd=random.Random(n*7919)
     small=[q['gen'](rnd,True) for _ in range(300)]
@@ -26,6 +31,10 @@ def build(q,n):
         if a not in seen:seen.add(a);tt.append((a,b))
     base=f"{n:02d}_{slug(q['name'])}"
     open(f'{OUT}/{base}.html','w').write(problem_html(q))
+    plain=re.sub(r'\n+','\n',re.sub(r'<[^>]+>','',re.sub(r'</(p|h2|h3|li|pre|ul)>','\n',q and problem_html(q))))
+    ttl=f"Advanced Coding Test - {n} | Actual Question" if q.get('actual') else f"Advanced Coding Test - {n}"
+    txt=f"TITLE:\n{ttl}\n\nTAGS:\n{q['tags']}\n\nPROBLEM:\n{html.unescape(plain)}\n"+''.join(f"\n===== TEST CASE {i} =====\nINPUT:\n{a}\nEXPECTED OUTPUT:\n{b}\n" for i,(a,b) in enumerate(tests_dedup(tests),1))
+    open(f'{OUT}/{base}.txt','w').write(txt)
     return dict(n=n,title=f"Advanced Coding Test - {n} | Actual Question" if q.get('actual') else f"Advanced Coding Test - {n}",tags=q['tags'],base=base,tests=tt,html=problem_html(q))
 def run_all():
     res=[build(q,i+1) for i,q in enumerate(Q)]

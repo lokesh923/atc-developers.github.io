@@ -1,38 +1,43 @@
 from build_coding import Q,run_all
-import itertools
-from collections import deque
-# ---- Sample Q1: Minimum swaps to make binary string alternating
-def ref(s):
-    n=len(s);best=None
-    for start in '01':
-        mism=sum(1 for i,c in enumerate(s) if c!=str((int(start)+i)%2))
-        if mism%2==0:
-            v=mism//2;best=v if best is None else min(best,v)
-    # swaps between any two positions: need equal count of 0s/1s to target
-    out=[]
-    for start in (0,1):
-        t=''.join(str((start+i)%2) for i in range(n))
-        if sorted(t)!=sorted(s):continue
-        out.append(sum(1 for a,b in zip(s,t) if a!=b)//2)
-    return min(out) if out else -1
-def brute(s):
-    n=len(s);goal={'01'*n,'10'*n};goal={''.join(str((st+i)%2) for i in range(n)) for st in (0,1)}
-    d={s:0};dq=deque([s])
-    while dq:
-        u=dq.popleft()
-        if u in goal:return d[u]
-        for i in range(n):
-            for j in range(i+1,n):
-                if u[i]!=u[j]:
-                    l=list(u);l[i],l[j]=l[j],l[i];v=''.join(l)
-                    if v not in d:d[v]=d[u]+1;dq.append(v)
-    return -1
-Q.append(dict(name='Alternating Binary String – Minimum Swaps',tags='Advanced Coding,Strings,Greedy,Counting,Algorithms,TCS Coding,Programming',
- statement=['You are given a binary string <b>S</b> of length N. In one move you may pick <b>any two positions</b> (not necessarily adjacent) and swap their characters.','Find the <b>minimum number of swaps</b> needed to make S <b>alternating</b>, meaning no two neighbouring characters are equal (for example 0101 or 10101). If it is impossible, print -1.'],
- input=['The first line contains an integer N, the length of the string.','The second line contains the binary string S.'],output='Print a single integer: the minimum number of swaps, or -1 if it cannot be done.',
- constraints=['1 ≤ N ≤ 100000','S contains only the characters 0 and 1'],
- samples=[('4\n1100','1','Swap the characters at positions 2 and 3 to get 1010, which is alternating. One swap is enough.'),('3\n111','-1','Three 1s can never form an alternating string of length 3, so the answer is -1.')],
- gen=lambda r,small:(lambda n:''.join(r.choice('01') for _ in range(n)))(r.randint(1,8) if small else r.randint(1000,100000)),
- parse=lambda a:a.split('\n')[1],fmt=lambda s:f"{len(s)}\n{s}",ref=ref,brute=brute,
- edge=['0','1','01','10','00','0011','1010','1'*5+'0'*5],actual=False))
+from decimal import Decimal
+from collections import defaultdict
+def ref(tx):
+    g=defaultdict(list)
+    for i,(s,r,a,t) in enumerate(tx):g[(s,r,Decimal(a))].append((t,i))
+    bad=set()
+    for v in g.values():
+        v.sort()
+        for (t1,i1),(t2,i2) in zip(v,v[1:]):
+            if t2-t1<=60:bad.add(i1);bad.add(i2)
+    return '\n'.join(' '.join(map(str,tx[i])) for i in sorted(bad)) or 'None'
+def brute(tx):
+    bad=[i for i in range(len(tx)) if any(j!=i and tx[i][:2]==tx[j][:2] and Decimal(tx[i][2])==Decimal(tx[j][2]) and abs(tx[i][3]-tx[j][3])<=60 for j in range(len(tx)))]
+    return '\n'.join(' '.join(map(str,tx[i])) for i in bad) or 'None'
+def parse(a):
+    L=a.strip().split('\n');n=int(L[0]);o=[]
+    for l in L[1:n+1]:
+        s,r,am,t=l.split();o.append((s,r,am,int(t)))
+    return o
+def gen(rnd,small):
+    n=rnd.randint(1,9) if small else rnd.randint(15000,20000)
+    names=['ANU','JON','RAM','SAM'] if small else [f'U{i}' for i in range(40)]
+    amts=['100.00','200.50','300.00'] if small else [f'{x}.{y:02d}' for x in range(1,6) for y in (0,50)]
+    span=150 if small else 3000000
+    return [(rnd.choice(names),rnd.choice(names),rnd.choice(amts),rnd.randint(0,span)) for _ in range(n)]
+fmt=lambda tx:str(len(tx))+'\n'+'\n'.join(' '.join(map(str,x)) for x in tx)
+Q.append(dict(name='Fraud Transaction Detection',
+ tags='Advanced Coding,Hashing,Sorting,Strings,Simulation,Banking,TCS Coding,Programming',actual=True,
+ statement=['You are given <b>N bank transactions</b>. Each transaction has four values: <b>Sender</b>, <b>Receiver</b>, <b>Amount</b> and <b>Timestamp</b> (in seconds).',
+  'A transaction is considered <b>fraud</b> if there is <b>another</b> transaction such that:',
+  '<ul><li>Sender, Receiver and Amount are the <b>same</b> in both, and</li><li>the <b>difference between their timestamps is ≤ 60 seconds</b>.</li></ul>',
+  'Find and print all such <b>fraud transactions</b>. Both transactions of a matching pair are fraud. Print them in the same order in which they were given in the input, each exactly as it appeared. If there is no fraud transaction, print <b>None</b>.'],
+ input=['The first line contains an integer N, the number of transactions.','Each of the next N lines contains: <b>Sender Receiver Amount Timestamp</b>, separated by single spaces.','Sender and Receiver are uppercase words, Amount has exactly two decimal places, Timestamp is an integer.'],
+ output='Print every fraud transaction on its own line, in input order, in the format <b>Sender Receiver Amount Timestamp</b>. If there are none, print <b>None</b>.',
+ constraints=['1 ≤ N ≤ 100000','1 ≤ length of Sender, Receiver ≤ 10 (uppercase letters or digits)','0.00 ≤ Amount ≤ 1000000.00 (exactly two decimal places)','0 ≤ Timestamp ≤ 1000000000','Transactions may not be sorted by timestamp. Two transactions can have the same timestamp.'],
+ samples=[('5\nANU JON 200.50 1000\nANU JON 200.50 1050\nRAM SAM 300.00 2000\nANU JON 200.50 2000\nRAM SAM 300.00 2050',
+  'ANU JON 200.50 1000\nANU JON 200.50 1050\nRAM SAM 300.00 2000\nRAM SAM 300.00 2050',
+  'Transactions 1 and 2 (ANU → JON, 200.50) are 50 seconds apart, so both are fraud. Transactions 3 and 5 (RAM → SAM, 300.00) are 50 seconds apart, so both are fraud. Transaction 4 matches the same sender, receiver and amount as 1 and 2, but its timestamp 2000 is 950 seconds away, so it is not fraud.'),
+  ('3\nANU JON 100.00 500\nANU JON 100.00 561\nANU JON 150.00 520','None','The first two are 61 seconds apart (more than 60), and the third has a different amount, so no transaction is fraud.')],
+ gen=gen,parse=parse,fmt=fmt,ref=ref,brute=brute,
+ edge=[[('A','B','1.00',5)],[('A','B','1.00',0),('A','B','1.00',60)],[('A','B','1.00',0),('A','B','1.00',61)],[('A','B','1.00',100),('A','B','1.00',100),('C','D','2.00',1)],[('A','B','1.00',50),('X','Y','5.00',9),('A','B','1.00',0),('A','B','1.00',110)],[('A','B','1.00',0),('B','A','1.00',10)]],nbig=4,nsmall=8))
 if __name__=='__main__':run_all()
