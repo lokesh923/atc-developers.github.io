@@ -1,0 +1,194 @@
+TITLE:
+Advanced Coding Test - 2 | Actual Question
+
+TAGS:
+Advanced Coding,Dynamic Programming,Coin Change,Unbounded Knapsack,Algorithms,TCS Coding,Programming
+
+PROBLEM:
+Gym Membership – Minimum Total Cost
+Problem Statement
+A gym offers the following membership plans:
+Duration (months)Cost (₹)35000670009120001215000
+Given an input number of months, print the total cost. You may buy any plan any number of times, and the plan durations must add up to exactly the given number of months. Print the minimum total cost.
+If the input cannot be formed using these plans, print "Error".
+Input Format
+A single integer M, the number of months.
+Output Format
+Print a single integer: the minimum total cost in ₹. If M cannot be formed using these plans, print Error.
+Constraints
+1 ≤ M ≤ 1000000
+Sample 1
+Input
+15
+Output
+19000
+Explanation: 15 = 6 + 6 + 3 costs 7000 + 7000 + 5000 = 19000. Other ways cost more: 12 + 3 = 20000, 9 + 6 = 19000 (tie), 3 × 5 = 25000.
+Sample 2
+Input
+12
+Output
+14000
+Explanation: Buying the 12-month plan costs 15000, but two 6-month plans (6 + 6) cost only 14000. The minimum is 14000.
+Sample 3
+Input
+7
+Output
+Error
+Explanation: Every plan is a multiple of 3 months, so 7 months can never be formed.
+
+
+===== TEST CASE 1 =====
+INPUT:
+15
+EXPECTED OUTPUT:
+19000
+
+===== TEST CASE 2 =====
+INPUT:
+12
+EXPECTED OUTPUT:
+14000
+
+===== TEST CASE 3 =====
+INPUT:
+7
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 4 =====
+INPUT:
+1
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 5 =====
+INPUT:
+2
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 6 =====
+INPUT:
+3
+EXPECTED OUTPUT:
+5000
+
+===== TEST CASE 7 =====
+INPUT:
+4
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 8 =====
+INPUT:
+6
+EXPECTED OUTPUT:
+7000
+
+===== TEST CASE 9 =====
+INPUT:
+9
+EXPECTED OUTPUT:
+12000
+
+===== TEST CASE 10 =====
+INPUT:
+18
+EXPECTED OUTPUT:
+21000
+
+===== TEST CASE 11 =====
+INPUT:
+21
+EXPECTED OUTPUT:
+26000
+
+===== TEST CASE 12 =====
+INPUT:
+27
+EXPECTED OUTPUT:
+33000
+
+===== TEST CASE 13 =====
+INPUT:
+1000000
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 14 =====
+INPUT:
+999999
+EXPECTED OUTPUT:
+1166667000
+
+===== TEST CASE 15 =====
+INPUT:
+999996
+EXPECTED OUTPUT:
+1166662000
+
+===== TEST CASE 16 =====
+INPUT:
+999993
+EXPECTED OUTPUT:
+1166660000
+
+===== TEST CASE 17 =====
+INPUT:
+907076
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 18 =====
+INPUT:
+916790
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 19 =====
+INPUT:
+991477
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 20 =====
+INPUT:
+10
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 21 =====
+INPUT:
+35
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 22 =====
+INPUT:
+42
+EXPECTED OUTPUT:
+49000
+
+===== TEST CASE 23 =====
+INPUT:
+40
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 24 =====
+INPUT:
+36
+EXPECTED OUTPUT:
+42000
+
+===== TEST CASE 25 =====
+INPUT:
+14
+EXPECTED OUTPUT:
+Error
+
+===== TEST CASE 26 =====
+INPUT:
+8
+EXPECTED OUTPUT:
+Error

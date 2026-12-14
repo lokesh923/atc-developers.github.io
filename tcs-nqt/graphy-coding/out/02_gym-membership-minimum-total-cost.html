@@ -1,0 +1,30 @@
+<h2>Gym Membership – Minimum Total Cost</h2>
+<h3>Problem Statement</h3>
+<p>A gym offers the following membership plans:</p>
+<p><table border="1" cellpadding="6" cellspacing="0"><tr><th>Duration (months)</th><th>Cost (₹)</th></tr><tr><td>3</td><td>5000</td></tr><tr><td>6</td><td>7000</td></tr><tr><td>9</td><td>12000</td></tr><tr><td>12</td><td>15000</td></tr></table></p>
+<p>Given an input <b>number of months</b>, print the <b>total cost</b>. You may buy any plan any number of times, and the plan durations must add up to <b>exactly</b> the given number of months. Print the <b>minimum</b> total cost.</p>
+<p>If the input <b>cannot be formed</b> using these plans, print <b>"Error"</b>.</p>
+<h3>Input Format</h3>
+<ul><li>A single integer M, the number of months.</li></ul>
+<h3>Output Format</h3>
+<p>Print a single integer: the minimum total cost in ₹. If M cannot be formed using these plans, print <b>Error</b>.</p>
+<h3>Constraints</h3>
+<ul><li>1 ≤ M ≤ 1000000</li></ul>
+<h3>Sample 1</h3>
+<p><b>Input</b></p>
+<pre>15</pre>
+<p><b>Output</b></p>
+<pre>19000</pre>
+<p><b>Explanation:</b> 15 = 6 + 6 + 3 costs 7000 + 7000 + 5000 = 19000. Other ways cost more: 12 + 3 = 20000, 9 + 6 = 19000 (tie), 3 × 5 = 25000.</p>
+<h3>Sample 2</h3>
+<p><b>Input</b></p>
+<pre>12</pre>
+<p><b>Output</b></p>
+<pre>14000</pre>
+<p><b>Explanation:</b> Buying the 12-month plan costs 15000, but two 6-month plans (6 + 6) cost only 14000. The minimum is 14000.</p>
+<h3>Sample 3</h3>
+<p><b>Input</b></p>
+<pre>7</pre>
+<p><b>Output</b></p>
+<pre>Error</pre>
+<p><b>Explanation:</b> Every plan is a multiple of 3 months, so 7 months can never be formed.</p>
