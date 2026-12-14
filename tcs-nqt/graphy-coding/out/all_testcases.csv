@@ -1,5 +1,5 @@
 Question,Test #,Input,Expected output
-Advanced Coding Test - 1 | Actual Question,1,"5
+Actual Coding Q1 (2026 Exam),1,"5
 ANU JON 200.50 1000
 ANU JON 200.50 1050
 RAM SAM 300.00 2000
@@ -8,35 +8,35 @@ RAM SAM 300.00 2050","ANU JON 200.50 1000
 ANU JON 200.50 1050
 RAM SAM 300.00 2000
 RAM SAM 300.00 2050"
-Advanced Coding Test - 1 | Actual Question,2,"3
+Actual Coding Q1 (2026 Exam),2,"3
 ANU JON 100.00 500
 ANU JON 100.00 561
 ANU JON 150.00 520",None
-Advanced Coding Test - 1 | Actual Question,3,"1
+Actual Coding Q1 (2026 Exam),3,"1
 A B 1.00 5",None
-Advanced Coding Test - 1 | Actual Question,4,"2
+Actual Coding Q1 (2026 Exam),4,"2
 A B 1.00 0
 A B 1.00 60","A B 1.00 0
 A B 1.00 60"
-Advanced Coding Test - 1 | Actual Question,5,"2
+Actual Coding Q1 (2026 Exam),5,"2
 A B 1.00 0
 A B 1.00 61",None
-Advanced Coding Test - 1 | Actual Question,6,"3
+Actual Coding Q1 (2026 Exam),6,"3
 A B 1.00 100
 A B 1.00 100
 C D 2.00 1","A B 1.00 100
 A B 1.00 100"
-Advanced Coding Test - 1 | Actual Question,7,"4
+Actual Coding Q1 (2026 Exam),7,"4
 A B 1.00 50
 X Y 5.00 9
 A B 1.00 0
 A B 1.00 110","A B 1.00 50
 A B 1.00 0
 A B 1.00 110"
-Advanced Coding Test - 1 | Actual Question,8,"2
+Actual Coding Q1 (2026 Exam),8,"2
 A B 1.00 0
 B A 1.00 10",None
-Advanced Coding Test - 1 | Actual Question,9,"2704
+Actual Coding Q1 (2026 Exam),9,"2704
 U5 U3 10.50 64376
 U0 U4 99.99 78640
 U5 U3 10.50 1568
@@ -2812,7 +2812,7 @@ U2 U5 10.50 55687
 U3 U3 10.00 38883
 U5 U1 10.50 77916
 U3 U5 10.50 69906"
-Advanced Coding Test - 1 | Actual Question,10,"2635
+Actual Coding Q1 (2026 Exam),10,"2635
 U3 U4 10.00 3181
 U2 U0 99.99 53197
 U1 U1 10.00 23727
@@ -5561,7 +5561,7 @@ U4 U4 10.00 52162
 U3 U1 99.99 87316
 U3 U1 99.99 24179
 U1 U4 10.50 42113"
-Advanced Coding Test - 1 | Actual Question,11,"2628
+Actual Coding Q1 (2026 Exam),11,"2628
 U3 U2 10.00 1140
 U4 U0 99.99 22879
 U2 U1 99.99 39463
@@ -8249,7 +8249,7 @@ U2 U2 10.50 10133
 U1 U5 10.00 60264
 U2 U4 10.50 12441
 U0 U5 10.50 6731"
-Advanced Coding Test - 1 | Actual Question,12,"2989
+Actual Coding Q1 (2026 Exam),12,"2989
 U3 U0 10.50 85359
 U2 U2 10.50 6711
 U5 U4 10.00 46748
@@ -11341,7 +11341,7 @@ U1 U5 99.99 80399
 U1 U3 10.00 1292
 U3 U4 10.00 1
 U5 U4 10.50 66691"
-Advanced Coding Test - 1 | Actual Question,13,"8
+Actual Coding Q1 (2026 Exam),13,"8
 JON RAM 200.50 111
 ANU ANU 200.50 103
 JON ANU 200.50 84
@@ -11350,16 +11350,16 @@ RAM ANU 300.00 82
 ANU RAM 100.00 36
 SAM SAM 200.50 32
 ANU SAM 200.50 47",None
-Advanced Coding Test - 1 | Actual Question,14,"2
+Actual Coding Q1 (2026 Exam),14,"2
 SAM SAM 300.00 47
 RAM ANU 300.00 75",None
-Advanced Coding Test - 1 | Actual Question,15,"5
+Actual Coding Q1 (2026 Exam),15,"5
 SAM JON 100.00 27
 SAM JON 300.00 127
 ANU JON 100.00 86
 RAM SAM 100.00 131
 SAM RAM 300.00 79",None
-Advanced Coding Test - 1 | Actual Question,16,"8
+Actual Coding Q1 (2026 Exam),16,"8
 SAM JON 100.00 5
 JON ANU 300.00 87
 ANU JON 100.00 137
@@ -11368,7 +11368,7 @@ RAM JON 100.00 62
 SAM JON 100.00 109
 ANU ANU 100.00 2
 ANU ANU 100.00 100",None
-Advanced Coding Test - 1 | Actual Question,17,"7
+Actual Coding Q1 (2026 Exam),17,"7
 ANU SAM 200.50 77
 JON SAM 300.00 133
 ANU RAM 200.50 64
@@ -11377,7 +11377,7 @@ ANU SAM 200.50 85
 ANU JON 100.00 24
 JON ANU 200.50 79","ANU SAM 200.50 77
 ANU SAM 200.50 85"
-Advanced Coding Test - 1 | Actual Question,18,"7
+Actual Coding Q1 (2026 Exam),18,"7
 SAM SAM 100.00 150
 SAM ANU 200.50 114
 SAM SAM 100.00 33
@@ -11385,7 +11385,7 @@ JON JON 300.00 50
 RAM SAM 300.00 119
 JON JON 100.00 105
 ANU RAM 200.50 13",None
-Advanced Coding Test - 1 | Actual Question,19,"8
+Actual Coding Q1 (2026 Exam),19,"8
 SAM SAM 200.50 34
 JON SAM 300.00 8
 ANU RAM 200.50 135
@@ -11395,7 +11395,7 @@ JON JON 100.00 34
 JON JON 100.00 91
 JON ANU 300.00 74","JON JON 100.00 34
 JON JON 100.00 91"
-Advanced Coding Test - 1 | Actual Question,20,"6
+Actual Coding Q1 (2026 Exam),20,"6
 SAM SAM 100.00 77
 SAM SAM 200.50 111
 RAM SAM 300.00 86
@@ -11403,29 +11403,29 @@ JON ANU 200.50 38
 ANU JON 300.00 117
 SAM SAM 200.50 146","SAM SAM 200.50 111
 SAM SAM 200.50 146"
-Advanced Coding Test - 2 | Actual Question,1,15,19000
-Advanced Coding Test - 2 | Actual Question,2,12,14000
-Advanced Coding Test - 2 | Actual Question,3,7,Error
-Advanced Coding Test - 2 | Actual Question,4,1,Error
-Advanced Coding Test - 2 | Actual Question,5,2,Error
-Advanced Coding Test - 2 | Actual Question,6,3,5000
-Advanced Coding Test - 2 | Actual Question,7,4,Error
-Advanced Coding Test - 2 | Actual Question,8,6,7000
-Advanced Coding Test - 2 | Actual Question,9,9,12000
-Advanced Coding Test - 2 | Actual Question,10,18,21000
-Advanced Coding Test - 2 | Actual Question,11,21,26000
-Advanced Coding Test - 2 | Actual Question,12,27,33000
-Advanced Coding Test - 2 | Actual Question,13,1000000,Error
-Advanced Coding Test - 2 | Actual Question,14,999999,1166667000
-Advanced Coding Test - 2 | Actual Question,15,999996,1166662000
-Advanced Coding Test - 2 | Actual Question,16,999993,1166660000
-Advanced Coding Test - 2 | Actual Question,17,907076,Error
-Advanced Coding Test - 2 | Actual Question,18,916790,Error
-Advanced Coding Test - 2 | Actual Question,19,991477,Error
-Advanced Coding Test - 2 | Actual Question,20,10,Error
-Advanced Coding Test - 2 | Actual Question,21,35,Error
-Advanced Coding Test - 2 | Actual Question,22,42,49000
-Advanced Coding Test - 2 | Actual Question,23,40,Error
-Advanced Coding Test - 2 | Actual Question,24,36,42000
-Advanced Coding Test - 2 | Actual Question,25,14,Error
-Advanced Coding Test - 2 | Actual Question,26,8,Error
+Actual Coding Q2 (2026 Exam),1,15,19000
+Actual Coding Q2 (2026 Exam),2,12,14000
+Actual Coding Q2 (2026 Exam),3,7,Error
+Actual Coding Q2 (2026 Exam),4,1,Error
+Actual Coding Q2 (2026 Exam),5,2,Error
+Actual Coding Q2 (2026 Exam),6,3,5000
+Actual Coding Q2 (2026 Exam),7,4,Error
+Actual Coding Q2 (2026 Exam),8,6,7000
+Actual Coding Q2 (2026 Exam),9,9,12000
+Actual Coding Q2 (2026 Exam),10,18,21000
+Actual Coding Q2 (2026 Exam),11,21,26000
+Actual Coding Q2 (2026 Exam),12,27,33000
+Actual Coding Q2 (2026 Exam),13,1000000,Error
+Actual Coding Q2 (2026 Exam),14,999999,1166667000
+Actual Coding Q2 (2026 Exam),15,999996,1166662000
+Actual Coding Q2 (2026 Exam),16,999993,1166660000
+Actual Coding Q2 (2026 Exam),17,907076,Error
+Actual Coding Q2 (2026 Exam),18,916790,Error
+Actual Coding Q2 (2026 Exam),19,991477,Error
+Actual Coding Q2 (2026 Exam),20,10,Error
+Actual Coding Q2 (2026 Exam),21,35,Error
+Actual Coding Q2 (2026 Exam),22,42,49000
+Actual Coding Q2 (2026 Exam),23,40,Error
+Actual Coding Q2 (2026 Exam),24,36,42000
+Actual Coding Q2 (2026 Exam),25,14,Error
+Actual Coding Q2 (2026 Exam),26,8,Error

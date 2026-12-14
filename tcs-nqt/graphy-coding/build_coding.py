@@ -32,10 +32,10 @@ def build(q,n):
     base=f"{n:02d}_{slug(q['name'])}"
     open(f'{OUT}/{base}.html','w').write(problem_html(q))
     plain=re.sub(r'\n+','\n',re.sub(r'<[^>]+>','',re.sub(r'</(p|h2|h3|li|pre|ul)>','\n',q and problem_html(q))))
-    ttl=f"Advanced Coding Test - {n} | Actual Question" if q.get('actual') else f"Advanced Coding Test - {n}"
-    txt=f"TITLE:\n{ttl}\n\nTAGS:\n{q['tags']}\n\nPROBLEM:\n{html.unescape(plain)}\n"+''.join(f"\n===== TEST CASE {i} =====\nINPUT:\n{a}\nEXPECTED OUTPUT:\n{b}\n" for i,(a,b) in enumerate(tests_dedup(tests),1))
+    ttl=f"Actual Coding Q{n} (2026 Exam)"
+    txt=f"TITLE:\n{ttl}\n\nTAGS:\n{q['tags']}\n\nPROBLEM:\n{html.unescape(plain)}\n"+''.join(f"\n===== TEST CASE # {i} =====\nInput:\n{a}\nOutput:\n{b}\n" for i,(a,b) in enumerate(tests_dedup(tests),1))
     open(f'{OUT}/{base}.txt','w').write(txt)
-    return dict(n=n,title=f"Advanced Coding Test - {n} | Actual Question" if q.get('actual') else f"Advanced Coding Test - {n}",tags=q['tags'],base=base,tests=tt,html=problem_html(q))
+    return dict(n=n,title=f"Actual Coding Q{n} (2026 Exam)",tags=q['tags'],base=base,tests=tt,html=problem_html(q))
 def run_all():
     res=[build(q,i+1) for i,q in enumerate(Q)]
     with open(f'{OUT}/all_questions.csv','w',newline='') as f:

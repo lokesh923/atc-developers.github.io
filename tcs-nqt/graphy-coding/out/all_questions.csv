@@ -1,5 +1,5 @@
 Title,Tags,Problem (HTML),Test cases (count)
-Advanced Coding Test - 1 | Actual Question,"Advanced Coding,Hashing,Sorting,Strings,Simulation,Banking,TCS Coding,Programming","<h2>Fraud Transaction Detection</h2>
+Actual Coding Q1 (2026 Exam),"Advanced Coding,Hashing,Sorting,Strings,Simulation,Banking,TCS Coding,Programming","<h2>Fraud Transaction Detection</h2>
 <h3>Problem Statement</h3>
 <p>You are given <b>N bank transactions</b>. Each transaction has four values: <b>Sender</b>, <b>Receiver</b>, <b>Amount</b> and <b>Timestamp</b> (in seconds).</p>
 <p>A transaction is considered <b>fraud</b> if there is <b>another</b> transaction such that:</p>
@@ -35,7 +35,7 @@ ANU JON 150.00 520</pre>
 <pre>None</pre>
 <p><b>Explanation:</b> The first two are 61 seconds apart (more than 60), and the third has a different amount, so no transaction is fraud.</p>
 ",20
-Advanced Coding Test - 2 | Actual Question,"Advanced Coding,Dynamic Programming,Coin Change,Unbounded Knapsack,Algorithms,TCS Coding,Programming","<h2>Gym Membership – Minimum Total Cost</h2>
+Actual Coding Q2 (2026 Exam),"Advanced Coding,Dynamic Programming,Coin Change,Unbounded Knapsack,Algorithms,TCS Coding,Programming","<h2>Gym Membership – Minimum Total Cost</h2>
 <h3>Problem Statement</h3>
 <p>A gym offers the following membership plans:</p>
 <p><table border=""1"" cellpadding=""6"" cellspacing=""0""><tr><th>Duration (months)</th><th>Cost (₹)</th></tr><tr><td>3</td><td>5000</td></tr><tr><td>6</td><td>7000</td></tr><tr><td>9</td><td>12000</td></tr><tr><td>12</td><td>15000</td></tr></table></p>

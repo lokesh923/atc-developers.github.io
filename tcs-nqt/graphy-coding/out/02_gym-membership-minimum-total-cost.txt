@@ -1,5 +1,5 @@
 TITLE:
-Advanced Coding Test - 2 | Actual Question
+Actual Coding Q2 (2026 Exam)
 
 TAGS:
 Advanced Coding,Dynamic Programming,Coin Change,Unbounded Knapsack,Algorithms,TCS Coding,Programming
@@ -37,158 +37,158 @@ Error
 Explanation: Every plan is a multiple of 3 months, so 7 months can never be formed.
 
 
-===== TEST CASE 1 =====
-INPUT:
+===== TEST CASE # 1 =====
+Input:
 15
-EXPECTED OUTPUT:
+Output:
 19000
 
-===== TEST CASE 2 =====
-INPUT:
+===== TEST CASE # 2 =====
+Input:
 12
-EXPECTED OUTPUT:
+Output:
 14000
 
-===== TEST CASE 3 =====
-INPUT:
+===== TEST CASE # 3 =====
+Input:
 7
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 4 =====
-INPUT:
+===== TEST CASE # 4 =====
+Input:
 1
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 5 =====
-INPUT:
+===== TEST CASE # 5 =====
+Input:
 2
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 6 =====
-INPUT:
+===== TEST CASE # 6 =====
+Input:
 3
-EXPECTED OUTPUT:
+Output:
 5000
 
-===== TEST CASE 7 =====
-INPUT:
+===== TEST CASE # 7 =====
+Input:
 4
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 8 =====
-INPUT:
+===== TEST CASE # 8 =====
+Input:
 6
-EXPECTED OUTPUT:
+Output:
 7000
 
-===== TEST CASE 9 =====
-INPUT:
+===== TEST CASE # 9 =====
+Input:
 9
-EXPECTED OUTPUT:
+Output:
 12000
 
-===== TEST CASE 10 =====
-INPUT:
+===== TEST CASE # 10 =====
+Input:
 18
-EXPECTED OUTPUT:
+Output:
 21000
 
-===== TEST CASE 11 =====
-INPUT:
+===== TEST CASE # 11 =====
+Input:
 21
-EXPECTED OUTPUT:
+Output:
 26000
 
-===== TEST CASE 12 =====
-INPUT:
+===== TEST CASE # 12 =====
+Input:
 27
-EXPECTED OUTPUT:
+Output:
 33000
 
-===== TEST CASE 13 =====
-INPUT:
+===== TEST CASE # 13 =====
+Input:
 1000000
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 14 =====
-INPUT:
+===== TEST CASE # 14 =====
+Input:
 999999
-EXPECTED OUTPUT:
+Output:
 1166667000
 
-===== TEST CASE 15 =====
-INPUT:
+===== TEST CASE # 15 =====
+Input:
 999996
-EXPECTED OUTPUT:
+Output:
 1166662000
 
-===== TEST CASE 16 =====
-INPUT:
+===== TEST CASE # 16 =====
+Input:
 999993
-EXPECTED OUTPUT:
+Output:
 1166660000
 
-===== TEST CASE 17 =====
-INPUT:
+===== TEST CASE # 17 =====
+Input:
 907076
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 18 =====
-INPUT:
+===== TEST CASE # 18 =====
+Input:
 916790
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 19 =====
-INPUT:
+===== TEST CASE # 19 =====
+Input:
 991477
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 20 =====
-INPUT:
+===== TEST CASE # 20 =====
+Input:
 10
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 21 =====
-INPUT:
+===== TEST CASE # 21 =====
+Input:
 35
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 22 =====
-INPUT:
+===== TEST CASE # 22 =====
+Input:
 42
-EXPECTED OUTPUT:
+Output:
 49000
 
-===== TEST CASE 23 =====
-INPUT:
+===== TEST CASE # 23 =====
+Input:
 40
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 24 =====
-INPUT:
+===== TEST CASE # 24 =====
+Input:
 36
-EXPECTED OUTPUT:
+Output:
 42000
 
-===== TEST CASE 25 =====
-INPUT:
+===== TEST CASE # 25 =====
+Input:
 14
-EXPECTED OUTPUT:
+Output:
 Error
 
-===== TEST CASE 26 =====
-INPUT:
+===== TEST CASE # 26 =====
+Input:
 8
-EXPECTED OUTPUT:
+Output:
 Error
