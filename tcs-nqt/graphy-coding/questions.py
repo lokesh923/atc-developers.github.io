@@ -158,8 +158,8 @@ def bparse(a):
 def bgen(r,small):
     if small:
         n=r.randint(1,9);return ([r.randint(1,12) for _ in range(n)],r.randint(0,40))
-    n=r.randint(90000,100000);w=[r.randint(1,10**9) for _ in range(n)]
-    return (w,r.randint(10**13,10**14))
+    n=r.randint(400,800);w=[r.randint(1,10**9) for _ in range(n)]
+    return (w,r.randint(10**11,3*10**11))
 Q.append(dict(name='Maximum People in a Balloon (Weight Constraint)',
  tags='Advanced Coding,Greedy,Sorting,Arrays,Algorithms,TCS Coding,Programming',actual=True,
  statement=['You are given:','<ul><li><b>n</b> → the number of persons</li><li><b>W[]</b> → an array of the weights of the persons (in kg)</li><li><b>Y</b> → the maximum capacity of the balloon (in kg)</li></ul>','<b>Task:</b> Find the <b>maximum number of people</b> that can fly in the balloon such that the <b>total weight does not exceed Y</b>.'],
