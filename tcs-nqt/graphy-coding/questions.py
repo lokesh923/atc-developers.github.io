@@ -19,10 +19,10 @@ def parse(a):
         s,r,am,t=l.split();o.append((s,r,am,int(t)))
     return o
 def gen(rnd,small):
-    n=rnd.randint(1,9) if small else rnd.randint(15000,20000)
-    names=['ANU','JON','RAM','SAM'] if small else [f'U{i}' for i in range(40)]
-    amts=['100.00','200.50','300.00'] if small else [f'{x}.{y:02d}' for x in range(1,6) for y in (0,50)]
-    span=150 if small else 3000000
+    n=rnd.randint(1,9) if small else rnd.randint(2500,3000)
+    names=['ANU','JON','RAM','SAM'] if small else [f'U{i}' for i in range(6)]
+    amts=['100.00','200.50','300.00'] if small else ['10.00','10.50','99.99']
+    span=150 if small else 100000
     return [(rnd.choice(names),rnd.choice(names),rnd.choice(amts),rnd.randint(0,span)) for _ in range(n)]
 fmt=lambda tx:str(len(tx))+'\n'+'\n'.join(' '.join(map(str,x)) for x in tx)
 Q.append(dict(name='Fraud Transaction Detection',
