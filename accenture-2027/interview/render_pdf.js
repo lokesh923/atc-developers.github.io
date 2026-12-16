@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
     margin: { top: '14mm', bottom: '15mm', left: '0mm', right: '0mm' },
     headerTemplate: '<div></div>',
     footerTemplate: `<div style="width:100%;font-family:Arial,sans-serif;font-size:7.5px;color:#7a7e98;padding:0 15mm;display:flex;justify-content:space-between;">
-      <span>Accenture ASE &amp; Advanced ASE · Technical + HR Interview · Zero to Hero Guide</span>
+      <span>${process.argv[4] || 'Accenture ASE &amp; Advanced ASE · Technical + HR Interview · Zero to Hero Guide'}</span>
       <span>Page <span class="pageNumber"></span></span></div>`,
   });
   await b.close();
