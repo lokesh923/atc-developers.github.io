@@ -1617,7 +1617,9 @@ function renderWrite(it) {
     const left = Math.max(0, Math.ceil((until - now()) / 1000));
     const el = $('#wtime'); if (!el) return clearInterval(iv);
     el.textContent = fmtT(left); el.classList.toggle('low', left <= 15);
-    if (left <= 0) { clearInterval(iv); if (!ta.readOnly) { ta.readOnly = true; $('#whint').textContent = "Time's up. Your answer is locked and kept" + (practice ? ' — check it to see your score.' : ' — continue to the next question.'); $('#nextBtn').disabled = false; } }
+    if (left <= 0) { clearInterval(iv); if (!ta.readOnly) { ta.readOnly = true; $('#nextBtn').disabled = false;
+      if (practice) { $('#whint').innerHTML = "Time's up — in the real test your answer would be submitted now. <button class=\"btn ghost\" id=\"keepW\" style=\"padding:4px 12px;font-size:13px;margin-left:6px\">Keep writing (practice)</button>"; $('#keepW').onclick = () => { ta.readOnly = false; ta.focus(); $('#whint').textContent = 'Practice mode: take the time you need, then check your answer.'; $('#nextBtn').disabled = words(ta.value) < 1; }; }
+      else $('#whint').textContent = "Time's up. Your answer is locked and kept — continue to the next question."; } }
   }, 250);
   T.timers.push(iv);
   ta.focus();
