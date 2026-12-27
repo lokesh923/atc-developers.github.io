@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Communication Assessment Mock</title>
-<meta name="description" content="Capgemini-style communication assessment mock test: 29 questions in 60 minutes across situational response, reading, grammar, listening, speaking and timed writing.">
+<meta name="description" content="Capgemini-style communication assessment mock test: 28 questions in 60 minutes across situational response, reading, listening, speaking, email writing and grammar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -174,11 +174,11 @@ pre.model { white-space: pre-wrap; background: var(--soft); border: 1px solid va
     <div class="hero">
       <button class="th" id="themeBtn" title="Toggle theme">◐</button>
       <h1>Capgemini Communication Assessment Mock Test</h1>
-      <p>This 60-minute standardized evaluation tests spoken, listening, reading and corporate writing competencies through 29 questions mapped to 6 workplace dimensions, in the same order as the exam: Part A multiple choice, then speaking and timed writing.</p>
+      <p>This 60-minute standardized evaluation tests spoken, listening, reading and corporate writing competencies through 28 questions mapped to 6 workplace dimensions, following the pattern students reported from the latest test.</p>
     </div>
     <div class="inner">
       <div class="tiles">
-        <div class="tile"><span>Total questions</span><b>29 Items</b></div>
+        <div class="tile"><span>Total questions</span><b>28 Items</b></div>
         <div class="tile"><span>Duration</span><b>60 Mins</b></div>
         <div class="tile"><span>Attempt rule</span><b class="or">1 Non-stop</b></div>
         <div class="tile"><span>Target threshold</span><b class="bl">CEFR B2 / 75%</b></div>
@@ -186,12 +186,12 @@ pre.model { white-space: pre-wrap; background: var(--soft); border: 1px solid va
 
       <h3 class="h">☰ Section Matrix &amp; Rules</h3>
       <div class="matrix">
-        <div class="sec"><span class="num n1">1</span><div><b>Situational / Professional Communication (6 Qs)</b><small>Client emails, team chats, calls and public statements. All four options sound polite; pick the one that is accurate, honest and right for the audience.</small></div></div>
-        <div class="sec"><span class="num n2">2</span><div><b>Reading Comprehension (6 Qs)</b><small>One passage with questions on the main idea, author's purpose, details, inference and vocabulary in context.</small></div></div>
-        <div class="sec"><span class="num n3">3</span><div><b>Grammar &amp; Sentence Improvement (8 Qs)</b><small>Choose the best replacement for the underlined part (5 options, A = no change): agreement, parallelism, modifiers, tense, confusable words.</small></div></div>
-        <div class="sec"><span class="num n4">4</span><div><b>Listening Comprehension (4 Qs)</b><small>Audio clips simulating project stand-ups and client calls (2 play limit per question).</small></div></div>
-        <div class="sec"><span class="num n5">5</span><div><b>Spoken Communication Simulation (2 Qs)</b><small>Extempore speaking into your mic. <em>Minimum 100 spoken words required</em> for scoring fluency &amp; clarity.</small></div></div>
-        <div class="sec"><span class="num n6">6</span><div><b>Written &amp; Timed Communication (3 Tasks)</b><small>A business/economics concept (2:00), an email or customer reply (3:00) and an interview question (2:00), each with its own countdown.</small></div></div>
+        <div class="sec"><span class="num n1">1</span><div><b>Situational Awareness &amp; Response (6 Qs)</b><small>Workplace chats and emails: choose the reply that is honest, specific and right for the reader.</small></div></div>
+        <div class="sec"><span class="num n2">2</span><div><b>Workplace Reading Comprehension (4 Qs)</b><small>One long passage with four questions: main idea, detail, inference and vocabulary.</small></div></div>
+        <div class="sec"><span class="num n3">3</span><div><b>Workplace Listening Comprehension (4 Qs)</b><small>One audio clip (a stand-up, client call or voicemail) with four questions.</small></div></div>
+        <div class="sec"><span class="num n4">4</span><div><b>Spoken Communication Simulation (2 Qs)</b><small>Speak once into your mic after 30 s (first) or 60 s (second) of thinking time. No re-recording.</small></div></div>
+        <div class="sec"><span class="num n5">5</span><div><b>Business Communication Writing (2 emails)</b><small>Email 1: max 60 words, usually informal. Email 2: formal, max 180 words, often about customers or sales.</small></div></div>
+        <div class="sec"><span class="num n6">6</span><div><b>Grammar &amp; Sentence Correction (10 Qs)</b><small>Agreement, tense, prepositions, redundant words and underlined-part replacements.</small></div></div>
       </div>
       <div class="ready">
         <h4>🎧 System &amp; Hardware Readiness Check</h4>
@@ -206,17 +206,17 @@ pre.model { white-space: pre-wrap; background: var(--soft); border: 1px solid va
         <div class="box">
           <h4>Choose how to practise</h4>
           <div class="modes">
-            <button class="mode on" data-m="full"><b>Full Mock Test · 29 questions · 60:00</b><small>One continuous, non-stop attempt. No going back, and no answers until the final report.</small></button>
+            <button class="mode on" data-m="full"><b>Full Mock Test · 28 questions · 60:00</b><small>One continuous, non-stop attempt. No going back, and no answers until the final report.</small></button>
             <button class="mode" data-m="practice"><b>Section Practice · untimed</b><small>Practise one section at a time. See the answer and solution immediately after each question.</small></button>
           </div>
           <label class="field hide" id="secPick">Section
             <select id="secSel">
-              <option value="situational">1 · Situational / Professional Communication</option>
-              <option value="reading">2 · Reading Comprehension</option>
-              <option value="grammar">3 · Grammar &amp; Sentence Improvement</option>
-              <option value="listening">4 · Listening Comprehension</option>
-              <option value="spoken">5 · Spoken Communication Simulation</option>
-              <option value="writing">6 · Written &amp; Timed Communication</option>
+              <option value="situational">1 · Situational Awareness &amp; Response</option>
+              <option value="reading">2 · Workplace Reading Comprehension</option>
+              <option value="listening">3 · Workplace Listening Comprehension</option>
+              <option value="spoken">4 · Spoken Communication Simulation</option>
+              <option value="writing">5 · Business Communication Writing</option>
+              <option value="grammar">6 · Grammar &amp; Sentence Correction</option>
             </select></label>
           <label class="field">Your name (shown on the report)<input id="cand" maxlength="40" placeholder="Candidate"></label>
           <label class="field">Speech recognition accent<select id="accent"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></label>
@@ -225,10 +225,10 @@ pre.model { white-space: pre-wrap; background: var(--soft); border: 1px solid va
           <h4>Rules</h4>
           <ul class="rules">
             <li>The timer starts with question 1 and does not pause, even between sections.</li>
-            <li>Questions appear one at a time; after you move on you cannot return.</li>
+            <li>Questions appear one at a time and this mock moves forward only. (In the real test you can revisit any question except the spoken ones, and questions may come in a jumbled order.)</li>
             <li>Listening clips can be played at most <b>2 times</b> per question.</li>
-            <li>Speaking: 30 s preparation, up to 2 min speaking, at least 100 words.</li>
-            <li>Writing: each task has its own timer (2 or 3 minutes). At 00:00 the box locks and your text is kept.</li>
+            <li>Speaking: 30 s thinking time for the first question and 60 s for the second, then one take of up to 2 minutes.</li>
+            <li>Emails: max 60 words and max 180 words. Write in your own words; the real test checks for plagiarism and AI-written text.</li>
             <li>At 00:00 the test is submitted automatically.</li>
           </ul>
           <div class="cta"><button class="btn" id="startBtn">Start Assessment →</button><span class="note" id="histNote"></span></div>
@@ -253,7 +253,7 @@ pre.model { white-space: pre-wrap; background: var(--soft); border: 1px solid va
 /* ===================== QUESTION BANKS ===================== */
 /* Grammar & Sentence Correction: [stem, [A..E], answerIndex, explanation]. When E is "No correction required", the stem is a sentence to correct. */
 const NC = "No correction required";
-/* Grammar: [stem, [A..E], answerIndex, explanation]. Stems with [[...]] are exam-style: choose the best replacement for the underlined part (option A keeps the original). */
+/* Grammar: [stem, [A..E], answerIndex, explanation]. Stems with [[...]] ask for the best replacement of the underlined part (option A keeps the original). */
 const GRAMMAR = [
   [
     "You need not come unless you want to.",
@@ -883,7 +883,8 @@ const LISTENING = [
   ], qs: [
     { q: "What is blocking Rahul?", o: ["Review comments on his pull request.", "Missing sandbox credentials from the bank.", "The latest currency format change.", "Preparing the slides for the client's demo."], a: 1, e: "Rahul says he is blocked on the sandbox credentials from the bank." },
     { q: "Why does Mark need more time?", o: ["He was on leave for two days this week.", "The client changed the currency format again.", "His pull request needs a second review.", "He is still waiting for the bank credentials."], a: 1, e: "Mark: “The client changed the currency format again, so I need one more day.”" },
-    { q: "What decision does Anita announce?", o: ["The demo moves from Wednesday to Friday.", "Rahul will present the demo instead of Mark.", "The refund API is moved to the next sprint.", "Mark will pair with Rahul to finish faster."], a: 0, e: "“So the demo moves from Wednesday to Friday. I'll inform the client today.”" }
+    { q: "What decision does Anita announce?", o: ["The demo moves from Wednesday to Friday.", "Rahul will present the demo instead of Mark.", "The refund API is moved to the next sprint.", "Mark will pair with Rahul to finish faster."], a: 0, e: "“So the demo moves from Wednesday to Friday. I'll inform the client today.”" },
+    { q: "When does Mark expect to finish the settlement report?", o: ["By Wednesday, before the demo.", "By Thursday.", "By Friday, after the demo.", "Later today."], a: 1, e: "Mark: “I should be done by Thursday.”" }
   ] },
   { t: "Client call · Delayed data migration", sp: { Sarah: "f", Vikram: "m" }, lines: [
     ["Sarah", "Vikram, we were expecting the customer data migration to finish last Friday. What happened?"],
@@ -894,14 +895,16 @@ const LISTENING = [
   ], qs: [
     { q: "Why was the migration paused?", o: ["The new server ran out of storage during the transfer.", "About two percent of records had duplicate customer IDs.", "The client asked to stop it until the campaign was confirmed.", "Customer addresses were in the wrong format for the new system."], a: 1, e: "Vikram explains that about 2% of records had duplicate customer IDs." },
     { q: "When will the client receive the data?", o: ["By last Friday, as first planned.", "By Wednesday, when the clean-up ends.", "By Monday the eighteenth.", "By the twentieth, the campaign day."], a: 2, e: "“You'll have the data by Monday the eighteenth, two days before your campaign.”" },
-    { q: "What does Sarah request at the end?", o: ["A discount on this month's invoice for the delay.", "A written summary today, then an update every evening.", "A call with the project manager every morning.", "A detailed root-cause report before migrating."], a: 1, e: "She asks for a written summary today and a short update every evening until done." }
+    { q: "What does Sarah request at the end?", o: ["A discount on this month's invoice for the delay.", "A written summary today, then an update every evening.", "A call with the project manager every morning.", "A detailed root-cause report before migrating."], a: 1, e: "She asks for a written summary today and a short update every evening until done." },
+    { q: "When does Sarah's marketing campaign start?", o: ["On Monday the eighteenth.", "On the twentieth.", "Last Friday.", "Over the weekend."], a: 1, e: "Sarah: “Our marketing campaign starts on the twentieth.”" }
   ] },
   { t: "Voicemail · Office relocation", sp: { Neha: "f" }, lines: [
     ["Neha", "Hi team, this is Neha from Facilities. A quick reminder about the office move this weekend. Please pack your desk items in the labelled boxes by Friday at four p.m. Laptops should go home with you, not into the boxes. The new office on the fifth floor opens on Monday at nine a.m. Your access cards will work automatically, but visitor passes must be requested at least one day in advance through the portal. If you have any accessibility needs, email me before Thursday so we can arrange your desk."]
   ], qs: [
     { q: "What should employees do with their laptops?", o: ["Pack them in the labelled boxes.", "Leave them locked on their desks.", "Take them home with them.", "Hand them to Facilities on Friday."], a: 2, e: "“Laptops should go home with you, not into the boxes.”" },
     { q: "How early must visitor passes be requested?", o: ["At least one day in advance.", "By Friday at four p.m.", "On the morning of the visit.", "No request is needed any more."], a: 0, e: "Visitor passes must be requested at least one day in advance through the portal." },
-    { q: "By when should accessibility needs be emailed?", o: ["Before Thursday.", "By Friday at four.", "On Monday.", "Before the end of the month."], a: 0, e: "“Email me before Thursday so we can arrange your desk.”" }
+    { q: "By when should accessibility needs be emailed?", o: ["Before Thursday.", "By Friday at four.", "On Monday.", "Before the end of the month."], a: 0, e: "“Email me before Thursday so we can arrange your desk.”" },
+    { q: "When does the new office open?", o: ["On Friday at four p.m.", "On Monday at nine a.m.", "This weekend.", "On Thursday morning."], a: 1, e: "“The new office on the fifth floor opens on Monday at nine a.m.”" }
   ] },
   { t: "Project kick-off · Roles and timeline", sp: { James: "m2", Priya: "f" }, lines: [
     ["James", "Welcome to the kick-off for the insurance claims portal. The goal is to reduce claim processing time from ten days to three."],
@@ -911,7 +914,8 @@ const LISTENING = [
   ], qs: [
     { q: "What is the main goal of the project?", o: ["To cut claim processing from ten days to three.", "To launch health claims before motor claims.", "To move claims processing to a new regulator portal.", "To reduce the number of documents customers submit."], a: 0, e: "“The goal is to reduce claim processing time from ten days to three.”" },
     { q: "Why are health claims in phase two?", o: ["They bring in less revenue than motor claims do.", "They await the regulator's approval of new document rules.", "The development team needs training on health products first.", "The client wants motor claims tested in production first."], a: 1, e: "Health claims come after the regulator approves the new document rules." },
-    { q: "How should requirement changes be sent?", o: ["Directly to the developer who owns the feature.", "Through Priya, the single point of contact.", "Only during the fortnightly demo sessions.", "By email to James, copying the whole team."], a: 1, e: "Priya is the single point of contact; changes should not go directly to developers." }
+    { q: "How should requirement changes be sent?", o: ["Directly to the developer who owns the feature.", "Through Priya, the single point of contact.", "Only during the fortnightly demo sessions.", "By email to James, copying the whole team."], a: 1, e: "Priya is the single point of contact; changes should not go directly to developers." },
+    { q: "How often will demos take place?", o: ["Every week.", "Every two weeks.", "Once a month.", "Only before user acceptance testing."], a: 1, e: "Priya: “We'll have a demo every two weeks.”" }
   ] },
   { t: "HR call · Performance review cycle", sp: { Meera: "f", Arjun: "m" }, lines: [
     ["Arjun", "Hi Meera, I had a question about the review cycle. When is the self-assessment due?"],
@@ -923,7 +927,8 @@ const LISTENING = [
   ], qs: [
     { q: "When does the self-assessment window close?", o: ["On the first of the month.", "On the fifteenth.", "Two weeks after the fifteenth.", "On the last day of the month."], a: 1, e: "It “opens on the first and closes on the fifteenth”." },
     { q: "What does Meera say about client feedback?", o: ["It cannot be attached to the self-assessment.", "Chat screenshots are accepted if they are clear.", "It should come from an official email.", "Only managers are allowed to attach it."], a: 2, e: "It should come from an official email, not a chat screenshot." },
-    { q: "What happens if Arjun misses the deadline?", o: ["He cannot be reviewed until the next cycle begins.", "The form locks; his manager must request a reopening.", "HR completes the form for him instead.", "The form stays open, but his rating is reduced."], a: 1, e: "“The form locks automatically, so you'd need your manager to request a reopening.”" }
+    { q: "What happens if Arjun misses the deadline?", o: ["He cannot be reviewed until the next cycle begins.", "The form locks; his manager must request a reopening.", "HR completes the form for him instead.", "The form stays open, but his rating is reduced."], a: 1, e: "“The form locks automatically, so you'd need your manager to request a reopening.”" },
+    { q: "How long does the manager have to add comments after the window closes?", o: ["One week.", "Two weeks.", "Until the last day of the month.", "Fifteen days from the first."], a: 1, e: "“After that, your manager has two weeks to add comments.”" }
   ] },
   { t: "Support escalation call", sp: { Linda: "f", Karthik: "m" }, lines: [
     ["Linda", "Karthik, our warehouse scanners have been failing to sync since this morning. This is critical for us."],
@@ -934,7 +939,8 @@ const LISTENING = [
   ], qs: [
     { q: "How did Karthik classify the issue?", o: ["As a low-priority service request.", "As a priority-one incident.", "As a hardware fault with the scanners.", "As a user training issue."], a: 1, e: "He raised it as a priority-one incident." },
     { q: "Why does Karthik suspect the local network gateway?", o: ["Because only the Pune warehouse is affected.", "Because the scanners in Pune are several years old.", "Because Linda reported a power cut at the site.", "Because the application was updated last night."], a: 0, e: "Only Pune is affected while the other warehouses work, which points to a local cause." },
-    { q: "What workaround is offered?", o: ["Staff record stock movements on paper for now.", "Scanners store records offline and sync later.", "Stock is moved to another warehouse temporarily.", "All scanners are restarted every hour until fixed."], a: 1, e: "Scanners can store records offline and sync once the connection is back." }
+    { q: "What workaround is offered?", o: ["Staff record stock movements on paper for now.", "Scanners store records offline and sync later.", "Stock is moved to another warehouse temporarily.", "All scanners are restarted every hour until fixed."], a: 1, e: "Scanners can store records offline and sync once the connection is back." },
+    { q: "When will the network engineer connect?", o: ["Within an hour.", "Within fifteen minutes.", "After Linda calls back.", "Tomorrow morning."], a: 1, e: "“Our network engineer will connect remotely within fifteen minutes.”" }
   ] }
 ];
 
@@ -998,247 +1004,247 @@ const SPOKEN = [
     ["time", /saturday|sunday|weekend|morning|evening|date/i],
     ["budget", /budget|cost|rupees|₹|per person|price/i],
     ["inclusion", /everyone|all|dietary|vegetarian|accessib|option|include/i]
+  ] },
+  { t: "Correct a mistake you shared", prompt: "In this morning's team meeting you shared the delivery dates for next month's client orders, but two of them were wrong. Give the team a short spoken correction: which dates were wrong and the correct ones, how the mistake happened, and what you will do so it does not happen again.", pts: [
+    ["the wrong and correct dates", /\d|date|instead|correct/i],
+    ["how it happened", /because|happened|mistake|by mistake|old|wrong (sheet|file|tracker)/i],
+    ["prevention", /from now|next time|will (check|verify|double)|ensure|again/i],
+    ["apology / close", /sorry|apolog|thank|question/i]
+  ] },
+  { t: "Explain a missed deadline", prompt: "You missed the deadline for a report your manager needed for a client meeting. Explain what happened, how you will recover, and when the report will be ready.", pts: [
+    ["acknowledgement", /sorry|apolog|my mistake|i missed/i],
+    ["what happened", /because|due to|happened|underestimat/i],
+    ["recovery plan", /will|plan|priorit|finish|help/i],
+    ["new time", /by|today|tomorrow|\d|p\.?m|a\.?m/i]
+  ] },
+  { t: "Update the team on a change", prompt: "Your project's client demo has moved from Friday to Tuesday. Tell your team about the change, why it happened, and what each person needs to do differently.", pts: [
+    ["the change", /tuesday|friday|moved|change/i],
+    ["the reason", /because|client|due to|reason/i],
+    ["what to do", /please|need to|will|should/i],
+    ["close / questions", /question|thank|let me know/i]
   ] }
 ];
 
 const WRITING = [
-  { t: "Email: Delay in UAT build", task: "You are the project lead. Write an email to your client, Ms. Laura Chen, informing her that the User Acceptance Testing (UAT) build will be delivered on 22 May instead of 18 May because of a critical defect found in regression testing. Apologise, explain the cause and the fix, propose an adjusted UAT schedule, and ask her to confirm.", min: 80, max: 200, pts: [
+  { t: "Email: Delay in UAT build", task: "You are the project lead. Write an email to your client, Ms. Laura Chen, informing her that the User Acceptance Testing (UAT) build will be delivered on 22 May instead of 18 May because of a critical defect found in regression testing. Apologise, explain the cause and the fix, propose an adjusted UAT schedule, and ask her to confirm.", min: 100, max: 180, pts: [
     ["apology", /apolog|sorry|regret/i],
     ["new date (22 May)", /22(nd)? may|may 22/i],
     ["cause (critical defect / regression)", /defect|regression|bug|issue/i],
     ["adjusted UAT schedule", /schedule|plan|timeline|uat (will|can)|revised|adjusted/i],
     ["request to confirm", /confirm|let (me|us) know|approval|agree/i]
-  ], model: "Subject: Revised UAT build delivery – 22 May\n\nDear Ms. Chen,\n\nI am writing to let you know that the UAT build planned for 18 May will now be delivered on 22 May. I sincerely apologise for the change.\n\nDuring final regression testing we found a critical defect in the payment reconciliation module that could cause mismatched totals. We have identified the root cause, the fix is being tested, and we have added automated checks to prevent a recurrence.\n\nTo protect your timeline, we propose starting UAT on 23 May and extending the window by two days, so sign-off would move from 30 May to 1 June. Our team will be available for daily defect triage calls during UAT.\n\nCould you please confirm by Friday whether this revised schedule works for your team?\n\nKind regards,\nRohan Mehta\nProject Lead", kind: "email", time: 180 },
-  { t: "Memo: Issue remediation plan", task: "Write an internal memo to the delivery team about repeated missed code-review timelines (reviews are taking 3–4 days instead of 1). Describe the issue and its impact, and set out at least three remediation steps with owners, plus when the situation will be reviewed.", min: 80, max: 220, pts: [
+  ], model: "Subject: Revised UAT build delivery – 22 May\n\nDear Ms. Chen,\n\nI am writing to let you know that the UAT build planned for 18 May will now be delivered on 22 May. I sincerely apologise for the change.\n\nDuring final regression testing we found a critical defect in the payment reconciliation module that could cause mismatched totals. We have identified the root cause, the fix is being tested, and we have added automated checks to prevent a recurrence.\n\nTo protect your timeline, we propose starting UAT on 23 May and extending the window by two days, so sign-off would move from 30 May to 1 June. Our team will be available for daily defect triage calls during UAT.\n\nCould you please confirm by Friday whether this revised schedule works for your team?\n\nKind regards,\nRohan Mehta\nProject Lead", kind: "long" },
+  { t: "Memo: Issue remediation plan", task: "Write an internal memo to the delivery team about repeated missed code-review timelines (reviews are taking 3–4 days instead of 1). Describe the issue and its impact, and set out at least three remediation steps with owners, plus when the situation will be reviewed.", min: 100, max: 180, pts: [
     ["the issue", /review|pull request|pr|delay|3|three|four/i],
     ["impact", /impact|delay|release|sprint|quality|velocity/i],
     ["remediation steps", /step|will|first|second|third|1\.|2\.|3\./i],
     ["owners", /owner|responsible|lead|will (own|drive)|\(\w+\)/i],
     ["review date", /review|revisit|check|by (the end|friday|monday|\d)/i]
-  ], model: "Subject: Remediation plan – code review delays\n\nTo: Delivery Team\nFrom: Anjali Rao, Delivery Manager\nDate: 3 June\n\nOver the last three sprints, code reviews have taken 3–4 working days instead of our agreed one day. As a result, two releases slipped and developers lost context while waiting for feedback.\n\nWith immediate effect we will:\n1. Rotate a daily \"review champion\" who clears pending pull requests before noon (owner: Team Leads).\n2. Limit pull requests to about 400 changed lines so reviews are faster (owner: all developers).\n3. Add an automated reminder in the team channel for reviews older than 24 hours (owner: DevOps – Karan).\n\nWe will review progress at the retrospective on 24 June using average review time as the measure.\n\nThank you for your support.\nAnjali Rao", kind: "email", time: 180 },
-  { t: "Meeting summary email", task: "Write a meeting summary email to all attendees of today's sprint planning meeting. Include the sprint goal, three key decisions, action items with owners and due dates, and the date of the next meeting.", min: 80, max: 200, pts: [
+  ], model: "Subject: Remediation plan – code review delays\n\nTo: Delivery Team\nFrom: Anjali Rao, Delivery Manager\nDate: 3 June\n\nOver the last three sprints, code reviews have taken 3–4 working days instead of our agreed one day. As a result, two releases slipped and developers lost context while waiting for feedback.\n\nWith immediate effect we will:\n1. Rotate a daily \"review champion\" who clears pending pull requests before noon (owner: Team Leads).\n2. Limit pull requests to about 400 changed lines so reviews are faster (owner: all developers).\n3. Add an automated reminder in the team channel for reviews older than 24 hours (owner: DevOps – Karan).\n\nWe will review progress at the retrospective on 24 June using average review time as the measure.\n\nThank you for your support.\nAnjali Rao", kind: "long" },
+  { t: "Meeting summary email", task: "Write a meeting summary email to all attendees of today's sprint planning meeting. Include the sprint goal, three key decisions, action items with owners and due dates, and the date of the next meeting.", min: 100, max: 180, pts: [
     ["sprint goal", /goal|objective/i],
     ["decisions", /decid|decision|agreed/i],
     ["action items with owners", /action|owner|will|responsible|\(\w+\)|–\s*\w+/i],
     ["due dates", /by (mon|tue|wed|thu|fri|\d)|due|deadline|\d{1,2}(st|nd|rd|th)? (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i],
     ["next meeting", /next (meeting|review|sync|planning)|reconvene|follow-up meeting/i]
-  ], model: "Subject: Summary – Sprint 14 planning (10 July)\n\nHi all,\n\nThank you for joining today's sprint planning. Here is a summary.\n\nSprint goal: release the new invoice download feature to all premium customers.\n\nKey decisions:\n1. Mobile push notifications move to Sprint 15.\n2. We will use the existing PDF service instead of building a new one.\n3. Code freeze is on 22 July.\n\nAction items:\n- Finalise API contract – Neha – by 12 July\n- Update test cases – Sameer – by 15 July\n- Confirm hosting costs with finance – Rohit – by 16 July\n\nOur next meeting is the sprint review on 24 July at 11:00 IST.\n\nPlease reply if I have missed anything.\n\nBest regards,\nKavya", kind: "email", time: 180 },
-  { t: "Email: Requesting access from client", task: "Write an email to the client's IT manager, Mr. David Brooks, requesting VPN and test-environment access for three new team members joining on Monday. Explain why the access is needed, give the details they need, mention any security compliance, and state the deadline.", min: 80, max: 180, pts: [
+  ], model: "Subject: Summary – Sprint 14 planning (10 July)\n\nHi all,\n\nThank you for joining today's sprint planning. Here is a summary.\n\nSprint goal: release the new invoice download feature to all premium customers.\n\nKey decisions:\n1. Mobile push notifications move to Sprint 15.\n2. We will use the existing PDF service instead of building a new one.\n3. Code freeze is on 22 July.\n\nAction items:\n- Finalise API contract – Neha – by 12 July\n- Update test cases – Sameer – by 15 July\n- Confirm hosting costs with finance – Rohit – by 16 July\n\nOur next meeting is the sprint review on 24 July at 11:00 IST.\n\nPlease reply if I have missed anything.\n\nBest regards,\nKavya", kind: "long" },
+  { t: "Email: Requesting access from client", task: "Write an email to the client's IT manager, Mr. David Brooks, requesting VPN and test-environment access for three new team members joining on Monday. Explain why the access is needed, give the details they need, mention any security compliance, and state the deadline.", min: 100, max: 180, pts: [
     ["request for access", /request|access|vpn|environment/i],
     ["three members / details", /three|3|names|team members|joining/i],
     ["reason", /because|so that|in order to|to (start|begin|work)|need/i],
     ["security compliance", /secur|nda|policy|complian|training/i],
     ["deadline", /by (friday|monday|\d)|before|deadline|monday/i]
-  ], model: "Subject: Access request – three new team members joining Monday\n\nDear Mr. Brooks,\n\nI hope you are well. I am writing to request VPN and test-environment access for three new team members who will join the project on Monday, 14 October.\n\nThey will work on regression testing for the billing release, so they need access to the QA environment and the test-management tool. Their details are:\n- Aisha Khan – QA Engineer – aisha.khan@example.com\n- Rahul Verma – QA Engineer – rahul.verma@example.com\n- Sneha Iyer – Automation Engineer – sneha.iyer@example.com\n\nAll three have signed the NDA and completed your security awareness training; the certificates are attached.\n\nCould you please arrange the access by Friday, 11 October, so they can start on Monday? Please let me know if you need any further information.\n\nKind regards,\nMeenal Joshi\nTest Manager", kind: "email", time: 180 },
-  { t: "Email: Responding to a client complaint", task: "A client has complained that your support team took 48 hours to respond to a high-priority ticket (the SLA is 4 hours). Write a reply that apologises, explains what went wrong, describes corrective actions, and offers a follow-up call.", min: 80, max: 200, pts: [
+  ], model: "Subject: Access request – three new team members joining Monday\n\nDear Mr. Brooks,\n\nI hope you are well. I am writing to request VPN and test-environment access for three new team members who will join the project on Monday, 14 October.\n\nThey will work on regression testing for the billing release, so they need access to the QA environment and the test-management tool. Their details are:\n- Aisha Khan – QA Engineer – aisha.khan@example.com\n- Rahul Verma – QA Engineer – rahul.verma@example.com\n- Sneha Iyer – Automation Engineer – sneha.iyer@example.com\n\nAll three have signed the NDA and completed your security awareness training; the certificates are attached.\n\nCould you please arrange the access by Friday, 11 October, so they can start on Monday? Please let me know if you need any further information.\n\nKind regards,\nMeenal Joshi\nTest Manager", kind: "long" },
+  { t: "Email: Responding to a client complaint", task: "A client has complained that your support team took 48 hours to respond to a high-priority ticket (the SLA is 4 hours). Write a reply that apologises, explains what went wrong, describes corrective actions, and offers a follow-up call.", min: 100, max: 180, pts: [
     ["apology", /apolog|sorry|regret/i],
     ["what went wrong", /because|due to|cause|missed|routing|queue|reason/i],
     ["SLA reference", /sla|4 hours|four hours|48 hours/i],
     ["corrective actions", /will|have (added|changed|introduced|fixed|corrected|updated)|(corrected|introduced|implemented|added) (the|an|a)|going forward|prevent|action/i],
     ["follow-up call", /call|meeting|discuss|speak/i]
-  ], model: "Subject: Your high-priority ticket #45821 – our apologies and next steps\n\nDear Mr. Fernandes,\n\nThank you for raising this with us, and please accept my sincere apologies. Your high-priority ticket should have received a response within our 4-hour SLA, but it took 48 hours.\n\nWe have found that the ticket was routed to a general queue because of an incorrect priority rule that was introduced during a tool update last week.\n\nWe have corrected the rule, checked all open tickets for the same issue, and added an alert that notifies the support lead whenever a high-priority ticket is unassigned for more than 30 minutes.\n\nI would welcome the chance to discuss this with you. Would a 20-minute call on Thursday or Friday afternoon suit you?\n\nKind regards,\nSunita Pillai\nSupport Manager", kind: "email", time: 180 },
-  { t: "Email: Proposing a process improvement", task: "Write an email to your manager proposing to automate the weekly status report, which currently takes the team about 6 hours to prepare manually. Explain the problem, your proposed solution, the benefits, and ask for approval or a short meeting.", min: 80, max: 200, pts: [
+  ], model: "Subject: Your high-priority ticket #45821 – our apologies and next steps\n\nDear Mr. Fernandes,\n\nThank you for raising this with us, and please accept my sincere apologies. Your high-priority ticket should have received a response within our 4-hour SLA, but it took 48 hours.\n\nWe have found that the ticket was routed to a general queue because of an incorrect priority rule that was introduced during a tool update last week.\n\nWe have corrected the rule, checked all open tickets for the same issue, and added an alert that notifies the support lead whenever a high-priority ticket is unassigned for more than 30 minutes.\n\nI would welcome the chance to discuss this with you. Would a 20-minute call on Thursday or Friday afternoon suit you?\n\nKind regards,\nSunita Pillai\nSupport Manager", kind: "long" },
+  { t: "Email: Proposing a process improvement", task: "Write an email to your manager proposing to automate the weekly status report, which currently takes the team about 6 hours to prepare manually. Explain the problem, your proposed solution, the benefits, and ask for approval or a short meeting.", min: 100, max: 180, pts: [
     ["the problem", /manual|6 hours|six hours|time|effort|problem/i],
     ["proposed solution", /automat|script|dashboard|tool|propose/i],
     ["benefits", /save|benefit|accura|faster|reduce|error/i],
     ["effort / cost", /effort|days|cost|week|build/i],
     ["request approval / meeting", /approv|meeting|discuss|let me know|feedback/i]
-  ], model: "Subject: Proposal – automating the weekly status report\n\nHi Deepak,\n\nOur weekly status report currently takes the team about six hours to prepare, mostly copying data from Jira and the test tool into slides.\n\nI propose building a simple dashboard that pulls this data automatically and exports the report in the current format. I estimate it would take me about three days to build and test.\n\nThe benefits would be:\n- around six hours saved every week\n- fewer copy-paste errors\n- up-to-date figures that the client can view at any time\n\nCould we discuss this for 15 minutes this week? If you approve, I can start after the current sprint ends.\n\nThanks and regards,\nNikhil", kind: "email", time: 180 },
-  { t: "Sunk Cost in a Stalled Project", kind: "concept", task: "A manager says, “We've already spent ₹40 lakh on this software project, so we can't stop now,” even though new estimates show it will never pay back. Explain the sunk-cost fallacy and what should guide the decision.", min: 60, max: 140, time: 120, pts: [
-    ["defines sunk cost (money already spent and unrecoverable)", /sunk|already spent|can'?t (be )?recover|unrecoverable|gone|spent money/i],
-    ["future costs and benefits should decide", /future|from now|going forward|remaining|additional cost|benefit|return/i],
-    ["applies it to the ₹40 lakh example", /40|lakh|this project/i],
-    ["clear recommendation", /should|recommend|stop|pause|re-?evaluate|cut (our )?loss/i]
-  ], model: "The sunk-cost fallacy is the habit of continuing something because of what we have already spent, even when it no longer makes sense. The ₹40 lakh is gone whether we continue or stop, so it should not influence the decision. What matters is the future: how much more the project will cost and what benefit it will bring. If the new estimates show that additional spending will never be recovered, the rational choice is to stop or rescope the project and move the budget and people to work with a better return. Pausing now is not wasting ₹40 lakh; continuing would waste even more." },
-  { t: "Delayed Furniture Order", kind: "email", task: "A customer, Ms. Kavita Rao, writes angrily that her dining-table order is ten days late with no update. The delay was caused by your supplier, and the new delivery date is next Thursday. Write a reply that apologises, explains, gives the new date and offers something to make up for the inconvenience.", min: 80, max: 170, time: 180, pts: [
+  ], model: "Subject: Proposal – automating the weekly status report\n\nHi Deepak,\n\nOur weekly status report currently takes the team about six hours to prepare, mostly copying data from Jira and the test tool into slides.\n\nI propose building a simple dashboard that pulls this data automatically and exports the report in the current format. I estimate it would take me about three days to build and test.\n\nThe benefits would be:\n- around six hours saved every week\n- fewer copy-paste errors\n- up-to-date figures that the client can view at any time\n\nCould we discuss this for 15 minutes this week? If you approve, I can start after the current sprint ends.\n\nThanks and regards,\nNikhil", kind: "long" },
+  { t: "Delayed Furniture Order", kind: "long", task: "A customer, Ms. Kavita Rao, writes angrily that her dining-table order is ten days late with no update. The delay was caused by your supplier, and the new delivery date is next Thursday. Write a reply that apologises, explains, gives the new date and offers something to make up for the inconvenience.", min: 100, max: 180, pts: [
     ["greeting and apology", /dear|hello|hi\b|sorry|apolog/i],
     ["explains the cause briefly", /supplier|delay(ed)? (was|because)|because|due to/i],
     ["gives the new delivery date", /thursday|new date|deliver(ed|y) (on|by)/i],
     ["offers a goodwill gesture", /free|discount|waive|refund|voucher|complimentary|credit/i],
     ["closing with contact or next step", /contact|call|reach|regards|sincerely|update you/i]
   ], model: "Subject: Your dining-table order – new delivery date\n\nDear Ms. Rao,\n\nI am sorry that your order is ten days late and that we did not keep you informed. That is not the service we aim to give.\n\nThe delay was caused by our supplier, who could not finish the table top on time. It is now complete, and your table will be delivered next Thursday between 10 a.m. and 2 p.m.\n\nTo make up for the inconvenience, we have refunded your delivery charge and added free assembly.\n\nIf Thursday does not suit you, please reply or call me directly on 98200 12345.\n\nKind regards,\nArjun Mehta\nCustomer Care" },
-  { t: "Payroll: In-House or Outsourced?", kind: "email", task: "Your company of 120 employees runs payroll in-house with one specialist, who is leaving. Write an email to the Head of Finance recommending whether to hire a replacement or outsource payroll to a provider. Weigh the trade-offs and address the strongest counter-argument.", min: 80, max: 170, time: 180, pts: [
+  { t: "Payroll: In-House or Outsourced?", kind: "long", task: "Your company of 120 employees runs payroll in-house with one specialist, who is leaving. Write an email to the Head of Finance recommending whether to hire a replacement or outsource payroll to a provider. Weigh the trade-offs and address the strongest counter-argument.", min: 100, max: 180, pts: [
     ["clear recommendation", /recommend|suggest|propose|best option|should/i],
     ["benefits of the chosen option", /cost|expert|complian|cover|reliab|scal|saving/i],
     ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|less control|on the other hand/i],
     ["addresses the strongest counter-argument", /concern|counter|some may|although|while|to address|mitigat/i],
     ["next step", /next step|meeting|shortlist|quote|trial|decision by|propose we/i]
   ], model: "Subject: Recommendation – outsourcing payroll\n\nDear Ms. Iyer,\n\nWith our payroll specialist leaving, I recommend outsourcing payroll to an established provider rather than hiring a replacement.\n\nOutsourcing removes our dependence on one person, gives us built-in compliance updates for tax and PF rules, and costs roughly the same as one salary. The trade-off is less day-to-day control and a transition period of about two months.\n\nThe strongest counter-argument is data confidentiality. We can address it by choosing a provider with ISO 27001 certification, signing a strict data-processing agreement and limiting access to named staff.\n\nIf you agree, I will shortlist three providers and bring quotes to next week's finance meeting.\n\nRegards,\nNikhil" },
-  { t: "Wi-Fi Upgrade Downtime", kind: "email", task: "IT will upgrade the office Wi-Fi this Saturday from 9 a.m. to 1 p.m. Write an email to all staff explaining what will happen, how it affects them, what they should do, and whom to contact.", min: 80, max: 170, time: 180, pts: [
+  { t: "Wi-Fi Upgrade Downtime", kind: "long", task: "IT will upgrade the office Wi-Fi this Saturday from 9 a.m. to 1 p.m. Write an email to all staff explaining what will happen, how it affects them, what they should do, and whom to contact.", min: 100, max: 180, pts: [
     ["what and when", /saturday|9|nine|upgrade/i],
     ["impact on staff", /no (wi-?fi|internet|access)|unavailable|offline|affect|interrupt/i],
     ["what staff should do", /please|save|plan|use (the )?wired|ethernet|hotspot|before/i],
     ["benefit or reason", /faster|reliab|secur|improv|better/i],
     ["contact for help", /contact|helpdesk|it team|ext|email|reach/i]
   ], model: "Subject: Office Wi-Fi upgrade – Saturday 9 a.m. to 1 p.m.\n\nHi everyone,\n\nThis Saturday, IT will upgrade the office Wi-Fi to give us faster and more reliable connections, especially in the meeting rooms.\n\nBetween 9 a.m. and 1 p.m., Wi-Fi will be unavailable in the building. Wired desk connections will continue to work.\n\nIf you plan to work from the office that morning, please use a wired connection or schedule calls after 1 p.m. Laptops do not need any changes; they will reconnect automatically on Monday.\n\nIf you have any problems afterwards, contact the IT helpdesk at it.help@company.com or on extension 2400.\n\nThanks,\nIT Team" },
-  { t: "Responding to Critical Feedback", kind: "interview", task: "Tell me about a time you received critical feedback. How did you respond, and what changed afterwards?", min: 60, max: 140, time: 120, pts: [
-    ["describes the situation", /project|intern|team|college|manager|mentor|review|when i/i],
-    ["the feedback itself", /feedback|told me|pointed out|criticis|said that/i],
-    ["your response or actions", /i (listened|asked|changed|started|worked|practised|practiced|accepted|took)/i],
-    ["the result or learning", /result|improv|learned|learnt|now i|since then|afterwards/i]
-  ], model: "During my final-year project, my guide told me that my presentations were too detailed and that the main point was getting lost. At first I felt defensive, because I had worked hard on the content, but I asked her for specific examples. She showed me two slides with over 100 words each. I started rebuilding my slides around one message per slide and practised explaining each in under a minute. In the next review, the panel asked far better questions, and our project scored the highest in the batch. Since then, I always ask myself what the one key message is before I present." },
-  { t: "Specialist or Generalist?", kind: "interview", task: "Early in your career, would you rather build deep expertise in one skill or broad skills across many areas? Explain your choice and describe when you would choose the opposite.", min: 60, max: 140, time: 120, pts: [
-    ["clear preference", /i (would|'d) (rather|prefer|choose)|i prefer|i think|i believe|my choice/i],
-    ["reasons", /because|since|this (helps|allows|means)|reason/i],
-    ["an example", /for example|for instance|such as|like when|in my/i],
-    ["when you would choose the opposite", /however|but if|on the other hand|unless|would choose|opposite|in a (small|startup)/i]
-  ], model: "Early in my career, I would build broad skills first, because I do not yet know which area suits me best, and seeing different parts of a project helps me understand how the pieces fit together. For example, working on testing, support and development in my internship showed me how a small coding decision affects users. However, I would choose depth instead if I joined a team that clearly needed a specialist, such as a security or data-engineering role, where shallow knowledge could cause real risk. In the long run, I aim for a T-shaped profile: broad awareness with one strong area of expertise." },
-  { t: "Economies of Scale in a Snack Business", kind: "concept", task: "A founder asks why the cost per packet of her snack should fall as production grows from 1,000 to 50,000 packets a month. Explain economies of scale with an example, and mention one limit.", min: 60, max: 140, time: 120, pts: [
-    ["defines economies of scale", /econom(y|ies) of scale|cost per (unit|packet)|average cost|unit cost/i],
-    ["fixed costs spread over more units", /fixed cost|spread|machine|rent|setup|over more/i],
-    ["bulk buying or efficiency example", /bulk|discount|negotiat|efficien|automat|cheaper/i],
-    ["mentions a limit (diseconomies)", /limit|however|diseconom|beyond|too large|coordination|demand/i]
-  ], model: "Economies of scale mean that the cost of making each unit falls as production increases. Many of your costs are fixed, such as rent, the packing machine and salaries. At 1,000 packets a month those costs are shared by very few packets; at 50,000 they are spread much more thinly. You can also buy ingredients and packaging in bulk at a discount and run the machines more efficiently. For example, if fixed costs are ₹1 lakh, they add ₹100 per packet at 1,000 packets but only ₹2 at 50,000. The limit is that growth also brings new costs, such as more management and storage, and you must be able to sell the extra packets." },
-  { t: "Double Charge on a Subscription", kind: "email", task: "A subscriber, Mr. Joseph, writes that he was charged twice this month for his ₹799 streaming plan. Write a reply that apologises, confirms the refund and when it will arrive, briefly explains the cause and reassures him.", min: 80, max: 170, time: 180, pts: [
+  { t: "Double Charge on a Subscription", kind: "long", task: "A subscriber, Mr. Joseph, writes that he was charged twice this month for his ₹799 streaming plan. Write a reply that apologises, confirms the refund and when it will arrive, briefly explains the cause and reassures him.", min: 100, max: 180, pts: [
     ["greeting and apology", /dear|hello|hi\b|sorry|apolog/i],
     ["confirms the refund amount", /refund|799|revers|credit/i],
     ["gives a timeline", /\d+\s*(working |business )?days|by (monday|tuesday|wednesday|thursday|friday)|within/i],
     ["explains the cause", /because|due to|error|glitch|technical|duplicate/i],
     ["reassurance or prevention", /prevent|fixed|won'?t happen|checked|ensure|safeguard|monitor/i]
   ], model: "Subject: Refund for duplicate charge – ₹799\n\nDear Mr. Joseph,\n\nThank you for letting us know, and I am sorry for the trouble. You were charged twice this month because a payment retry ran even though your first payment had succeeded.\n\nWe have refunded the extra ₹799 today. It should reach your card within 5–7 working days, depending on your bank. Your subscription is active and was not affected.\n\nOur payments team has fixed the retry setting so this will not happen again, and we have checked that no further charges are pending on your account.\n\nIf the refund does not appear by next Friday, please reply to this email and I will follow up personally.\n\nBest regards,\nSneha\nCustomer Support" },
-  { t: "Permanent Hires or Contractors?", kind: "email", task: "Your team needs extra capacity for a six-month peak project. Write an email to your manager recommending whether to hire two permanent employees or engage two contractors. Weigh the trade-offs and address the strongest counter-argument.", min: 80, max: 170, time: 180, pts: [
+  { t: "Permanent Hires or Contractors?", kind: "long", task: "Your team needs extra capacity for a six-month peak project. Write an email to your manager recommending whether to hire two permanent employees or engage two contractors. Weigh the trade-offs and address the strongest counter-argument.", min: 100, max: 180, pts: [
     ["clear recommendation", /recommend|suggest|propose|best option|should/i],
     ["benefits of the choice", /flexib|cost|quick|faster|speed|skill|long-term|start within/i],
     ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|on the other hand/i],
     ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|knowledge/i],
     ["next step", /next step|approve|interview|agency|start|by (monday|friday)|meeting/i]
   ], model: "Subject: Staffing for the six-month peak project\n\nHi Rohit,\n\nI recommend engaging two contractors rather than hiring permanent staff. The work lasts six months, contractors can start within two weeks, and we avoid long-term salary commitments once the peak is over.\n\nThe trade-off is a higher daily rate and less loyalty to the team. The strongest counter-argument is that knowledge will leave with them. To address this, I suggest pairing each contractor with a permanent team member and making documentation part of every deliverable.\n\nIf we later find the workload is permanent, we can convert one role into a full-time position.\n\nIf you approve, I will contact our preferred agency on Monday.\n\nThanks,\nMeena" },
-  { t: "Requesting a Deadline Extension", kind: "email", task: "Your analysis report for a client, Mr. Ahmed, is due on Wednesday, but a key sales dataset from the client's own team arrived three days late. Write an email requesting a two-day extension.", min: 80, max: 170, time: 180, pts: [
+  { t: "Requesting a Deadline Extension", kind: "long", task: "Your analysis report for a client, Mr. Ahmed, is due on Wednesday, but a key sales dataset from the client's own team arrived three days late. Write an email requesting a two-day extension.", min: 100, max: 180, pts: [
     ["greeting and purpose", /dear|hello|hi\b|writing to|request/i],
     ["explains the reason factually", /dataset|data|arrived|received|late|delay/i],
     ["proposes the new date", /friday|two days|2 days|new date/i],
     ["offers something in the meantime", /in the meantime|meanwhile|preliminary|draft|interim|update|share/i],
     ["polite close", /appreciate|thank|regards|sincerely|let me know/i]
   ], model: "Subject: Request to move the analysis report to Friday\n\nDear Mr. Ahmed,\n\nI am writing to request a two-day extension for the sales analysis report, from Wednesday to Friday.\n\nThe regional sales dataset we needed arrived on Monday instead of last Thursday. To give you reliable conclusions, the team needs time to clean and check this data rather than rush the final section.\n\nIn the meantime, I can share a preliminary summary of the other findings by Wednesday afternoon, so your planning meeting is not held up.\n\nPlease let me know if Friday works for you. I appreciate your understanding.\n\nKind regards,\nPriya Nair" },
-  { t: "Persuading Someone Who Disagreed", kind: "interview", task: "Describe a time you had to persuade someone who disagreed with you. What approach did you take, and what was the result?", min: 60, max: 140, time: 120, pts: [
-    ["describes the situation", /project|team|college|intern|manager|client|when i|group/i],
-    ["the disagreement", /disagree|didn'?t agree|wanted|thought|believed|different view|oppos/i],
-    ["your approach", /i (listened|asked|showed|prepared|gathered|explained|suggested|proposed|ran)/i],
-    ["the result", /result|agreed|decided|in the end|finally|outcome|worked/i]
-  ], model: "In my internship, our team lead wanted to build a new reporting feature from scratch, while I believed we could adapt an open-source library and save time. Instead of arguing in the meeting, I asked for a day to test my idea. I built a small prototype, listed what the library could and could not do, and estimated that it would save about two weeks. I also acknowledged his concern about long-term support and suggested a fallback plan. After seeing the prototype, he agreed to try it for one sprint. We delivered the feature early, and I learned that evidence persuades better than opinions." },
-  { t: "Written or Face-to-Face Feedback?", kind: "interview", task: "Do you prefer to receive feedback in writing or face to face? Explain your choice, and describe a situation where the other method would be better.", min: 60, max: 140, time: 120, pts: [
-    ["clear preference", /i prefer|i (would|'d) rather|i (like|choose)|i think|i believe/i],
-    ["reasons", /because|since|this (helps|allows|means)|reason/i],
-    ["an example", /for example|for instance|such as|like when|in my/i],
-    ["when the other is better", /however|but|on the other hand|unless|better (when|if|for)|situation/i]
-  ], model: "I prefer feedback face to face, because I can ask questions immediately, understand the reasoning and agree on next steps in one conversation. Tone also comes through better in person, so the feedback feels constructive rather than harsh. For example, after a code review meeting I understand the reviewer's concerns much faster than from comments alone. However, written feedback is better for detailed or technical points, such as changes to a long document or code, because I can refer back to it and work through each item at my own pace. Ideally, I like a short conversation followed by written notes." },
-  { t: "Inflation and a Small Shop", kind: "concept", task: "A shop owner asks why her suppliers keep raising prices and what “inflation” means for her business. Explain inflation simply and suggest one way she could respond.", min: 60, max: 140, time: 120, pts: [
-    ["defines inflation", /inflation|prices (rise|go up|increase)|general (rise|increase)|purchasing power/i],
-    ["explains the effect on her costs", /supplier|cost|margin|profit|pay more/i],
-    ["gives an example or figure", /for example|%|per cent|percent|₹|rs\.?|rupees/i],
-    ["suggests a response", /could|should|review|raise (her |your )?prices|negotiat|bulk|alternative|reduce/i]
-  ], model: "Inflation is a general rise in prices across the economy over time, which means the same money buys less than before. When fuel, wages and raw materials become more expensive, your suppliers' costs rise, and they pass part of that increase on to you. For example, if inflation is 6 per cent, a box of goods that cost ₹1,000 last year may cost about ₹1,060 now. If your own prices stay the same, your profit margin shrinks. One way to respond is to review your prices regularly and raise them gradually on items where customers are less price-sensitive, while negotiating longer contracts or bulk discounts with your main suppliers." },
-  { t: "Missed Repair Appointment", kind: "email", task: "A customer, Mrs. D'Souza, took half a day off work, but your technician never arrived for her washing-machine repair and nobody called her. Write a reply that apologises, explains, offers a priority appointment and something to make up for it.", min: 80, max: 170, time: 180, pts: [
+  { t: "Missed Repair Appointment", kind: "long", task: "A customer, Mrs. D'Souza, took half a day off work, but your technician never arrived for her washing-machine repair and nobody called her. Write a reply that apologises, explains, offers a priority appointment and something to make up for it.", min: 100, max: 180, pts: [
     ["greeting and sincere apology", /dear|hello|hi\b|sorry|apolog/i],
     ["takes responsibility or explains", /should have|our (mistake|fault|error)|because|due to|failed to/i],
     ["offers a priority appointment", /priority|first slot|earliest|tomorrow|appointment|slot/i],
     ["goodwill gesture", /free|waive|discount|no charge|compensat|voucher|refund/i],
     ["closing with contact", /contact|call|reach|regards|sincerely|number/i]
   ], model: "Subject: Your missed repair appointment – our apologies\n\nDear Mrs. D'Souza,\n\nI am very sorry that our technician did not arrive on Tuesday and that nobody called to let you know. You took time off work for this visit, and we let you down.\n\nThe technician was delayed at an earlier job, and our scheduling team failed to inform you. That should not have happened, and we have reminded the team of our process.\n\nI have reserved the first slot tomorrow, 9–10 a.m., or any other time that suits you better. The visit and the repair labour will be free of charge.\n\nPlease reply or call me directly on 98330 45678 to confirm.\n\nSincerely,\nRahul Verma\nService Manager" },
-  { t: "Mobile App or Mobile Website?", kind: "email", task: "Your company can fund only one project this year: building a mobile app or improving the mobile website. Write a recommendation to the Head of Product, weighing the trade-offs and addressing the strongest counter-argument.", min: 80, max: 170, time: 180, pts: [
+  { t: "Mobile App or Mobile Website?", kind: "long", task: "Your company can fund only one project this year: building a mobile app or improving the mobile website. Write a recommendation to the Head of Product, weighing the trade-offs and addressing the strongest counter-argument.", min: 100, max: 180, pts: [
     ["clear recommendation", /recommend|suggest|propose|best option|should/i],
     ["benefits of the choice", /reach|cost|faster|users|seo|search|conversion|engag|notification/i],
     ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|on the other hand/i],
     ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|later/i],
     ["next step or measure", /next step|measure|metric|review|plan|start|quarter|meeting/i]
   ], model: "Subject: Recommendation – improve the mobile website first\n\nDear Anita,\n\nI recommend improving the mobile website this year. Around 70 per cent of our visitors arrive on phones through search, and our mobile checkout loses almost half of them. Fixing speed and checkout would help every visitor immediately, at roughly half the cost of a new app.\n\nThe trade-off is that we lose app features such as push notifications and offline access.\n\nThe strongest counter-argument is that loyal customers prefer apps. However, our repeat customers are only 15 per cent of orders today, so an app would serve a small group first. We can revisit an app next year once the website converts better.\n\nI suggest we track mobile conversion monthly and review progress at the end of Q2.\n\nRegards,\nKaran" },
-  { t: "Introducing Yourself to a New Client", kind: "email", task: "You have just been appointed account manager for a new client, Ms. Tan. Write an email introducing yourself, outlining the first steps of onboarding and requesting a kick-off meeting.", min: 80, max: 170, time: 180, pts: [
+  { t: "Introducing Yourself to a New Client", kind: "long", task: "You have just been appointed account manager for a new client, Ms. Tan. Write an email introducing yourself, outlining the first steps of onboarding and requesting a kick-off meeting.", min: 100, max: 180, pts: [
     ["greeting and introduction", /dear|hello|hi\b|my name|i am|i'?m your|introduc/i],
     ["your role", /account manager|point of contact|responsible|support you/i],
     ["onboarding steps", /first|step|onboard|access|set ?up|requirements|schedule/i],
     ["requests a meeting with options", /meeting|call|kick-?off|available|slot|tuesday|wednesday|thursday/i],
     ["professional close", /look forward|regards|sincerely|thank/i]
   ], model: "Subject: Introduction and kick-off meeting\n\nDear Ms. Tan,\n\nMy name is Ritika Sharma, and I am your account manager. I will be your main point of contact and will make sure the project runs smoothly from day one.\n\nOur first onboarding steps are:\n1. a kick-off meeting to confirm goals, timelines and contacts;\n2. setting up system access for our team; and\n3. sharing a project plan within a week of the meeting.\n\nWould you be available for a one-hour kick-off call on Tuesday at 11 a.m. or Wednesday at 3 p.m.? I am happy to adjust to your schedule.\n\nI look forward to working with you.\n\nKind regards,\nRitika Sharma" },
-  { t: "A Mistake You Made", kind: "interview", task: "Tell me about a mistake you made in a project or at work. How did you handle it, and what did you learn?", min: 60, max: 140, time: 120, pts: [
-    ["describes the mistake", /mistake|error|i (forgot|missed|sent|deleted|overlooked)|went wrong/i],
-    ["takes ownership", /i (told|informed|admitted|owned|took responsibility)|my fault|i realised|i realized/i],
-    ["how you fixed it", /i (fixed|corrected|re-?ran|checked|worked|stayed)|fix(ed)? it|corrected/i],
-    ["what you learned or changed", /learn|now i|since then|lesson|changed|always/i]
-  ], model: "During a college analytics project, I shared results with our faculty mentor without noticing that I had filtered out one month of data. The averages in our report were wrong. When I realised it the next morning, I told my teammates and emailed the mentor straight away, explaining the error and promising corrected figures by evening. I re-ran the analysis, checked it with a teammate and sent the revised report on time. The mentor appreciated that I flagged it myself. Since then, I always do a quick sanity check, such as row counts and date ranges, before I share any numbers." },
-  { t: "Big Responsibilities Early?", kind: "interview", task: "Should new employees be given big responsibilities early, or should responsibility be built up gradually? Give your view and explain when you would recommend the opposite.", min: 60, max: 140, time: 120, pts: [
-    ["clear view", /i (think|believe|feel)|in my (view|opinion)|i (would|'d) (say|recommend)/i],
-    ["reasons", /because|since|this (helps|allows|means)|reason/i],
-    ["an example", /for example|for instance|such as|like when|in my/i],
-    ["when the opposite applies", /however|but|on the other hand|unless|opposite|in (roles|cases|situations)/i]
-  ], model: "I believe responsibility should be given early but with support. Real ownership helps new employees learn faster and stay motivated, because they see the impact of their work. For example, in my internship I was asked to own a small reporting module, and having a mentor to check my approach meant I learned more in two months than I would have by only watching. However, I would recommend building responsibility gradually in high-risk roles, such as handling payments, security or medical data, where a beginner's mistake could seriously affect customers. In those cases, a structured ramp-up protects both the employee and the business." },
-  { t: "Supply and Demand in Hotel Prices", kind: "concept", task: "A colleague asks why hotel prices in a city triple during a major cricket tournament. Explain this using supply and demand, and mention one reason a hotel might choose not to raise prices as much as it could.", min: 60, max: 140, time: 120, pts: [
-    ["mentions supply and demand", /supply|demand/i],
-    ["explains fixed supply of rooms", /fixed|limited|same number|can'?t (add|build)|rooms/i],
-    ["explains higher demand pushes prices", /more (people|visitors|fans)|demand (rises|increases|goes up)|willing to pay|higher price/i],
-    ["reason not to raise fully", /reputation|loyal|repeat|regular|long-term|backlash|regulat|fair/i]
-  ], model: "Hotel prices rise because of supply and demand. In the short term, the supply of rooms in a city is fixed; hotels cannot build new rooms for a two-week tournament. Demand, however, suddenly jumps as thousands of fans, teams and media arrive. When many people compete for a limited number of rooms, those who value them most are willing to pay much more, so hotels can raise prices sharply and still sell out. A hotel might still avoid tripling its prices to protect its reputation and keep regular corporate customers loyal, since guests who feel overcharged may not return or may post negative reviews." },
-  { t: "Damaged Laptop Delivery", kind: "email", task: "A customer, Mr. Banerjee, received a new laptop with a cracked screen and needs it for work next week. Write a reply that apologises and arranges a replacement quickly.", min: 80, max: 170, time: 180, pts: [
+  { t: "Damaged Laptop Delivery", kind: "long", task: "A customer, Mr. Banerjee, received a new laptop with a cracked screen and needs it for work next week. Write a reply that apologises and arranges a replacement quickly.", min: 100, max: 180, pts: [
     ["greeting and apology", /dear|hello|hi\b|sorry|apolog/i],
     ["arranges replacement", /replace|new (laptop|unit)|exchange/i],
     ["clear timeline", /tomorrow|within|by (monday|tuesday|wednesday|thursday|friday)|\d+\s*(hours|days)/i],
     ["explains pickup or next steps", /collect|pick ?up|courier|return|no need|technician/i],
     ["closing with contact", /contact|call|reach|regards|sincerely|number/i]
   ], model: "Subject: Replacement for your damaged laptop\n\nDear Mr. Banerjee,\n\nI am sorry that your laptop arrived with a cracked screen, especially when you need it for work.\n\nWe have dispatched a replacement today by express courier, and it will reach you by Friday. Our courier will collect the damaged laptop at the same time, so you do not need to pack or post anything. There is no cost to you.\n\nBefore the new laptop is sent, our team will check it in the warehouse and add extra protective packaging.\n\nIf Friday delivery does not work for you, or if you need any help setting it up, please call me directly on 99200 78901.\n\nKind regards,\nAisha Khan\nCustomer Care" },
-  { t: "Co-working Space or Office Lease?", kind: "email", task: "Your 40-person company must decide whether to renew its current office lease for three years or move to a flexible co-working space. Write a recommendation to the CEO, weighing the trade-offs and addressing the strongest counter-argument.", min: 80, max: 170, time: 180, pts: [
+  { t: "Co-working Space or Office Lease?", kind: "long", task: "Your 40-person company must decide whether to renew its current office lease for three years or move to a flexible co-working space. Write a recommendation to the CEO, weighing the trade-offs and addressing the strongest counter-argument.", min: 100, max: 180, pts: [
     ["clear recommendation", /recommend|suggest|propose|best option|should/i],
     ["benefits of the choice", /flexib|cost|saving|scale|commit|amenit|location/i],
     ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|on the other hand|less/i],
     ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|culture|privacy/i],
     ["next step", /next step|visit|negotiat|decision|meeting|by (the )?end/i]
   ], model: "Subject: Recommendation – office lease versus co-working\n\nDear Mr. Kapoor,\n\nI recommend moving to a flexible co-working space. With hybrid work, our office is rarely more than 60 per cent full, and a co-working contract would cut costs by about 20 per cent while letting us add or reduce desks every quarter instead of committing for three years.\n\nThe trade-off is less control over the space and branding.\n\nThe strongest counter-argument is that we would lose our team culture and privacy for client meetings. We can address this by reserving a private team area and booking dedicated meeting rooms for client visits.\n\nIf you agree, I will arrange visits to two shortlisted spaces next week.\n\nRegards,\nTanvi" },
-  { t: "Announcing Peer Review for Deliverables", kind: "email", task: "Write an email to your team announcing a new rule: from next month, every client deliverable must be reviewed by a colleague before it is sent. Explain why, how it will work and when it starts.", min: 80, max: 170, time: 180, pts: [
+  { t: "Announcing Peer Review for Deliverables", kind: "long", task: "Write an email to your team announcing a new rule: from next month, every client deliverable must be reviewed by a colleague before it is sent. Explain why, how it will work and when it starts.", min: 100, max: 180, pts: [
     ["states the new rule", /review|peer|check|second (pair of )?eyes/i],
     ["explains why", /because|mistake|error|quality|client|consisten/i],
     ["explains how it works", /tracker|template|checklist|assign|pair|step|within/i],
     ["start date", /from|starting|next month|1st|first|monday|\d+ (june|july|august|may)/i],
     ["invites questions", /question|feedback|let me know|reach out|happy to/i]
   ], model: "Subject: New peer-review step for client deliverables\n\nHi team,\n\nFrom 1 July, every client deliverable must be reviewed by a colleague before it is sent. Last quarter, three reports went out with errors that a quick second check would have caught, and clients noticed.\n\nHow it will work:\n1. Add your deliverable to the review tracker at least one working day before it is due.\n2. Your assigned reviewer checks it against our short checklist.\n3. Reviews of up to ten pages should be completed within four hours.\n\nThis is about quality, not about checking up on anyone, and everyone will review as well as be reviewed.\n\nIf you have questions or suggestions, let me know before Friday.\n\nThanks,\nVikram" },
-  { t: "Working to a Tight Deadline", kind: "interview", task: "Tell me about a time you had to deliver work under a very tight deadline. How did you decide what to prioritise?", min: 60, max: 140, time: 120, pts: [
-    ["describes the situation and deadline", /deadline|hours|days|urgent|due|submission/i],
-    ["how you prioritised", /priorit|most important|first|essential|must-have|list/i],
-    ["actions taken", /i (split|divided|asked|focused|planned|worked|delegated|cut)/i],
-    ["result and learning", /result|delivered|submitted|on time|learn|now i/i]
-  ], model: "In my final year, our team had 36 hours to submit a hackathon prototype after a teammate fell ill. I listed every planned feature and asked one question about each: will the judges notice if it is missing? That left three must-have features: login, the core recommendation screen and a short demo flow. We dropped the admin panel and the dark mode. I split the remaining work by strengths and set a checkpoint every six hours. We submitted a working prototype with an hour to spare and reached the final round. I learned that under pressure, deciding what not to do is as important as working hard." },
-  { t: "Raise Problems Early?", kind: "interview", task: "Is it better to raise a problem as soon as you notice it, even without a solution, or to wait until you can suggest a fix? Explain your view and give one exception.", min: 60, max: 140, time: 120, pts: [
-    ["clear view", /i (think|believe|feel)|in my (view|opinion)|it is better|i (would|'d) (raise|wait)/i],
-    ["reasons", /because|since|this (helps|allows|means)|reason/i],
-    ["an example", /for example|for instance|such as|like when|in my/i],
-    ["an exception", /however|but|exception|unless|on the other hand|in (cases|situations)/i]
-  ], model: "I think it is usually better to raise a problem early, because the cost of fixing most problems grows with time, and other people may already have the answer. For example, if I see that a data feed is missing values, telling the team the same day lets the owner fix it before a report goes to the client. I can still share what I know and what I am checking next, so I am not just passing the problem on. The exception is a small issue that I can clearly solve myself within an hour; there, it is more efficient to fix it and then mention what happened." },
-  { t: "Fixed Costs, Variable Costs and Break-even", kind: "concept", task: "A friend opening a café asks what fixed and variable costs are and why her break-even point matters. Explain with a simple example.", min: 60, max: 140, time: 120, pts: [
-    ["defines fixed costs", /fixed cost|rent|salar|stay the same|don'?t change/i],
-    ["defines variable costs", /variable cost|per (cup|unit|item)|milk|ingredient|rise with|change with/i],
-    ["explains break-even", /break-?even|cover (all )?(her |your )?costs|no profit|no loss/i],
-    ["uses numbers in an example", /₹|rs\.?|\d{2,}/i]
-  ], model: "Fixed costs stay the same whatever you sell, such as rent, salaries and equipment loans. Variable costs rise with each sale, such as coffee beans, milk and cups. Your break-even point is the number of sales needed to cover all your costs, with no profit and no loss. For example, if your fixed costs are ₹1,50,000 a month and each coffee sells for ₹150 with ₹50 of variable costs, each cup contributes ₹100. You need to sell 1,500 cups a month just to break even; every cup after that is profit. Knowing this tells you whether your prices and expected footfall are realistic before you open." },
-  { t: "Responding to a Price-Increase Complaint", kind: "email", task: "A client of six years, Mr. Fernandes, writes that he is unhappy about your company's 8 per cent price increase next quarter and is considering other suppliers. Write a reply that explains the increase and aims to keep him as a client.", min: 80, max: 170, time: 180, pts: [
+  { t: "Responding to a Price-Increase Complaint", kind: "long", task: "A client of six years, Mr. Fernandes, writes that he is unhappy about your company's 8 per cent price increase next quarter and is considering other suppliers. Write a reply that explains the increase and aims to keep him as a client.", min: 100, max: 180, pts: [
     ["greeting and acknowledgement", /dear|hello|hi\b|understand|appreciate|thank/i],
     ["explains the reason", /because|due to|cost|inflation|raw material|wage/i],
     ["highlights value or relationship", /six years|partner|value|quality|service|reliab/i],
     ["offers an option", /lock|fix(ed)?|phase|discount|annual|contract|option|offer/i],
     ["proposes a call or next step", /call|meet|discuss|next week|available/i]
   ], model: "Subject: Your feedback on next quarter's pricing\n\nDear Mr. Fernandes,\n\nThank you for telling me directly. After six years of working together, I understand why an 8 per cent increase is unwelcome.\n\nThe increase reflects higher steel and freight costs, which have risen by more than 15 per cent this year. We have absorbed part of this so that our delivery times and quality checks stay the same.\n\nBecause you are a valued long-term partner, we can offer two options: keep your current prices for six more months if you sign a 12-month agreement, or phase the increase in two steps of 4 per cent.\n\nCould we discuss this on a short call next Tuesday or Wednesday?\n\nBest regards,\nNeha Joshi" },
-  { t: "Project Tool or Spreadsheets?", kind: "email", task: "Your 15-person team tracks projects in shared spreadsheets. Write an email to your manager recommending whether to adopt a paid project-management tool. Weigh the trade-offs and address the strongest counter-argument.", min: 80, max: 170, time: 180, pts: [
+  { t: "Project Tool or Spreadsheets?", kind: "long", task: "Your 15-person team tracks projects in shared spreadsheets. Write an email to your manager recommending whether to adopt a paid project-management tool. Weigh the trade-offs and address the strongest counter-argument.", min: 100, max: 180, pts: [
     ["clear recommendation", /recommend|suggest|propose|best option|should/i],
     ["benefits", /visib|track|deadline|automat|report|real-?time|version/i],
     ["drawbacks or trade-offs", /however|but|cost|risk|downside|trade-?off|learning curve/i],
     ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|training|trial/i],
     ["next step", /trial|pilot|next step|approve|demo|start/i]
   ], model: "Subject: Proposal – moving from spreadsheets to a project tool\n\nHi Suresh,\n\nI recommend adopting a paid project-management tool. Our spreadsheets now have five versions in circulation, deadlines are missed because updates are not visible, and we spend about three hours a week preparing status reports manually. A tool would give real-time visibility, automatic reminders and one-click reports.\n\nThe trade-off is a cost of roughly ₹15,000 a month and a short learning curve.\n\nThe strongest counter-argument is that the team may not adopt it. To address this, I suggest a one-month free trial with one project, a short training session and a review of the time saved before we commit.\n\nIf you approve, I can start the trial next Monday.\n\nThanks,\nDivya" },
-  { t: "Follow-up After a Client Meeting", kind: "email", task: "After today's meeting with a client, Ms. Lopez, about redesigning her company's website, write a follow-up email summarising what was agreed, listing next steps with owners and dates, and confirming the next meeting.", min: 80, max: 170, time: 180, pts: [
+  { t: "Follow-up After a Client Meeting", kind: "long", task: "After today's meeting with a client, Ms. Lopez, about redesigning her company's website, write a follow-up email summarising what was agreed, listing next steps with owners and dates, and confirming the next meeting.", min: 100, max: 180, pts: [
     ["thanks and context", /thank|meeting|today|discussion/i],
     ["summarises agreements", /agreed|decided|confirm|scope|summary/i],
     ["next steps with owners", /will|owner|responsible|(our|your) team|by (monday|tuesday|wednesday|thursday|friday|\d)/i],
     ["dates or deadlines", /\d+ (june|july|august|may|april)|monday|tuesday|wednesday|thursday|friday|by the/i],
     ["confirms next meeting", /next meeting|follow-?up call|see you|meet (again|on)/i]
   ], model: "Subject: Summary and next steps – website redesign meeting\n\nDear Ms. Lopez,\n\nThank you for your time today. Here is a summary of what we agreed.\n\nAgreed:\n- The new site will have five main pages and a blog.\n- Mobile users are the top priority.\n- The launch target is 30 September.\n\nNext steps:\n1. Your team will send brand guidelines and product photos by Friday, 12 July.\n2. Our designer, Omar, will share two homepage concepts by 19 July.\n3. I will send the detailed project plan and budget by 15 July.\n\nOur next meeting is confirmed for Tuesday, 23 July, at 11 a.m. to review the concepts.\n\nPlease let me know if I have missed anything.\n\nKind regards,\nAnkit Bose" },
-  { t: "Learning Something New Quickly", kind: "interview", task: "Tell me about a time you had to learn a new skill or tool quickly. How did you approach it, and how did it go?", min: 60, max: 140, time: 120, pts: [
-    ["describes what you had to learn", /learn|new (tool|skill|language|software)|never used|unfamiliar/i],
-    ["the time pressure", /days|week|quickly|deadline|short time|urgent/i],
-    ["your approach", /i (started|watched|practised|practiced|built|asked|broke|followed|read)/i],
-    ["the result", /result|managed|delivered|completed|able to|in the end|now i/i]
-  ], model: "In my internship, I was asked to build a dashboard in Power BI, which I had never used, and the demo was in five days. I first watched a two-hour beginner course to understand the basics, then broke the task into small pieces: connecting the data, building three key charts and adding filters. Instead of trying to learn everything, I learned each feature only when I needed it, and I asked a senior colleague for 15 minutes each day to review my progress. I delivered the dashboard a day early, and the team still uses it. I learned that focused practice on a real task beats passive learning." },
-  { t: "One Big Project or Several Small Ones?", kind: "interview", task: "Would you rather spend a year working on one large project or on several short projects? Explain your choice and describe a situation where you would choose the other.", min: 60, max: 140, time: 120, pts: [
-    ["clear choice", /i (would|'d) (rather|prefer|choose)|i prefer|i think|i believe|my choice/i],
-    ["reasons", /because|since|this (helps|allows|means)|reason/i],
-    ["an example", /for example|for instance|such as|like when|in my/i],
-    ["when the other is better", /however|but|on the other hand|unless|would choose|in a (situation|case)/i]
-  ], model: "I would rather work on several short projects in my first year, because each one would expose me to different clients, technologies and teams, and I would learn how to start and finish work cleanly several times. For example, a three-month project in testing followed by one in data reporting would show me which area I enjoy most. However, I would choose one large project if it offered deep ownership of an important system, such as a core banking platform, where seeing the full life cycle from design to support would teach lessons that short projects cannot." }
+  { kind: "long", min: 100, max: 180, t: "Selling a new mobile phone to a customer", task: "You work in customer relations for a mobile phone company. Write a formal email to an existing customer introducing your new smartphone. Include who you are, two or three key benefits, a special offer with a deadline, and how to buy.", pts: [
+    ["who you are / why writing", /customer|writing|as a|our|valued/i],
+    ["benefits", /battery|camera|charg|display|storage|fast|benefit/i],
+    ["offer and deadline", /offer|discount|₹|rs\.?|until|before|valid|last date/i],
+    ["how to buy", /reply|call|visit|store|book|order|link|website/i]
+  ], model: "Subject: Early access to the Nova X5 – offer for existing customers\n\nDear Mr. Rao,\n\nAs a Nova customer since 2023, you can now upgrade to our new Nova X5 before it goes on general sale on 15 January.\n\nThe X5 suits people who use their phone for work all day. Its battery lasts up to two days, it charges to 60% in 20 minutes, and its camera takes clear photos even in low light.\n\nUntil 10 January, existing customers get the X5 for ₹24,999 instead of ₹29,999, plus an exchange bonus of up to ₹3,000 on their current phone. Delivery is free, and you can return it within 7 days if you are not satisfied.\n\nTo book yours, reply to this email or call me on 98200 45671 between 10 a.m. and 6 p.m.\n\nKind regards,\nSneha Kapoor\nCustomer Relations, Nova Mobiles" },
+  { kind: "long", min: 100, max: 180, t: "Extended warranty for a laptop customer", task: "A customer bought a laptop from your company last year, and their warranty ends next month. Write a formal email offering your extended-warranty plan. Include what it covers, the price, the deadline and how to sign up.", pts: [
+    ["warranty ending", /warranty|expire|ends|next month/i],
+    ["what it covers", /cover|repair|battery|screen|damage|parts/i],
+    ["price", /₹|rs\.?|price|cost|per year/i],
+    ["how to sign up / deadline", /sign up|reply|call|link|before|by \d|until/i]
+  ], model: "Subject: Your laptop warranty ends on 28 February – extend it today\n\nDear Ms. Iyer,\n\nThank you for choosing a Zenbook from TechKart last year. Your standard warranty ends on 28 February, and we would like to help you stay protected.\n\nOur Care+ plan extends your warranty by two years. It covers all hardware faults, one battery replacement and accidental screen damage, with free pick-up and drop for repairs.\n\nThe plan costs ₹3,499 for two years. If you sign up before 20 February, we will add a free laptop sleeve.\n\nTo sign up, reply to this email with your invoice number, or call our support team on 1800 200 5566 (9 a.m.–9 p.m.).\n\nWarm regards,\nRakesh Menon\nCustomer Care, TechKart" },
+  { kind: "long", min: 100, max: 180, t: "Bulk tablet order for a corporate client", task: "Write a formal email to a corporate client's procurement manager proposing a bulk order of your company's new tablets for their sales team. Include the product, why it suits their team, a discount for 50 or more units, and a next step.", pts: [
+    ["the product", /tablet|model|device/i],
+    ["why it suits them", /sales team|field|battery|light|customer|present/i],
+    ["bulk discount", /discount|%|50|units|bulk/i],
+    ["next step", /demo|meeting|call|quote|reply|visit/i]
+  ], model: "Subject: Proposal – Orbit Tab 11 for your sales team\n\nDear Mr. Khanna,\n\nThank you for meeting us last week. As discussed, I am sharing a proposal for equipping your 60-member sales team with our new Orbit Tab 11.\n\nThe tablet weighs 480 grams, runs for 12 hours on one charge and works offline with your CRM app, so your team can take orders even at sites with poor network.\n\nFor orders of 50 units or more, we offer a 15% discount, free setup of your apps on every device, and next-day replacement for faulty units in the first year.\n\nCould we arrange a 30-minute demo for your sales heads next week? Please let me know a suitable day, and I will bring two sample devices.\n\nKind regards,\nPriya Nair\nEnterprise Sales, Orbit Devices" },
+  { kind: "long", min: 100, max: 180, t: "Win back a customer who cancelled", task: "A customer cancelled their broadband subscription last month because of slow speeds. Write a formal email inviting them back. Acknowledge the problem, explain what has improved, make an offer and give a clear way to return.", pts: [
+    ["acknowledge the problem", /sorry|apolog|understand|slow/i],
+    ["what has improved", /upgrad|improv|new|now|faster|fibre|fiber/i],
+    ["an offer", /offer|free|discount|₹|month/i],
+    ["how to return", /reply|call|click|link|visit|reactivat/i]
+  ], model: "Subject: Faster broadband in your area – an offer to welcome you back\n\nDear Mr. Thomas,\n\nWe are sorry that slow speeds led you to cancel your SwiftNet connection last month. You were right to expect better.\n\nSince then, we have upgraded our network in Koramangala to fibre. Customers in your area now get steady speeds of 150 Mbps, even in the evening.\n\nIf you return before 31 January, your first two months are free, and there is no installation charge. After that, the plan costs ₹799 per month.\n\nTo reactivate your connection, simply reply to this email or call me directly on 98450 11223. I will arrange the visit at a time that suits you.\n\nSincerely,\nKiran Rao\nCustomer Retention, SwiftNet" },
+  { kind: "short", min: 35, max: 60, t: "Asking a batchmate for help", task: "Your Data Structures assignment is due on Wednesday, and you are stuck. Write an email to Meera, a batchmate known for coding, asking for help. Include what you have tried, where you are stuck, a suggested time to study together, and appreciation for her time and expertise. Tone: polite and appreciative.", pts: [
+    ["what you tried", /tried|attempt|watched|read|textbook|video/i],
+    ["where you are stuck", /stuck|problem|error|crash|can't|cannot|confus/i],
+    ["a time to meet", /\d|tomorrow|monday|tuesday|evening|morning|library|call/i],
+    ["appreciation", /thank|appreciat|grateful|you explain|your help/i]
+  ], model: "Subject: Help with DS assignment\n\nHi Meera,\n\nI'm stuck on the linked-list question in our Data Structures assignment. I've tried the textbook examples and two videos, but my delete function still crashes. Could we study together tomorrow at 4 p.m. in the library? Thanks a lot; you explain coding really well.\n\nRahul" },
+  { kind: "short", min: 35, max: 60, t: "Diwali greetings to your team", task: "Write a short, informal email to your team members wishing them a happy Diwali. Thank them for their work this quarter and add a personal touch.", pts: [
+    ["Diwali wishes", /diwali|festival|wish/i],
+    ["thanks for their work", /thank|grateful|appreciat/i],
+    ["personal touch", /famil|sweet|safe|enjoy|rest|break|celebrat/i],
+    ["friendly close", /cheers|regards|see you|warm|best/i]
+  ], model: "Subject: Happy Diwali, team!\n\nHi everyone,\n\nWishing you and your families a very happy Diwali! Thank you for all the late evenings this quarter; the release went out on time because of you. Enjoy the sweets, stay safe with the crackers and take a proper break.\n\nCheers,\nAnkit" },
+  { kind: "short", min: 35, max: 60, t: "Leaving early on Friday", task: "Email your team lead asking to leave two hours early on Friday for a medical appointment. Say how your work will be covered.", pts: [
+    ["the request", /leave|early|request|permission/i],
+    ["reason", /doctor|medical|appointment|hospital/i],
+    ["work covered", /cover|complete|finish|handover|hand over|will be done/i],
+    ["polite close", /thank|regards|let me know|please/i]
+  ], model: "Subject: Leaving early on Friday\n\nHi Kavya,\n\nMay I leave at 4 p.m. this Friday for a medical appointment? I'll finish the test report by 2 p.m., and Arjun has agreed to cover any urgent tickets after I leave. Please let me know if that works.\n\nThanks,\nSameer" },
+  { kind: "short", min: 35, max: 60, t: "Farewell lunch invitation", task: "Invite your teammates to a farewell lunch for a colleague, Neha, who is leaving next week. Give the day, time and place, and ask them to confirm.", pts: [
+    ["the occasion", /farewell|leaving|last day/i],
+    ["day and time", /monday|tuesday|wednesday|thursday|friday|\d/i],
+    ["place", /restaurant|cafe|café|canteen|at |venue/i],
+    ["ask to confirm", /confirm|let me know|reply|rsvp/i]
+  ], model: "Subject: Farewell lunch for Neha – Thursday\n\nHi team,\n\nNeha's last day is next Friday, so let's take her out for lunch on Thursday at 1 p.m. at Spice Court, near the office. Please reply by Tuesday so I can book a table.\n\nThanks,\nRitu" },
+  { kind: "short", min: 35, max: 60, t: "Congratulating a colleague", task: "A colleague, Imran, has just been promoted to team lead. Write him a short email to congratulate him and mention something he did well.", pts: [
+    ["congratulations", /congrat|well done|great news/i],
+    ["the promotion", /promot|team lead|new role/i],
+    ["something specific", /when you|helped|your work|project|always/i],
+    ["warm close", /best|regards|cheers|wishes|good luck/i]
+  ], model: "Subject: Congratulations, Imran!\n\nHi Imran,\n\nCongratulations on becoming team lead! You deserve it. The way you helped all of us during the payment migration last month showed you're already leading the team. Looking forward to working with you in your new role.\n\nBest wishes,\nPooja" },
+  { kind: "short", min: 35, max: 60, t: "Asking a friend for class notes", task: "You missed two lectures because you were unwell. Email a classmate, Arjun, asking for his notes, and offer to return the favour.", pts: [
+    ["why you missed", /unwell|sick|ill|fever|missed/i],
+    ["the request", /notes|share|send/i],
+    ["which lectures", /lecture|class|monday|tuesday|wednesday|thursday|friday|\d/i],
+    ["offer / thanks", /return|favour|favor|thank|help you/i]
+  ], model: "Subject: Notes for Tuesday and Wednesday\n\nHi Arjun,\n\nI was down with a fever and missed Tuesday's and Wednesday's DBMS lectures. Could you share your notes when you're free? I'll return them by Friday, and I'm happy to help you with the Java lab in return.\n\nThanks,\nSiddharth" },
+  { kind: "short", min: 35, max: 60, t: "Thanking a mentor", task: "Write a short email to your internship mentor thanking them on your last day. Mention one thing you learned from them.", pts: [
+    ["thanks", /thank|grateful|appreciat/i],
+    ["last day", /last day|internship|ending|end of/i],
+    ["what you learned", /learn|taught|showed|helped me/i],
+    ["staying in touch", /touch|connect|again|future|hope/i]
+  ], model: "Subject: Thank you\n\nDear Mr. Fernandes,\n\nToday is my last day, and I wanted to thank you for your guidance. You taught me to write test cases before coding, and I'll keep doing that. I hope we can stay in touch.\n\nRegards,\nAnanya" },
+  { kind: "short", min: 35, max: 60, t: "Rescheduling a study session", task: "You had planned a study session with friends on Saturday, but something has come up. Email them to move it, suggest a new time, and apologise.", pts: [
+    ["apology", /sorry|apolog/i],
+    ["the change", /move|resched|cancel|can't|cannot|change/i],
+    ["new time", /sunday|monday|\d|evening|morning/i],
+    ["ask to confirm", /confirm|let me know|works|okay|ok\?/i]
+  ], model: "Subject: Study session moved to Sunday\n\nHi all,\n\nSorry, a family function has come up on Saturday, so I can't make our study session. Could we move it to Sunday at 11 a.m. at the same place? Let me know if that works for everyone.\n\nThanks,\nMeghna" }
 ];
 
 </script>
@@ -1251,12 +1257,12 @@ const stemHTML = t => esc(t).replace(/\[\[(.*?)\]\]/g, '<u class="ul">$1</u>');
 const words = t => (t.trim().match(/[A-Za-z0-9'’-]+/g) || []).length;
 const L = 'ABCDE';
 const SECTIONS = [
-  { id: 'situational', name: 'Situational / Professional Communication', short: 'Situational', n: 6, cls: 'n1', icon: '💬', intro: ['Each question describes a workplace situation: an email, a chat, a call or a public statement.', 'Choose the response that is accurate, professional and right for the audience. Every option sounds polite; look for the one that does not blame, guess, over-promise or leak information.'] },
-  { id: 'reading', name: 'Reading Comprehension', short: 'Reading', n: 6, cls: 'n2', icon: '📄', intro: ['Read the passage carefully; it stays visible next to each question.', 'Questions test the main idea, the author\'s purpose, details, inference and word meaning.'] },
-  { id: 'grammar', name: 'Grammar & Sentence Improvement', short: 'Grammar', n: 8, cls: 'n3', icon: '✍️', intro: ['Most questions show a sentence with an underlined part. Choose the best replacement; option A keeps the original wording, so pick A if nothing needs to change.', 'Some questions ask you to choose the correct version of a whole sentence.'] },
-  { id: 'listening', name: 'Listening Comprehension', short: 'Listening', n: 4, cls: 'n4', icon: '🎧', intro: ['Press play to hear the audio clip. You can play it at most 2 times per question.', 'Use headphones and take notes if you like.'] },
-  { id: 'spoken', name: 'Spoken Communication Simulation', short: 'Speaking', n: 2, cls: 'n5', icon: '🎤', intro: ['You get 30 seconds to prepare, then up to 2 minutes to speak.', 'Speak clearly for at least 100 words. Your speech is transcribed live.'] },
-  { id: 'writing', name: 'Written & Timed Communication', short: 'Writing', n: 3, cls: 'n6', icon: '📝', intro: ['Three timed written answers: a business or economics concept (2:00), an email (3:00) and an interview question (2:00).', 'The timer starts when the question opens. When it reaches 00:00 the answer box locks and your text is kept.'] }
+  { id: 'situational', name: 'Situational Awareness & Response (Chat/Email)', short: 'Situational', n: 6, cls: 'n1', icon: '💬', intro: ['Each question shows a workplace chat or email. Choose the best reply.', 'Every option sounds polite; pick the one that is honest, specific and right for the reader, without blaming, guessing or over-promising.'] },
+  { id: 'reading', name: 'Workplace Reading Comprehension', short: 'Reading', n: 4, cls: 'n2', icon: '📄', intro: ['One long passage with four questions. It stays visible next to each question.', 'Read the questions first, then find the sentence that answers each one.'] },
+  { id: 'listening', name: 'Workplace Listening Comprehension', short: 'Listening', n: 4, cls: 'n3', icon: '🎧', intro: ['One audio clip with four questions. You can play it at most 2 times per question here; prepare as if you get only one play.', 'Note numbers, dates, names and decisions as you listen.'] },
+  { id: 'spoken', name: 'Spoken Communication Simulation', short: 'Speaking', n: 2, cls: 'n4', icon: '🎤', intro: ['Thinking time is 30 seconds for the first question and 60 seconds for the second; then you speak once, with no re-recording.', 'Cover every point in the prompt, in order, and close clearly. Your speech is transcribed live.'] },
+  { id: 'writing', name: 'Business Communication Writing', short: 'Writing', n: 2, cls: 'n5', icon: '📧', intro: ['Two emails: a short one of at most 60 words (usually informal) and a formal one of at most 180 words.', 'Write in your own words. The real test checks for plagiarism and AI-written text.'] },
+  { id: 'grammar', name: 'Grammar & Sentence Correction', short: 'Grammar', n: 10, cls: 'n6', icon: '✍️', intro: ['Choose the correct version of each sentence, or “No correction required”.', 'Some questions show an underlined part: choose its best replacement (option A keeps the original).'] }
 ];
 const DUR = 60 * 60 * 1000;
 
@@ -1336,18 +1342,15 @@ function buildItems(mode, section) {
   const gU = shuffle(GRAMMAR.map((x, i) => i).filter(isU)), gC = shuffle(GRAMMAR.map((x, i) => i).filter(i => !isU(i)));
   const addG = (nu, nc) => shuffle(gU.slice(0, nu).concat(gC.slice(0, nc))).forEach(i => items.push({ sec: 'grammar', type: 'mcq', gi: i }));
   const addS = n => shuffle(SITUATIONAL.map((x, i) => i)).slice(0, n).forEach(i => items.push({ sec: 'situational', type: 'mcq', si: i }));
-  const addR = minQ => { const p = shuffle(READING.map((x, i) => i).filter(i => READING[i].qs.length >= minQ))[0]; READING[p].qs.forEach((q, k) => items.push({ sec: 'reading', type: 'mcq', rp: p, rq: k })); };
-  const addL = (nc, per) => shuffle(LISTENING.map((x, i) => i)).slice(0, nc).forEach(c => shuffle(LISTENING[c].qs.map((x, i) => i)).slice(0, per).sort((a, b) => a - b).forEach(q => items.push({ sec: 'listening', type: 'mcq', lc: c, lq: q })));
+  // one passage with four questions, as in the test
+  const addR = () => { const p = shuffle(READING.map((x, i) => i))[0]; shuffle(READING[p].qs.map((x, k) => k)).slice(0, 4).sort((a, b) => a - b).forEach(k => items.push({ sec: 'reading', type: 'mcq', rp: p, rq: k })); };
+  // one audio clip with four questions
+  const addL = () => { const c = shuffle(LISTENING.map((x, i) => i))[0]; LISTENING[c].qs.forEach((q, k) => items.push({ sec: 'listening', type: 'mcq', lc: c, lq: k })); };
   const addP = n => shuffle(SPOKEN.map((x, i) => i)).slice(0, n).forEach(i => items.push({ sec: 'spoken', type: 'speak', pi: i }));
-  // one business concept (2:00), one email (3:00), one interview answer (2:00), as in the written part of the exam
-  const addW = () => ['concept', 'email', 'interview'].forEach(k => items.push({ sec: 'writing', type: 'write', wi: shuffle(WRITING.map((x, i) => i).filter(i => WRITING[i].kind === k))[0] }));
-  if (mode === 'full') {
-    addS(6); addR(6); addG(6, 2); addL(2, 2);
-    // always include the "introduce yourself" prompt, as in the real pattern
-    const others = shuffle(SPOKEN.map((x, i) => i).filter(i => i !== 0));
-    items.push({ sec: 'spoken', type: 'speak', pi: 0 }, { sec: 'spoken', type: 'speak', pi: others[0] });
-    addW();
-  } else ({ grammar: () => addG(6, 4), situational: () => addS(6), reading: () => addR(4), listening: () => addL(1, 3), spoken: () => addP(1), writing: () => addW() })[section]();
+  // email 1: short (max 60 words), email 2: formal (max 180 words)
+  const addW = () => ['short', 'long'].forEach(k => items.push({ sec: 'writing', type: 'write', wi: shuffle(WRITING.map((x, i) => i).filter(i => WRITING[i].kind === k))[0] }));
+  if (mode === 'full') { addS(6); addR(); addL(); addP(2); addW(); addG(4, 6); }
+  else ({ grammar: () => addG(4, 6), situational: () => addS(6), reading: () => addR(), listening: () => addL(), spoken: () => addP(1), writing: () => addW() })[section]();
   return items;
 }
 function rawMCQ(it) {
@@ -1388,7 +1391,6 @@ function scoreSpeech(text, secs, typed, prompt) {
   return { total, parts, w };
 }
 function scoreWriting(text, task) {
-  if (task.kind && task.kind !== 'email') return scoreShort(text, task);
   const t = text.trim(), w = words(t), lines = t.split(/\n/).map(x => x.trim()).filter(Boolean);
   const body = lines.filter(x => !/^(subject|to|from|date|cc)\s*:/i.test(x));
   const cov = task.pts.filter(p => p[1].test(t));
@@ -1408,23 +1410,6 @@ function scoreWriting(text, task) {
   ];
   const total = Math.min(100, parts.reduce((a, p) => a + p[1], 0));
   return { total, parts, w };
-}
-
-function scoreShort(text, task) {
-  const t = text.trim(), w = words(t), cov = task.pts.filter(p => p[1].test(t));
-  const links = (t.match(CONNECT) || []).length, sents = (t.match(/[.!?](\s|$)/g) || []).length;
-  const informal = (t.match(/\b(u|ur|pls|plz|thx|gonna|wanna|lol|btw)\b|!!+/gi) || []).length, lowerI = (t.match(/(^|\s)i(\s|'|’)/g) || []).length;
-  const inRange = w >= task.min && w <= task.max, near = w >= task.min * 0.7 && w <= task.max * 1.25;
-  const parts = [
-    ['Required content', w ? Math.round(50 * cov.length / task.pts.length) : 0, 50, `${cov.length}/${task.pts.length}: ${task.pts.map(p => (p[1].test(t) ? '✓ ' : '✕ ') + p[0]).join(', ')}`],
-    ['Organisation & linking words', !w ? 0 : Math.min(20, (sents >= 4 ? 10 : sents >= 2 ? 5 : 0) + Math.min(10, links * 3)), 20, `${sents} sentence(s), ${links} linking word(s) such as because, however, for example`],
-    ['Length in range', inRange ? 15 : near ? 8 : 0, 15, `${w} words (target ${task.min}–${task.max})`],
-    ['Professional tone & mechanics', !w ? 0 : Math.max(0, 15 - informal * 4 - lowerI * 2), 15, informal || lowerI ? `${informal} informal item(s), ${lowerI} lowercase “i”` : 'no issues found']
-  ];
-  // an answer that misses the task's content cannot earn full marks for form alone
-  const k = 0.4 + 0.6 * cov.length / task.pts.length;
-  for (let i = 1; i < parts.length; i++) parts[i][1] = Math.round(parts[i][1] * k);
-  return { total: Math.min(100, parts.reduce((a, p) => a + p[1], 0)), parts, w };
 }
 
 /* ---------------- state & timer ---------------- */
@@ -1561,8 +1546,8 @@ function renderSpeak(it) {
     return;
   }
   // prep phase
-  let prep = 30;
-  $('#spArea').innerHTML = `<div class="rec"><b>Preparation time: <span id="prep">30</span>s</b><button class="btn ghost" id="skipPrep">Start speaking now</button></div><div class="transcript" id="trans"><span class="interim">Your live transcript will appear here.</span></div><div class="counter"><span>Words: <b id="wc">0</b> / 100 minimum</span><div class="bar2"><i id="wbar" style="width:0"></i></div><span id="recTime"></span></div>`;
+  let prep = T.items.slice(0, T.idx).some(x => x.sec === 'spoken') ? 60 : 30;
+  $('#spArea').innerHTML = `<div class="rec"><b>Thinking time: <span id="prep">${prep}</span>s</b><button class="btn ghost" id="skipPrep">Start speaking now</button></div><div class="transcript" id="trans"><span class="interim">Your live transcript will appear here.</span></div><div class="counter"><span>Words: <b id="wc">0</b> / 100 minimum</span><div class="bar2"><i id="wbar" style="width:0"></i></div><span id="recTime"></span></div>`;
   const pt = setInterval(() => { prep--; if ($('#prep')) $('#prep').textContent = prep; if (prep <= 0) { clearInterval(pt); beginRec(); } }, 1000);
   T.timers.push(pt);
   $('#skipPrep').onclick = () => { clearInterval(pt); beginRec(); };
@@ -1597,40 +1582,23 @@ function renderSpeak(it) {
 
 /* writing */
 function renderWrite(it) {
-  const w = WRITING[it.wi], practice = T.mode === 'practice', email = w.kind === 'email';
-  const kindLabel = { concept: 'Business / economics concept', email: 'Email / customer communication', interview: 'Personal / interview question' }[w.kind];
-  const guide = email ? 'Structure: Subject → Greeting → Opening → Key message → Call to action → Sign-off.'
-    : w.kind === 'concept' ? 'Structure: define the idea in plain words → explain how it works → give an example → say what it means for the business.'
-    : 'Structure: situation → what you did (or your view) → the result or reason → what you learned.';
-  $('#stage').innerHTML = `<div class="qcard"><div class="qhead"><span class="qno">${T.idx + 1}.</span>${chip(it.sec)}<b>${esc(w.t)}</b><span class="wtimer" id="wtime">${fmtT(w.time)}</span></div>
-    <div class="task"><div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">${kindLabel} · ${w.time / 60} min</div>${esc(w.task)}<div style="margin-top:6px;font-size:13px;color:var(--muted)">Aim for <b>${w.min}–${w.max}</b> words. ${guide}</div></div>
-    <textarea class="write" id="wr" spellcheck="true" placeholder="${email ? 'Subject: …&#10;&#10;Dear …,&#10;&#10;' : 'Write your answer here…'}"></textarea>
-    <div class="counter"><span>Words: <b id="wc">0</b> (${w.min}–${w.max})</span><div class="bar2"><i id="wbar" style="width:0"></i></div></div>
+  const w = WRITING[it.wi], practice = T.mode === 'practice', short = w.kind === 'short';
+  $('#stage').innerHTML = `<div class="qcard"><div class="qhead"><span class="qno">${T.idx + 1}.</span>${chip(it.sec)}<b>${esc(w.t)}</b></div>
+    <div class="task"><div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">${short ? 'Email 1 · short · max 60 words' : 'Email 2 · formal · max 180 words'}</div>${esc(w.task)}<div style="margin-top:6px;font-size:13px;color:var(--muted)">Word limit: <b>${short ? 'up to 60' : 'up to 180'}</b> words (aim for ${w.min}–${w.max}). Structure: Subject → Greeting → Purpose → Every point asked → Request or next step → Closing and name. Write in your own words.</div></div>
+    <textarea class="write" id="wr" spellcheck="true" placeholder="Subject: …&#10;&#10;${short ? 'Hi …' : 'Dear …'},&#10;&#10;"></textarea>
+    <div class="counter"><span>Words: <b id="wc">0</b> / ${w.max}</span><div class="bar2"><i id="wbar" style="width:0"></i></div></div>
     <div id="solBox"></div>
-    <div class="foot"><span class="hint" id="whint">${practice ? 'The timer has started. Submit to see your score and a sample answer.' : 'The timer has started. When it reaches 00:00 the box locks and your answer is kept.'}</span><button class="btn" id="nextBtn" disabled>${practice ? 'Check my answer' : T.idx === T.items.length - 1 ? 'Finish' : 'Save & Next →'}</button></div></div>`;
+    <div class="foot"><span class="hint">${practice ? 'Submit to see your score and a sample answer.' : 'Stay within the word limit; going over loses marks.'}</span><button class="btn" id="nextBtn" disabled>${practice ? 'Check my answer' : T.idx === T.items.length - 1 ? 'Finish' : 'Save & Next →'}</button></div></div>`;
   const ta = $('#wr');
   ta.oninput = () => { const n = words(ta.value); $('#wc').textContent = n; $('#wc').className = n < w.min ? 'low' : n > w.max ? 'over' : 'ok'; $('#wbar').style.width = Math.min(100, n / w.max * 100) + '%'; $('#wbar').style.background = n > w.max ? 'var(--bad)' : n < w.min ? 'var(--warn)' : 'var(--ok)'; $('#nextBtn').disabled = n < 1; };
-  // per-question countdown, as in the timed written part of the exam
-  const until = now() + w.time * 1000;
-  T.timers = T.timers || [];
-  const iv = setInterval(() => {
-    const left = Math.max(0, Math.ceil((until - now()) / 1000));
-    const el = $('#wtime'); if (!el) return clearInterval(iv);
-    el.textContent = fmtT(left); el.classList.toggle('low', left <= 15);
-    if (left <= 0) { clearInterval(iv); if (!ta.readOnly) { ta.readOnly = true; $('#nextBtn').disabled = false;
-      if (practice) { $('#whint').innerHTML = "Time's up — in the real test your answer would be submitted now. <button class=\"btn ghost\" id=\"keepW\" style=\"padding:4px 12px;font-size:13px;margin-left:6px\">Keep writing (practice)</button>"; $('#keepW').onclick = () => { ta.readOnly = false; ta.focus(); $('#whint').textContent = 'Practice mode: take the time you need, then check your answer.'; $('#nextBtn').disabled = words(ta.value) < 1; }; }
-      else $('#whint').textContent = "Time's up. Your answer is locked and kept — continue to the next question."; } }
-  }, 250);
-  T.timers.push(iv);
   ta.focus();
   $('#nextBtn').onclick = () => {
     const sc = scoreWriting(ta.value, w);
     T.ans[T.idx] = { text: ta.value, score: sc.total / 100, detail: sc };
-    if (practice && !$('#solBox').innerHTML) { clearInterval(iv); ta.readOnly = true; $('#solBox').innerHTML = rubricHTML('Your writing score', sc.total, sc.parts) + `<details open style="margin-top:10px"><summary><b>Sample answer</b></summary><pre class="model">${esc(w.model)}</pre></details>`; $('#nextBtn').textContent = 'Continue →'; }
+    if (practice && !$('#solBox').innerHTML) { ta.readOnly = true; $('#solBox').innerHTML = rubricHTML('Your writing score', sc.total, sc.parts) + `<details open style="margin-top:10px"><summary><b>Sample answer</b> (write your own version; never copy a sample)</summary><pre class="model">${esc(w.model)}</pre></details>`; $('#nextBtn').textContent = 'Continue →'; }
     else next();
   };
 }
-function fmtT(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function rubricHTML(title, total, parts) {
   return `<div class="sol"><h5>${title}: ${total}/100</h5><table class="rub">${parts.map(p => `<tr><td>${esc(p[0])}${p[3] ? `<br><small style="color:var(--muted)">${esc(p[3])}</small>` : ''}</td><td>${p[1]}/${p[2]}</td></tr>`).join('')}</table></div>`;
 }
@@ -1663,7 +1631,7 @@ function finish(timeUp) {
     <p class="hint" style="color:var(--muted);margin:8px 0 0">Overall = average of the ${dims.length} dimension score${dims.length > 1 ? 's' : ''}. The dashed line on each bar marks the 75% target. This is a practice estimate, not an official CEFR certification.</p></div></div>
     <div class="dims">${dims.map(d => `<div class="dim"><div class="t"><span><span class="num ${d.S.cls}" style="display:inline-grid;width:22px;height:22px;font-size:12px;border-radius:6px;margin-right:6px">${SECTIONS.indexOf(d.S) + 1}</span>${d.S.name}</span><b>${d.pct}%</b></div><div class="b"><i style="width:${d.pct}%;background:${color(d.pct)}"></i></div></div>`).join('')}</div>`;
   const weakest = dims.slice().sort((a, b) => a.pct - b.pct)[0];
-  const TIPS = { grammar: 'For underlined questions, read the whole sentence before choosing: check agreement with the real subject, parallel structure, modifiers, tense sequence and confusable words (affect/effect, fewer/less). Remember that A (no change) can be right. Also revise subject–verb agreement (each/one of/neither…nor), tense with time words (since/for/yesterday), fixed prepositions (good at, insist on, comprise) and redundant phrases (revert back, discuss about).', situational: 'Pick answers that acknowledge the issue, take ownership, stay factual, give a specific next step with a time, and follow policy (security, confidentiality, escalation).', reading: 'Read the question first, then scan the passage for evidence. For inference questions, choose the option the passage supports — not the one that merely repeats its words.', listening: 'On the first play, listen for the overall situation. On the second play, focus on numbers, dates, names and decisions. Note down key facts as you listen.', spoken: 'Plan quickly: opening, 2–3 points with an example, and a conclusion. Use linking words (firstly, for example, however, finally), avoid fillers, and keep a steady pace of 120–160 words per minute.', writing: 'Plan for 15 seconds before typing. Emails: Subject → Greeting → Purpose → Key points → Call to action → Sign-off. Concept answers: define → explain → example → business impact. Interview answers: situation → action → result → learning. Cover every point in the task and keep within the word range.' };
+  const TIPS = { grammar: 'For underlined questions, read the whole sentence before choosing: check agreement with the real subject, parallel structure, modifiers, tense sequence and confusable words (affect/effect, fewer/less). Remember that A (no change) can be right. Also revise subject–verb agreement (each/one of/neither…nor), tense with time words (since/for/yesterday), fixed prepositions (good at, insist on, comprise) and redundant phrases (revert back, discuss about).', situational: 'Pick answers that acknowledge the issue, take ownership, stay factual, give a specific next step with a time, and follow policy (security, confidentiality, escalation).', reading: 'Read the question first, then scan the passage for evidence. For inference questions, choose the option the passage supports — not the one that merely repeats its words.', listening: 'On the first play, listen for the overall situation. On the second play, focus on numbers, dates, names and decisions. Note down key facts as you listen.', spoken: 'Plan quickly: opening, 2–3 points with an example, and a conclusion. Use linking words (firstly, for example, however, finally), avoid fillers, and keep a steady pace of 120–160 words per minute.', writing: 'Email 1 (max 60 words): greeting, purpose, each point asked, a time or request, closing. Email 2 (max 180 words): subject, formal greeting, purpose in the first line, benefits or details, a clear offer or next step, sign-off. Use specific details and your own words; avoid stock phrases.' };
   h += `<div class="alert info" style="margin-top:16px"><b>Focus area: ${weakest.S.name} (${weakest.pct}%).</b> ${TIPS[weakest.S.id]}</div>`;
   // review
   for (const d of dims) {
@@ -1680,7 +1648,7 @@ function finish(timeUp) {
         h += `<div class="rvq"><div><b>Q${i + 1}. ${esc(p.t)}</b> — ${esc(p.prompt)}</div>${a ? `<div class="you">Score: ${a.detail.total}/100${a.typed ? ' (typed)' : ''}</div><div class="tscript">${esc(a.text) || '<i>No speech captured.</i>'}</div>${rubricHTML('Breakdown', a.detail.total, a.detail.parts)}` : '<div class="badc">Not answered</div>'}</div>`;
       } else {
         const w = WRITING[it.wi];
-        h += `<div class="rvq"><div><b>Q${i + 1}. ${esc(w.t)}</b> (${w.time / 60} min) — ${esc(w.task)}</div>${a ? `<div class="you">Score: ${a.detail.total}/100</div><pre class="model">${esc(a.text) || '(empty)'}</pre>${rubricHTML('Breakdown', a.detail.total, a.detail.parts)}` : '<div class="badc">Not answered</div>'}<details><summary><b>Model answer</b></summary><pre class="model">${esc(w.model)}</pre></details></div>`;
+        h += `<div class="rvq"><div><b>Q${i + 1}. ${esc(w.t)}</b> (max ${w.max} words) — ${esc(w.task)}</div>${a ? `<div class="you">Score: ${a.detail.total}/100</div><pre class="model">${esc(a.text) || '(empty)'}</pre>${rubricHTML('Breakdown', a.detail.total, a.detail.parts)}` : '<div class="badc">Not answered</div>'}<details><summary><b>Model answer</b></summary><pre class="model">${esc(w.model)}</pre></details></div>`;
       }
     }
     h += `</details>`;
