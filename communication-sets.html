@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication Assessment – Practice Sets</title>
+<style>
+  :root{
+    --navy:#12355b; --blue:#1d5f99; --blue2:#2f7dc0; --ink:#1f2933; --muted:#5b6673; --line:#d9e1ea;
+    --bg:#f4f6f9; --card:#fff; --green:#1e7b45; --green-bg:#eaf7ef; --green-line:#9fd8b4;
+    --red:#b3261e; --red-bg:#fdecea; --red-line:#f1b2ad; --amber:#9a6700; --amber-bg:#fff6dc; --amber-line:#f0d58a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:120px}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  button{font:inherit;cursor:pointer}
+  header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(16,40,70,.06)}
+  .bar{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .badge{background:var(--navy);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:4px 9px;border-radius:6px;white-space:nowrap}
+  .ttl{font-weight:700;color:var(--navy);font-size:16px;flex:1;min-width:200px}
+  .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctrl select,.seg button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;font-size:13px;color:var(--navy);font-weight:600}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{border:0;border-radius:0;padding:6px 10px}
+  .seg button.on{background:var(--navy);color:#fff}
+  nav.tabs{max-width:980px;margin:0 auto;padding:0 16px 8px;display:flex;gap:4px;overflow-x:auto}
+  nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:13px;font-weight:600;padding:5px 9px;border-radius:6px}
+  nav.tabs a:hover{background:#eaf1f8}
+  main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+  .intro h1{margin:0 0 4px;font-size:21px;color:var(--navy)}
+  .intro p{margin:6px 0;color:var(--muted)}
+  .tw{overflow-x:auto}
+  table.pat{border-collapse:collapse;width:100%;margin:10px 0 4px;font-size:13.5px}
+  table.pat th,table.pat td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  table.pat th{background:#f0f4f8;color:var(--navy)}
+  .part-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--blue);margin:26px 0 14px;padding-bottom:6px}
+  .part-h h2{margin:0;font-size:19px;color:var(--navy)}
+  .part-h span{font-size:13px;color:var(--muted);font-weight:600}
+  .sec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  .sec>h3{margin:0 0 12px;font-size:17px;color:var(--blue)}
+  .sec .hint{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+  .q{border:1px solid #e6ebf1;border-radius:9px;padding:14px 16px;margin-bottom:14px;background:#fff}
+  .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .qh b{color:var(--navy);font-size:14px}
+  .qtext{margin:0 0 10px}
+  .qtext .lab{color:var(--muted)}
+  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 12px;margin:7px 0;color:var(--ink)}
+  .opt:hover:not([disabled]){border-color:var(--blue2);background:#f5f9fd}
+  .opt[disabled]{cursor:default}
+  .opt .dot{flex:0 0 14px;height:14px;border:1.6px solid #8a97a6;border-radius:50%;margin-top:4px}
+  .opt.sel .dot{border:4px solid var(--navy)}
+  .opt.sel{border-color:var(--navy);background:#f1f5fa}
+  .opt.ok{border-color:var(--green-line);background:var(--green-bg);color:var(--green);font-weight:600}
+  .opt.ok .dot{border-color:var(--green)}
+  .opt.bad{border-color:var(--red-line);background:var(--red-bg);color:var(--red)}
+  .opt.bad .dot{border-color:var(--red)}
+  .fb{margin-top:8px;padding:9px 12px;border-radius:7px;font-size:14px}
+  .fb.ok{background:var(--green-bg);color:#17603a;border:1px solid var(--green-line)}
+  .fb.bad{background:var(--red-bg);color:#8c1d16;border:1px solid var(--red-line)}
+  .under{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+  .passage{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+  .passage h4{margin:0 0 8px;color:var(--navy)}
+  .passage p{margin:0 0 10px}
+  .passage p:last-child{margin:0}
+  .pn{display:inline-block;min-width:20px;font-size:11px;font-weight:700;color:var(--blue);vertical-align:top}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;font-size:13px;color:var(--navy);font-weight:600}
+  .mini:hover{border-color:var(--blue2);background:#f5f9fd}
+  .mini.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+  .mini.pri:hover{background:var(--blue)}
+  .mini[disabled]{opacity:.45;cursor:not-allowed}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+  .timer.run{background:#e8f1fb;color:var(--blue);border-color:#b8d3ee}
+  .timer.low{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+  textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;resize:vertical;color:var(--ink)}
+  textarea:focus{outline:2px solid #b8d3ee;border-color:var(--blue2)}
+  textarea[readonly]{background:#f6f7f9;color:#56606b}
+  .wrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .wrow .wc{flex:1;font-size:13px;color:var(--muted)}
+  .box{margin-top:10px;padding:11px 13px;border-radius:8px;font-size:14px;white-space:pre-wrap}
+  .box.sample{background:#f3f7fb;border:1px solid #cfe0f0}
+  .box.check{background:#fbfbf7;border:1px solid #e7e3c8;white-space:normal}
+  .box.up{background:var(--red-bg);border:1px solid var(--red-line);color:#8c1d16;white-space:normal}
+  .box.check ul{margin:6px 0 0;padding-left:20px}
+  .box.check li.y{color:var(--green)}
+  .box.check li.n{color:var(--red)}
+  .score{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .score div{flex:1;min-width:120px;background:#f5f8fb;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .score b{display:block;font-size:20px;color:var(--navy)}
+  .score span{font-size:12px;color:var(--muted)}
+  .foot{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .muted{color:var(--muted);font-size:13px}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 16px 30px}
+  @media (max-width:640px){
+    .card,.sec{padding:14px}
+    .q{padding:12px}
+    .ttl{font-size:15px}
+    html{scroll-padding-top:140px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="badge" id="setBadge">SET 1</span>
+    <span class="ttl">Communication Assessment</span>
+    <div class="ctrl">
+      <select id="setSel" aria-label="Choose set"></select>
+      <div class="seg" role="group" aria-label="Feedback mode">
+        <button data-mode="practice" title="See the answer as soon as you choose">Practice</button>
+        <button data-mode="exam" title="Answers are shown only after you submit Part A">Exam</button>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#s1">S1: Situational</a><a href="#s2">S2: Reading</a><a href="#s3">S3: Grammar</a>
+    <a href="#b1">B1: Business</a><a href="#b2">B2: Emails</a><a href="#b3">B3: Interview</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Unofficial practice material written for this site; not affiliated with any employer or assessment provider.</footer>
+
+<script>
+/* Communication practice sets — original content written for this practice tool.
+   Situational / reading options are written correct-first; the app places the correct option
+   in a balanced position. Grammar: o[0] is always the original (underlined) text, a = index of the correct option. */
+const SETS = [
+/* =============================== SET 1 =============================== */
+{
+ situational: [
+  { s: "A regional water utility must issue a boil-water advisory for three neighbourhoods after a routine test detects bacteria. The source is still being investigated. Draft the opening line of the public notice.", q: "Which line is best?",
+    o: ["“As a precaution, residents of the three affected areas should boil tap water until further notice.”",
+        "“Our water is completely safe, and this advisory is really only a formality that the regulators require.”",
+        "“A contractor's faulty pipework has contaminated the supply, and we are taking legal action.”",
+        "“Residents may wish to consider boiling water if they personally have concerns about it.”"],
+    e: "A public safety notice must give a clear, actionable instruction without speculating about the cause or downplaying the risk. Blaming a contractor before the investigation ends, calling the advisory a formality, or making the instruction optional all undermine safety and trust." },
+  { s: "A journalist emails to ask whether your company will lay off staff after losing a major contract. Leadership has not made any decision yet.", q: "What is the best response?",
+    o: ["“No decisions about staffing have been made, and employees will hear about any changes first.”",
+        "“Off the record, around two hundred roles will probably go by the end of this quarter.”",
+        "“Layoffs are completely ruled out, whatever happens with our future contracts from now on.”",
+        "“That contract was badly managed by the client, so any job losses would be entirely their fault.”"],
+    e: "The accurate answer states the facts (no decision yet) and shows respect for employees. Leaking speculative numbers, making a promise you cannot guarantee, or blaming the client publicly would damage credibility and relationships." },
+  { s: "A client's project manager writes that the dashboard you delivered is showing last month's numbers. Your team confirms that an overnight refresh job failed; the fix will take about two hours.", q: "Which first reply is most appropriate?",
+    o: ["“Thanks for flagging this. An overnight refresh failed; corrected data will be live within two hours.”",
+        "“The dashboard is working as designed, so please clear your browser cache and try once more.”",
+        "“We are so very sorry about this. It will never happen again, and this month's fee will be waived in full.”",
+        "“Our data team is very busy this week, but we will try to look into it as soon as we can.”"],
+    e: "A good first reply acknowledges the problem, gives the cause in one line and sets a concrete expectation. Dismissing a real fault, promising it will never recur (with an unapproved refund), or showing no ownership are all weaker responses." },
+  { s: "In a shared project channel that includes the client, a colleague posts a rough estimate as if it were the confirmed launch date. You know the date has not been agreed.", q: "What is the best response in the channel?",
+    o: ["“A quick clarification: 14 March is a working estimate for now. We'll confirm the date by Friday.”",
+        "“That date is wrong and should never have been posted here, so please delete it immediately.”",
+        "“Great news, everyone. 14 March it is, so let's all start planning the launch event right away.”",
+        "“Let's not discuss any dates at all until the whole project is completely finished, please.”"],
+    e: "Correcting the record briefly and neutrally, with a next step, protects the client relationship without embarrassing a colleague. Scolding publicly, confirming an unagreed date, or refusing to discuss timelines are unprofessional." },
+  { s: "Customers are posting angry comments because a payment app was down for 40 minutes during peak shopping hours. Service has been restored, and the cause (a failed database update) is known.", q: "What should the public post say?",
+    o: ["“Payments are working again. A failed update caused a 40-minute outage; we're sorry and reviewing safeguards.”",
+        "“A small number of users may have noticed brief delays, but nothing serious happened at any point.”",
+        "“Our engineers made a careless mistake, and the people responsible for it have now been removed from the team.”",
+        "“We are aware of the comments online and will respond to each customer individually in due course.”"],
+    e: "After an outage, the public needs the current status, a plain explanation, an apology and what is being done. Minimising the impact, blaming individual staff publicly, or giving no information at all increases frustration." },
+  { s: "Your manager asks you to present findings to senior leadership tomorrow, but one important dataset (the cost figures) will only arrive the day after.", q: "What is the best message to your manager?",
+    o: ["“I can present the trends tomorrow; the cost data lands Thursday, so shall I mark those figures provisional?”",
+        "“I'll present everything tomorrow and estimate the missing figures myself so the deck looks complete.”",
+        "“I'm afraid I can't present anything at all tomorrow, so please move the leadership meeting to next week instead.”",
+        "“Tomorrow is fine; leadership rarely checks the numbers closely, so the missing data won't matter.”"],
+    e: "The best message keeps the commitment where possible, is transparent about the gap and offers a sensible option. Inventing figures, refusing outright, or assuming leaders won't notice are poor professional judgement." }
+ ],
+ reading: {
+  title: "Moving city deliveries to the night",
+  p: [
+   "For decades, most city authorities restricted heavy delivery trucks to daytime hours, reasoning that night-time engine noise would disturb residents. A growing number of cities are now reversing that logic. Pilot programmes in several European and Asian cities have allowed supermarkets to receive deliveries between 10 p.m. and 6 a.m., provided that operators use quieter equipment: electric refrigeration units, rubber-lined roll cages and low-noise loading ramps.",
+   "The results have been striking. In one programme, a delivery that took 90 minutes in daytime traffic took 35 minutes at night, and fuel consumption per trip fell by nearly a quarter. Because trucks no longer competed with commuters, the number of vehicles double-parked on main roads during the morning rush also fell sharply.",
+   "Noise, however, remains the deciding factor. Planners found that complaints rarely came from engines; they came from short, sharp sounds such as metal cages hitting the pavement, reversing alarms and drivers talking near open windows. Programmes that succeeded therefore invested as much in training drivers as in buying equipment. In one city, complaints dropped by 70 per cent after crews replaced beeping reversing alarms with broadband ‘white noise’ alarms, which are audible near the truck but fade quickly with distance.",
+   "Retailers have their own reasons for caution. Night deliveries usually require a staff member to receive the goods, which adds wage costs, and some smaller shops cannot justify the expense. Several programmes have responded by installing secure, temperature-controlled lockers that drivers can fill without anyone on site.",
+   "Critics argue that the benefits may shrink if night deliveries become the norm, because night-time roads could themselves become congested. Supporters reply that the aim is not to move every delivery to the night, but to spread freight more evenly across the twenty-four-hour day."
+  ],
+  qs: [
+   { q: "What is the main purpose of the passage?",
+     o: ["To explain how night deliveries can work and what limits their success.", "To argue that all freight deliveries should now be moved to the night.", "To show that residents' complaints about noise are usually greatly exaggerated.", "To compare the fuel efficiency of electric and diesel delivery trucks."],
+     e: "The passage describes the benefits, the noise problem and retailers' concerns, ending with a balanced view. It explicitly says the aim is not to move every delivery to the night." },
+   { q: "Why does the author mention reversing alarms and metal cages?",
+     o: ["To show that noise came mainly from handling, not from engines.", "To prove that electric trucks are louder than diesel trucks at night.", "To suggest that drivers deliberately ignore local noise regulations.", "To explain why retailers prefer daytime deliveries for safety reasons."],
+     e: "Paragraph 3 says complaints “rarely came from engines” but from short, sharp sounds such as cages and alarms, which is why driver training mattered." },
+   { q: "According to the passage, what happened after crews switched to ‘white noise’ alarms?",
+     o: ["Complaints in one city fell by 70 per cent.", "Delivery times fell from 90 to 35 minutes.", "Fuel use per trip fell by nearly a quarter.", "Double-parking during rush hour stopped completely."],
+     e: "“In one city, complaints dropped by 70 per cent after crews replaced beeping reversing alarms with broadband ‘white noise’ alarms.” The other figures describe different results." },
+   { q: "Why have some programmes installed secure lockers?",
+     o: ["So goods can be delivered without paying staff to be present.", "So drivers can rest safely during long overnight shifts.", "So shops can store extra goods that are not temperature-sensitive.", "So residents can collect their own parcels late at night."],
+     e: "Retailers worried about the wage cost of having staff receive goods at night; lockers let drivers deliver “without anyone on site”." },
+   { q: "The word “striking” in paragraph 2 is closest in meaning to:",
+     o: ["remarkable", "aggressive", "temporary", "disputed"],
+     e: "The paragraph lists large improvements, so “striking” means remarkable or impressive." },
+   { q: "Which statement would the supporters in the final paragraph most likely agree with?",
+     o: ["Night deliveries work best as one part of a spread-out schedule.", "Night-time congestion shows the programmes have already failed.", "Daytime deliveries should be banned once quieter trucks exist.", "Retailers should financially compensate residents for every night delivery."],
+     e: "Supporters say the aim is “to spread freight more evenly across the twenty-four-hour day”, not to move everything to the night." }
+  ]
+ },
+ grammar: [
+  { s: "The new policy, along with the revised guidelines, [[were circulated]] to all branch managers on Monday.", o: ["were circulated", "was circulated", "have been circulated", "are circulated", "were being circulated"], a: 1,
+    e: "The subject is “the new policy” (singular). Phrases such as “along with”, “as well as” and “together with” do not make the subject plural, so the verb is “was circulated”." },
+  { s: "[[Having reviewed the proposal, the budget was approved by the committee.]]", o: ["Having reviewed the proposal, the budget was approved by the committee.", "Having reviewed the proposal, the committee approved the budget.", "After reviewing the proposal, the budget was approved.", "The proposal having reviewed, the committee approved the budget.", "Reviewing the proposal, the budget got approved by the committee."], a: 1,
+    e: "An opening participle phrase must describe the subject that follows. The committee, not the budget, reviewed the proposal, so the committee must be the subject (otherwise the modifier is dangling)." },
+  { s: "The client has asked that the revised invoice [[is sent]] before the end of the week.", o: ["is sent", "be sent", "will be sent", "was sent", "has been sent"], a: 1,
+    e: "After verbs of request or demand (ask that, insist that, recommend that), formal English uses the base form of the verb (the subjunctive): “that the invoice be sent”." },
+  { s: "There were [[less complaints]] this quarter than in any previous quarter.", o: ["less complaints", "lesser complaints", "fewer complaints", "few complaints", "more less complaints"], a: 2,
+    e: "Use “fewer” with countable nouns (complaints, people, errors) and “less” with uncountable nouns (time, money, noise)." },
+  { s: "The training explains how to draft reports, [[giving presentations, and to negotiate]] with suppliers.", o: ["giving presentations, and to negotiate", "give presentations, and negotiating", "how to give presentations, and negotiate", "give presentations, and negotiate", "giving presentations, and negotiation"], a: 3,
+    e: "Items in a list must be parallel. All three follow “how to”: how to draft, (how to) give, and (how to) negotiate." },
+  { s: "[[Neither the auditors nor the finance director]] was available to comment.", o: ["Neither the auditors nor the finance director", "Neither the auditors or the finance director", "Either the auditors nor the finance director", "Neither of the auditors nor the finance director", "Not the auditors nor the finance director"], a: 0,
+    e: "The sentence is correct. “Neither … nor” is the correct pair, and the verb agrees with the nearer subject, “the finance director” (singular), so “was” is right." },
+  { s: "She is one of those managers who [[insists]] on reading every report personally.", o: ["insists", "insist", "is insisting", "has insisted", "insisting"], a: 1,
+    e: "“Who” refers to “managers” (plural), not to “one”, so the verb must be plural: “managers who insist”." },
+  { s: "[[Hardly had the meeting started than]] the fire alarm went off.", o: ["Hardly had the meeting started than", "Hardly the meeting had started when", "Hardly had the meeting started when", "No sooner had the meeting started when", "Hardly did the meeting start than"], a: 2,
+    e: "The correct pairs are “hardly … when” and “no sooner … than”, with inverted word order after the negative adverb: “Hardly had the meeting started when …”." }
+ ],
+ writing: [
+  { sec: "b1", t: "Sunk Cost in a Stalled Project", time: 120,
+    prompt: "A manager says, “We've already spent ₹40 lakh on this software project, so we can't stop now,” even though new estimates show it will never pay back. Explain the sunk-cost fallacy and what should guide the decision.",
+    pts: [["defines sunk cost (money already spent and unrecoverable)", /sunk|already spent|can'?t (be )?recover|unrecoverable|gone|spent money/i], ["future costs and benefits should decide", /future|from now|going forward|remaining|additional cost|benefit|return/i], ["applies it to the ₹40 lakh example", /40|lakh|this project/i], ["clear recommendation", /should|recommend|stop|pause|re-?evaluate|cut (our )?loss/i]],
+    sample: "The sunk-cost fallacy is the habit of continuing something because of what we have already spent, even when it no longer makes sense. The ₹40 lakh is gone whether we continue or stop, so it should not influence the decision. What matters is the future: how much more the project will cost and what benefit it will bring. If the new estimates show that additional spending will never be recovered, the rational choice is to stop or rescope the project and move the budget and people to work with a better return. Pausing now is not wasting ₹40 lakh; continuing would waste even more." },
+  { sec: "b2", t: "Delayed Furniture Order", time: 180,
+    prompt: "A customer, Ms. Kavita Rao, writes angrily that her dining-table order is ten days late with no update. The delay was caused by your supplier, and the new delivery date is next Thursday. Write a reply that apologises, explains, gives the new date and offers something to make up for the inconvenience.",
+    pts: [["greeting and apology", /dear|hello|hi\b|sorry|apolog/i], ["explains the cause briefly", /supplier|delay(ed)? (was|because)|because|due to/i], ["gives the new delivery date", /thursday|new date|deliver(ed|y) (on|by)/i], ["offers a goodwill gesture", /free|discount|waive|refund|voucher|complimentary|credit/i], ["closing with contact or next step", /contact|call|reach|regards|sincerely|update you/i]],
+    sample: "Subject: Your dining-table order – new delivery date\n\nDear Ms. Rao,\n\nI am sorry that your order is ten days late and that we did not keep you informed. That is not the service we aim to give.\n\nThe delay was caused by our supplier, who could not finish the table top on time. It is now complete, and your table will be delivered next Thursday between 10 a.m. and 2 p.m.\n\nTo make up for the inconvenience, we have refunded your delivery charge and added free assembly.\n\nIf Thursday does not suit you, please reply or call me directly on 98200 12345.\n\nKind regards,\nArjun Mehta\nCustomer Care" },
+  { sec: "b2", t: "Payroll: In-House or Outsourced?", time: 180,
+    prompt: "Your company of 120 employees runs payroll in-house with one specialist, who is leaving. Write an email to the Head of Finance recommending whether to hire a replacement or outsource payroll to a provider. Weigh the trade-offs and address the strongest counter-argument.",
+    pts: [["clear recommendation", /recommend|suggest|propose|best option|should/i], ["benefits of the chosen option", /cost|expert|complian|cover|reliab|scal|saving/i], ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|less control|on the other hand/i], ["addresses the strongest counter-argument", /concern|counter|some may|although|while|to address|mitigat/i], ["next step", /next step|meeting|shortlist|quote|trial|decision by|propose we/i]],
+    sample: "Subject: Recommendation – outsourcing payroll\n\nDear Ms. Iyer,\n\nWith our payroll specialist leaving, I recommend outsourcing payroll to an established provider rather than hiring a replacement.\n\nOutsourcing removes our dependence on one person, gives us built-in compliance updates for tax and PF rules, and costs roughly the same as one salary. The trade-off is less day-to-day control and a transition period of about two months.\n\nThe strongest counter-argument is data confidentiality. We can address it by choosing a provider with ISO 27001 certification, signing a strict data-processing agreement and limiting access to named staff.\n\nIf you agree, I will shortlist three providers and bring quotes to next week's finance meeting.\n\nRegards,\nNikhil" },
+  { sec: "b2", t: "Wi-Fi Upgrade Downtime", time: 180,
+    prompt: "IT will upgrade the office Wi-Fi this Saturday from 9 a.m. to 1 p.m. Write an email to all staff explaining what will happen, how it affects them, what they should do, and whom to contact.",
+    pts: [["what and when", /saturday|9|nine|upgrade/i], ["impact on staff", /no (wi-?fi|internet|access)|unavailable|offline|affect|interrupt/i], ["what staff should do", /please|save|plan|use (the )?wired|ethernet|hotspot|before/i], ["benefit or reason", /faster|reliab|secur|improv|better/i], ["contact for help", /contact|helpdesk|it team|ext|email|reach/i]],
+    sample: "Subject: Office Wi-Fi upgrade – Saturday 9 a.m. to 1 p.m.\n\nHi everyone,\n\nThis Saturday, IT will upgrade the office Wi-Fi to give us faster and more reliable connections, especially in the meeting rooms.\n\nBetween 9 a.m. and 1 p.m., Wi-Fi will be unavailable in the building. Wired desk connections will continue to work.\n\nIf you plan to work from the office that morning, please use a wired connection or schedule calls after 1 p.m. Laptops do not need any changes; they will reconnect automatically on Monday.\n\nIf you have any problems afterwards, contact the IT helpdesk at it.help@company.com or on extension 2400.\n\nThanks,\nIT Team" },
+  { sec: "b3", t: "Responding to Critical Feedback – Timed Question", time: 120,
+    prompt: "Tell me about a time you received critical feedback. How did you respond, and what changed afterwards?",
+    pts: [["describes the situation", /project|intern|team|college|manager|mentor|review|when i/i], ["the feedback itself", /feedback|told me|pointed out|criticis|said that/i], ["your response or actions", /i (listened|asked|changed|started|worked|practised|practiced|accepted|took)/i], ["the result or learning", /result|improv|learned|learnt|now i|since then|afterwards/i]],
+    sample: "During my final-year project, my guide told me that my presentations were too detailed and that the main point was getting lost. At first I felt defensive, because I had worked hard on the content, but I asked her for specific examples. She showed me two slides with over 100 words each. I started rebuilding my slides around one message per slide and practised explaining each in under a minute. In the next review, the panel asked far better questions, and our project scored the highest in the batch. Since then, I always ask myself what the one key message is before I present." },
+  { sec: "b3", t: "Specialist or Generalist? – Timed Question", time: 120,
+    prompt: "Early in your career, would you rather build deep expertise in one skill or broad skills across many areas? Explain your choice and describe when you would choose the opposite.",
+    pts: [["clear preference", /i (would|'d) (rather|prefer|choose)|i prefer|i think|i believe|my choice/i], ["reasons", /because|since|this (helps|allows|means)|reason/i], ["an example", /for example|for instance|such as|like when|in my/i], ["when you would choose the opposite", /however|but if|on the other hand|unless|would choose|opposite|in a (small|startup)/i]],
+    sample: "Early in my career, I would build broad skills first, because I do not yet know which area suits me best, and seeing different parts of a project helps me understand how the pieces fit together. For example, working on testing, support and development in my internship showed me how a small coding decision affects users. However, I would choose depth instead if I joined a team that clearly needed a specialist, such as a security or data-engineering role, where shallow knowledge could cause real risk. In the long run, I aim for a T-shaped profile: broad awareness with one strong area of expertise." }
+ ]
+},
+/* =============================== SET 2 =============================== */
+{
+ situational: [
+  { s: "A hospital's online appointment system showed some patients' names and appointment times to other logged-in patients for two hours. The bug is fixed, and the full scope is still being investigated.", q: "Which opening line for the public statement is best?",
+    o: ["“We fixed an error that briefly showed some appointment details to other patients and are contacting them.”",
+        "“No patient information was exposed in any way, so there is no reason for anyone to be concerned at all.”",
+        "“A hacker attacked our systems yesterday, and the police are now searching for the person responsible.”",
+        "“We will release a full statement about these recent technical matters once our legal team has approved it.”"],
+    e: "A privacy incident statement should be honest about what happened, confirm the fix and say what is being done for those affected. Denying any exposure, inventing a hacker, or saying nothing until lawyers approve all damage trust." },
+  { s: "A business blogger asks your start-up to confirm rumours that it is being acquired. Talks are real but confidential and not finalised.", q: "What is the best reply?",
+    o: ["“We don't comment on market rumours, but we'll share any significant news through official channels.”",
+        "“Yes, the deal is nearly done, but please keep the buyer's name out of your published story for the moment.”",
+        "“There are absolutely no talks of any kind, and we have no interest at all in selling the company.”",
+        "“You'll have to ask our investors, since they make all of those decisions without involving us.”"],
+    e: "“No comment on rumours” plus a pointer to official channels protects confidentiality without lying. Confirming the deal leaks confidential information, a flat denial is false, and deflecting to investors sounds evasive and inaccurate." },
+  { s: "A client asks your team to add three new features before Friday's release. Your team can safely deliver only one of them by then.", q: "What is the most appropriate response?",
+    o: ["“We can safely add the export feature by Friday, and the other two can follow in the release on the 20th.”",
+        "“Of course, we'll add all three by Friday, even if it means skipping some of the usual testing.”",
+        "“That isn't possible, because the scope was agreed weeks ago and cannot be changed at this stage.”",
+        "“We'll do our very best with all three features and let you know on Friday morning how far we have managed to get.”"],
+    e: "Offering what can be delivered safely, with a clear plan for the rest, balances helpfulness and honesty. Overpromising at the cost of quality, refusing rigidly, or giving a vague answer that surprises the client on release day are weaker." },
+  { s: "You are chairing a video call. A senior colleague, Rakesh, keeps talking over a junior teammate, Ana, while she presents her section.", q: "What should you say?",
+    o: ["“Thanks, Rakesh. Let's hold questions until Ana finishes this section, and then I'll come straight to you.”",
+        "“Rakesh, please stop interrupting; it's rude, and everyone on this call has noticed it by now.”",
+        "“Ana, maybe let Rakesh take over, since he clearly has more experience with this topic than you.”",
+        "“Let's just carry on as we are for now, and we can talk privately about how the meeting went sometime next week.”"],
+    e: "A good chair manages the meeting politely and firmly: acknowledge the senior colleague, protect the presenter's time and promise him a turn. Public criticism, sidelining the presenter, or ignoring the problem all fail the team." },
+  { s: "A food-delivery app showed some users higher prices on Tuesday because of a pricing bug. On social media, people accuse the company of deliberate surge pricing. The bug is fixed.", q: "What should the public post say?",
+    o: ["“A pricing error showed some users higher prices on Tuesday. It's fixed, and affected orders will be refunded.”",
+        "“Our prices are set automatically by an algorithm, so we cannot be held responsible for what customers were shown.”",
+        "“Customers who don't like our prices are always welcome to choose another service instead of ours.”",
+        "“Some people online are spreading misinformation about us, and we are now considering legal action.”"],
+    e: "The best post explains the error plainly, confirms it is fixed and puts things right with refunds. Blaming the algorithm, dismissing customers, or threatening critics escalates the situation." },
+  { s: "You discover that a report you sent a client last week contains a calculation error that changes one of its conclusions.", q: "Which email opening is best?",
+    o: ["“I need to correct an error in last week's report: the revised figures change the conclusion on page 4.”",
+        "“Please disregard last week's report entirely, as it may contain a few minor issues here and there.”",
+        "“Our analyst made a mistake in the report you received, so please direct all of your questions to him instead.”",
+        "“I've attached an updated report; you may notice a few small changes compared with the earlier version.”"],
+    e: "When a mistake affects a client's decisions, say so clearly and specifically, and take ownership. Vague wording hides the impact, blaming a colleague shifts responsibility, and quietly attaching a new version may lead the client to miss the changed conclusion." }
+ ],
+ reading: {
+  title: "The promise and limits of vertical farms",
+  p: [
+   "Vertical farms grow leafy greens and herbs indoors, stacked on shelves under LED lights, with nutrients delivered through water rather than soil. Their promoters claim they can feed cities using a fraction of the land and water of conventional farms. In practice, the picture is more mixed.",
+   "The water savings are real. Because water in a closed system is recirculated, a vertical farm can use up to 95 per cent less water per kilogram of lettuce than a field farm. Pesticides are rarely needed, since insects struggle to enter sealed growing rooms, and harvests are unaffected by drought or floods.",
+   "Energy is the weak point. Sunlight is free; LED light is not. Lighting and climate control can account for more than half of a vertical farm's operating costs, which is why several high-profile companies have closed in recent years after energy prices rose. Farms that have survived tend to share two features: they sell premium products such as microgreens and herbs, which earn far more per square metre than potatoes or wheat ever could, and they are located close to restaurants and supermarkets, cutting transport time to a few hours.",
+   "This second advantage matters more than it first appears. Lettuce grown in a distant field may spend up to a week in trucks and warehouses, and a large share is thrown away before it reaches a plate. Produce harvested in the morning and sold the same afternoon also lasts longer in customers' fridges, which reduces household waste as well.",
+   "Researchers caution against treating vertical farms as a replacement for agriculture. Staple crops need too much space and light to be grown economically indoors. The more realistic role, they suggest, is as a specialised supplier of fresh, perishable produce for dense urban markets, especially where water is scarce."
+  ],
+  qs: [
+   { q: "Which statement best expresses the main idea of the passage?",
+     o: ["Vertical farms offer real benefits but suit a limited range of crops.", "Vertical farms will soon replace most conventional farming in cities.", "Vertical farms struggle because insects and disease spread quickly indoors.", "Vertical farms save energy because LED lighting is cheaper than sunlight."],
+     e: "The passage weighs water savings and freshness against high energy costs and concludes that vertical farms are a specialised supplier, not a replacement for agriculture." },
+   { q: "Why does the author mention microgreens and herbs?",
+     o: ["To show which high-value crops help farms cover their energy costs.", "To explain why insects rarely manage to enter sealed growing rooms.", "To argue that potatoes and wheat should also be grown indoors.", "To prove that vertical farms use 95 per cent less water than fields."],
+     e: "Surviving farms sell premium products that “earn far more per square metre”, which helps offset lighting and climate-control costs." },
+   { q: "According to the passage, why have several vertical-farming companies closed?",
+     o: ["Rising energy prices made lighting and climate control too costly.", "Droughts and severe floods destroyed several of their indoor harvests.", "Restaurants refused to buy produce that was grown without soil.", "New pesticide rules made indoor growing illegal in some cities."],
+     e: "Paragraph 3 links the closures to energy: lighting and climate control are over half of operating costs, and companies closed “after energy prices rose”." },
+   { q: "What can be inferred about lettuce grown in distant fields?",
+     o: ["Some of it is wasted before it is ever eaten.", "It usually contains more nutrients than indoor lettuce.", "It is never sold to supermarkets near large cities.", "It needs less water than lettuce grown indoors."],
+     e: "The passage says “a large share is thrown away before it reaches a plate”, so some is wasted. The other options contradict or go beyond the text." },
+   { q: "In paragraph 4, “this second advantage” refers to:",
+     o: ["being located close to buyers", "selling premium products", "recirculating the water used", "needing very few pesticides"],
+     e: "The two features in paragraph 3 are premium products (first) and location close to restaurants and supermarkets (second)." },
+   { q: "Which situation best fits the role that researchers suggest for vertical farms?",
+     o: ["A farm supplying fresh herbs to restaurants in a dry, crowded city.", "A farm growing wheat indoors to feed the population of a whole country.", "A farm in open countryside that replaces its fields with LED shelves.", "A farm exporting potatoes overseas through long-distance shipping."],
+     e: "Researchers see vertical farms as suppliers of “fresh, perishable produce for dense urban markets, especially where water is scarce”." }
+  ]
+ },
+ grammar: [
+  { s: "Each of the new interns [[have been assigned]] a mentor from the senior team.", o: ["have been assigned", "has been assigned", "are assigned", "were assigned", "have assigned"], a: 1,
+    e: "“Each” is singular, even when followed by “of the + plural noun”, so the verb is singular: “Each of the interns has been assigned”." },
+  { s: "If the vendor [[would have delivered]] on time, we would have met the deadline.", o: ["would have delivered", "had delivered", "has delivered", "delivered", "would deliver"], a: 1,
+    e: "In a third conditional (an unreal past situation), the if-clause uses the past perfect: “If the vendor had delivered …, we would have met …”. “Would have” belongs only in the main clause." },
+  { s: "The committee [[has finally reached]] its decision after three long meetings.", o: ["has finally reached", "have finally reached", "had finally reach", "have finally reach", "is finally reaching"], a: 0,
+    e: "The sentence is correct. The committee acts as a single body here (note “its decision”), so the singular verb “has reached” is consistent." },
+  { s: "Please send the final draft to Priya and [[myself]] by Thursday.", o: ["myself", "I", "me", "mine", "to me"], a: 2,
+    e: "After a preposition (“to”), use the object pronoun “me”. Reflexive pronouns such as “myself” are only used when the subject and object are the same person (“I emailed myself”)." },
+  { s: "The reason the launch was postponed [[is because]] the safety tests were incomplete.", o: ["is because", "is that", "was due to", "is due to because", "because"], a: 1,
+    e: "“The reason … is because” repeats the idea of cause. In formal writing, use “The reason … is that …”." },
+  { s: "Not only [[the report was late, but it also contained]] several errors.", o: ["the report was late, but it also contained", "was the report late, but it also contained", "the report was late, but also it contained", "was the report late, but also contained it", "the report late, but it also contained"], a: 1,
+    e: "When a sentence begins with “Not only”, the subject and auxiliary are inverted: “Not only was the report late, but it also contained …”." },
+  { s: "Between you and [[I]], the proposal needs more work before it goes to the board.", o: ["I", "me", "myself", "mine", "us"], a: 1,
+    e: "“Between” is a preposition, so it takes object pronouns: “between you and me”." },
+  { s: "The new laptop is [[superior than]] the old one in every respect.", o: ["superior than", "superior to", "more superior to", "superior from", "more superior than"], a: 1,
+    e: "Latin comparatives such as superior, inferior, senior, junior and prior take “to”, not “than”, and are never used with “more”." }
+ ],
+ writing: [
+  { sec: "b1", t: "Economies of Scale in a Snack Business", time: 120,
+    prompt: "A founder asks why the cost per packet of her snack should fall as production grows from 1,000 to 50,000 packets a month. Explain economies of scale with an example, and mention one limit.",
+    pts: [["defines economies of scale", /econom(y|ies) of scale|cost per (unit|packet)|average cost|unit cost/i], ["fixed costs spread over more units", /fixed cost|spread|machine|rent|setup|over more/i], ["bulk buying or efficiency example", /bulk|discount|negotiat|efficien|automat|cheaper/i], ["mentions a limit (diseconomies)", /limit|however|diseconom|beyond|too large|coordination|demand/i]],
+    sample: "Economies of scale mean that the cost of making each unit falls as production increases. Many of your costs are fixed, such as rent, the packing machine and salaries. At 1,000 packets a month those costs are shared by very few packets; at 50,000 they are spread much more thinly. You can also buy ingredients and packaging in bulk at a discount and run the machines more efficiently. For example, if fixed costs are ₹1 lakh, they add ₹100 per packet at 1,000 packets but only ₹2 at 50,000. The limit is that growth also brings new costs, such as more management and storage, and you must be able to sell the extra packets." },
+  { sec: "b2", t: "Double Charge on a Subscription", time: 180,
+    prompt: "A subscriber, Mr. Joseph, writes that he was charged twice this month for his ₹799 streaming plan. Write a reply that apologises, confirms the refund and when it will arrive, briefly explains the cause and reassures him.",
+    pts: [["greeting and apology", /dear|hello|hi\b|sorry|apolog/i], ["confirms the refund amount", /refund|799|revers|credit/i], ["gives a timeline", /\d+\s*(working |business )?days|by (monday|tuesday|wednesday|thursday|friday)|within/i], ["explains the cause", /because|due to|error|glitch|technical|duplicate/i], ["reassurance or prevention", /prevent|fixed|won'?t happen|checked|ensure|safeguard|monitor/i]],
+    sample: "Subject: Refund for duplicate charge – ₹799\n\nDear Mr. Joseph,\n\nThank you for letting us know, and I am sorry for the trouble. You were charged twice this month because a payment retry ran even though your first payment had succeeded.\n\nWe have refunded the extra ₹799 today. It should reach your card within 5–7 working days, depending on your bank. Your subscription is active and was not affected.\n\nOur payments team has fixed the retry setting so this will not happen again, and we have checked that no further charges are pending on your account.\n\nIf the refund does not appear by next Friday, please reply to this email and I will follow up personally.\n\nBest regards,\nSneha\nCustomer Support" },
+  { sec: "b2", t: "Permanent Hires or Contractors?", time: 180,
+    prompt: "Your team needs extra capacity for a six-month peak project. Write an email to your manager recommending whether to hire two permanent employees or engage two contractors. Weigh the trade-offs and address the strongest counter-argument.",
+    pts: [["clear recommendation", /recommend|suggest|propose|best option|should/i], ["benefits of the choice", /flexib|cost|quick|faster|speed|skill|long-term|start within/i], ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|on the other hand/i], ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|knowledge/i], ["next step", /next step|approve|interview|agency|start|by (monday|friday)|meeting/i]],
+    sample: "Subject: Staffing for the six-month peak project\n\nHi Rohit,\n\nI recommend engaging two contractors rather than hiring permanent staff. The work lasts six months, contractors can start within two weeks, and we avoid long-term salary commitments once the peak is over.\n\nThe trade-off is a higher daily rate and less loyalty to the team. The strongest counter-argument is that knowledge will leave with them. To address this, I suggest pairing each contractor with a permanent team member and making documentation part of every deliverable.\n\nIf we later find the workload is permanent, we can convert one role into a full-time position.\n\nIf you approve, I will contact our preferred agency on Monday.\n\nThanks,\nMeena" },
+  { sec: "b2", t: "Requesting a Deadline Extension", time: 180,
+    prompt: "Your analysis report for a client, Mr. Ahmed, is due on Wednesday, but a key sales dataset from the client's own team arrived three days late. Write an email requesting a two-day extension.",
+    pts: [["greeting and purpose", /dear|hello|hi\b|writing to|request/i], ["explains the reason factually", /dataset|data|arrived|received|late|delay/i], ["proposes the new date", /friday|two days|2 days|new date/i], ["offers something in the meantime", /in the meantime|meanwhile|preliminary|draft|interim|update|share/i], ["polite close", /appreciate|thank|regards|sincerely|let me know/i]],
+    sample: "Subject: Request to move the analysis report to Friday\n\nDear Mr. Ahmed,\n\nI am writing to request a two-day extension for the sales analysis report, from Wednesday to Friday.\n\nThe regional sales dataset we needed arrived on Monday instead of last Thursday. To give you reliable conclusions, the team needs time to clean and check this data rather than rush the final section.\n\nIn the meantime, I can share a preliminary summary of the other findings by Wednesday afternoon, so your planning meeting is not held up.\n\nPlease let me know if Friday works for you. I appreciate your understanding.\n\nKind regards,\nPriya Nair" },
+  { sec: "b3", t: "Persuading Someone Who Disagreed – Timed Question", time: 120,
+    prompt: "Describe a time you had to persuade someone who disagreed with you. What approach did you take, and what was the result?",
+    pts: [["describes the situation", /project|team|college|intern|manager|client|when i|group/i], ["the disagreement", /disagree|didn'?t agree|wanted|thought|believed|different view|oppos/i], ["your approach", /i (listened|asked|showed|prepared|gathered|explained|suggested|proposed|ran)/i], ["the result", /result|agreed|decided|in the end|finally|outcome|worked/i]],
+    sample: "In my internship, our team lead wanted to build a new reporting feature from scratch, while I believed we could adapt an open-source library and save time. Instead of arguing in the meeting, I asked for a day to test my idea. I built a small prototype, listed what the library could and could not do, and estimated that it would save about two weeks. I also acknowledged his concern about long-term support and suggested a fallback plan. After seeing the prototype, he agreed to try it for one sprint. We delivered the feature early, and I learned that evidence persuades better than opinions." },
+  { sec: "b3", t: "Written or Face-to-Face Feedback? – Timed Question", time: 120,
+    prompt: "Do you prefer to receive feedback in writing or face to face? Explain your choice, and describe a situation where the other method would be better.",
+    pts: [["clear preference", /i prefer|i (would|'d) rather|i (like|choose)|i think|i believe/i], ["reasons", /because|since|this (helps|allows|means)|reason/i], ["an example", /for example|for instance|such as|like when|in my/i], ["when the other is better", /however|but|on the other hand|unless|better (when|if|for)|situation/i]],
+    sample: "I prefer feedback face to face, because I can ask questions immediately, understand the reasoning and agree on next steps in one conversation. Tone also comes through better in person, so the feedback feels constructive rather than harsh. For example, after a code review meeting I understand the reviewer's concerns much faster than from comments alone. However, written feedback is better for detailed or technical points, such as changes to a long document or code, because I can refer back to it and work through each item at my own pace. Ideally, I like a short conversation followed by written notes." }
+ ]
+},
+/* =============================== SET 3 =============================== */
+{
+ situational: [
+  { s: "Flight SK-214 was diverted to Nagpur because a passenger needed urgent medical care. The other passengers face a four-hour delay, and a television channel calls the airline for a statement.", q: "Which statement is most appropriate?",
+    o: ["“SK-214 diverted to Nagpur for a passenger's medical emergency. We're helping everyone continue their journey.”",
+        "“The delay was caused by one passenger, so the airline cannot be held responsible for any inconvenience.”",
+        "“The passenger's name and condition will be shared shortly so that the public understands the delay.”",
+        "“All passengers will each get a full refund and a free international ticket, whatever their original booking type.”"],
+    e: "The statement should explain what happened, show care and say what is being done for passengers. Blaming the ill passenger, sharing private medical details, or making unauthorised promises are serious mistakes." },
+  { s: "A local news website asks whether your factory's planned expansion will mean cutting down a nearby grove of trees. The site plan is still under environmental review.", q: "What is the best response?",
+    o: ["“The plan is still under environmental review, and we'll share the final design with residents first.”",
+        "“Those trees have no real value, so residents should not worry about losing any of them during construction.”",
+        "“Every single tree will be saved, whatever the environmental review eventually ends up concluding.”",
+        "“Our expansion is approved at the highest level, so local opinions are not going to change anything.”"],
+    e: "Stating the real status (under review) and committing to inform residents is accurate and respectful. Dismissing residents' concerns, promising an outcome you cannot guarantee, or sounding arrogant would damage community relations." },
+  { s: "A client loves a new app design, but your usability tests show that users struggle to find the checkout button. The client asks for your honest opinion.", q: "What is the best response?",
+    o: ["“The visual style is strong. In testing, though, users missed the checkout button, so we suggest moving it.”",
+        "“The design is confusing and unprofessional, so we will need to start the whole thing again from scratch.”",
+        "“It looks perfect, and we can launch it exactly as it is now without needing any further testing.”",
+        "“We'll build whatever you prefer, since design decisions are entirely the client's own responsibility.”"],
+    e: "Honest, evidence-based feedback that recognises what works and proposes a specific fix is most useful. Harsh criticism, false praise, or avoiding responsibility for advice do not serve the client." },
+  { s: "A teammate, Neel, has missed a deadline that blocks your work. It is the second time this month. You decide to message him privately.", q: "Which message is best?",
+    o: ["“Hi Neel, the API spec has slipped again and my build is blocked. Can we agree a realistic date today?”",
+        "“Neel, you've missed another deadline, and I'm going to report this to our manager right away.”",
+        "“No worries at all, Neel. Take as long as you need, and I'll just wait quietly until it's completely ready.”",
+        "“Neel, everyone in the team has noticed that you always deliver late, so please try to improve.”"],
+    e: "A direct, factual message that explains the impact and asks for a concrete commitment solves the problem while keeping the relationship. Threats, passive acceptance or personal criticism are less effective." },
+  { s: "An outdoor concert is cancelled one hour before it starts because of a severe storm warning. Fans are posting angry comments online.", q: "What should the organiser's post say?",
+    o: ["“Tonight's concert is cancelled due to a severe storm warning. Tickets will be refunded within 7 days.”",
+        "“Due to circumstances beyond our control, tonight's event will not go ahead. More details may follow later.”",
+        "“The weather service exaggerated the storm, but cautious officials forced us to cancel tonight's show.”",
+        "“Fans who travelled long distances should really have checked the weather forecast before leaving.”"],
+    e: "Fans need the reason and what happens to their tickets. A vague message, blaming officials, or blaming fans would increase anger." },
+  { s: "Your manager asks you to take on an extra project. You are already at full capacity, with two deadlines next week.", q: "What is the best reply?",
+    o: ["“I'd like to help. Could we move the vendor report to next Friday, or shall I start this after the 12th?”",
+        "“Sure, I'll happily take it on as well and just work every weekend until everything is completely finished.”",
+        "“I'm afraid that's impossible; I'm far too busy to take on anything else at all this month.”",
+        "“Maybe someone else could take it, since I don't really find that kind of project very interesting.”"],
+    e: "A professional reply shows willingness while being honest about capacity, and lets the manager choose priorities. Silent overload risks burnout and quality; a flat refusal or lack of interest sounds uncooperative." }
+ ],
+ reading: {
+  title: "Repair cafés and the right to repair",
+  p: [
+   "When a toaster stops working, most people throw it away. Repair cafés, volunteer-run events where people bring broken items to be fixed for free, are trying to change that habit. The first opened in Amsterdam in 2009; today there are thousands worldwide, operating in libraries, community halls and even shopping centres.",
+   "The organisers' records reveal what usually breaks. Small kitchen appliances, lamps and clothing are the most common items, and volunteers succeed in fixing roughly two thirds of them. Many faults turn out to be minor: a loose wire, a blown fuse, a worn-out switch. The more interesting finding concerns the failures. Volunteers report that the most frequent reason they cannot complete a repair is not a lack of skill but a lack of access: spare parts are unavailable, manuals are kept confidential, or casings are glued shut so that they cannot be opened without damage.",
+   "These observations have fed into a wider ‘right to repair’ movement. Campaigners argue that manufacturers should be required to sell spare parts for a minimum number of years and to publish repair information. Several governments have begun to agree, introducing rules for appliances such as washing machines and, more recently, smartphones.",
+   "Manufacturers have raised objections. Some argue that untrained repairs can create safety risks, particularly with high-voltage devices or lithium batteries. Others say that sealed designs make products thinner, lighter and more water-resistant, which are features customers say they want.",
+   "Supporters respond that the choice need not be all-or-nothing. A phone can be water-resistant and still use screws instead of glue; a battery can be safe and still be replaceable by a trained technician. For them, the goal is less about turning every owner into a mechanic and more about making repair a realistic option rather than a rare exception."
+  ],
+  qs: [
+   { q: "What is the primary purpose of the passage?",
+     o: ["To describe repair cafés and the debate over access to repair.", "To teach readers how to fix common household appliances safely.", "To argue that manufacturers should stop making sealed phones.", "To compare how successful repair cafés are in different countries."],
+     e: "The passage introduces repair cafés, uses their findings to explain the right-to-repair movement, and presents both manufacturers' and supporters' views." },
+   { q: "According to volunteers, what is the most common reason a repair cannot be completed?",
+     o: ["Parts, manuals or access to the inside of the device are unavailable.", "Volunteers do not have the specialist technical skill needed to fix the fault.", "Owners bring items that are too old to be worth repairing.", "Most items have several serious faults at the same time."],
+     e: "The passage says the most frequent reason is “not a lack of skill but a lack of access”, and lists missing parts, confidential manuals and glued casings." },
+   { q: "Why does the author mention loose wires and blown fuses?",
+     o: ["To show that many faults are simple to fix.", "To explain why manufacturers glue casings shut.", "To argue that appliances are badly designed today.", "To show which repairs are the most dangerous."],
+     e: "They are given as examples of faults that “turn out to be minor”, which supports the two-thirds success rate." },
+   { q: "Which statement best summarises the manufacturers' objections?",
+     o: ["Repairs may be unsafe, and sealed designs offer features buyers value.", "Repair cafés charge too much and compete unfairly with repair shops.", "Governments have no legal power at all to regulate the sale of spare parts.", "Customers rarely want their products to last longer than one year."],
+     e: "Paragraph 4 gives two objections: safety risks from untrained repairs, and the benefits of sealed designs (thinner, lighter, water-resistant)." },
+   { q: "The phrase “fed into” in paragraph 3 most nearly means:",
+     o: ["contributed to", "competed with", "replaced", "slowed down"],
+     e: "The volunteers' observations added evidence to, or contributed to, the wider movement." },
+   { q: "The supporters described in the final paragraph would most likely agree that:",
+     o: ["Products can be well designed and still repairable by professionals.", "Every owner should learn to repair their own electronic devices.", "Water resistance does not matter to most smartphone buyers.", "Sealed designs should be banned for all electronic products."],
+     e: "Supporters say the choice “need not be all-or-nothing” and give examples of good design that remains repairable by a trained technician. They reject the idea of turning every owner into a mechanic." }
+  ]
+ },
+ grammar: [
+  { s: "The manager, as well as her two assistants, [[are attending]] the conference in Pune.", o: ["are attending", "is attending", "were attending", "have attended", "attend"], a: 1,
+    e: "The subject is “the manager” (singular). “As well as her two assistants” is extra information and does not change the verb, so it is “is attending”." },
+  { s: "[[Whom]] do you think will lead the new project?", o: ["Whom", "Who", "Whose", "Which", "Whomever"], a: 1,
+    e: "Remove “do you think”: “___ will lead the new project?” The pronoun is the subject of “will lead”, so it must be “who”, not the object form “whom”." },
+  { s: "By the time the auditors arrive tomorrow, we [[will finish]] the reconciliation.", o: ["will finish", "will have finished", "would finish", "have finished", "had finished"], a: 1,
+    e: "An action completed before a point in the future takes the future perfect: “By the time …, we will have finished …”." },
+  { s: "The number of applicants [[have doubled]] since we introduced remote roles.", o: ["have doubled", "has doubled", "are doubled", "were doubled", "have been doubling"], a: 1,
+    e: "“The number of …” is singular and takes a singular verb (has). Compare “A number of applicants have …”, which means “many” and takes a plural verb." },
+  { s: "[[Despite of the delays]], the team delivered the module on schedule.", o: ["Despite of the delays", "Despite the delays", "In spite the delays", "Although the delays", "Despite of delays"], a: 1,
+    e: "Use “despite” or “in spite of”, never “despite of”. “Although” needs a full clause (“Although there were delays”)." },
+  { s: "Kindly [[revert back]] with your comments by Friday.", o: ["revert back", "reply", "revert back to us", "return back", "respond back"], a: 1,
+    e: "In standard business English, “revert” means “return to an earlier state”, and “back” is redundant after it. To ask for a response, simply write “reply” or “respond”." },
+  { s: "The figures in this report are [[different than]] those presented last month.", o: ["different than", "different from", "differing with", "different with", "differently from"], a: 1,
+    e: "In formal written English, the standard preposition after “different” is “from”." },
+  { s: "Scarcely [[had we left the office when]] it started to rain heavily.", o: ["had we left the office when", "we had left the office when", "had we left the office than", "did we leave the office than", "we left the office than"], a: 0,
+    e: "The sentence is correct. “Scarcely” (like “hardly”) pairs with “when” and needs inverted word order: “Scarcely had we left …”." }
+ ],
+ writing: [
+  { sec: "b1", t: "Inflation and a Small Shop", time: 120,
+    prompt: "A shop owner asks why her suppliers keep raising prices and what “inflation” means for her business. Explain inflation simply and suggest one way she could respond.",
+    pts: [["defines inflation", /inflation|prices (rise|go up|increase)|general (rise|increase)|purchasing power/i], ["explains the effect on her costs", /supplier|cost|margin|profit|pay more/i], ["gives an example or figure", /for example|%|per cent|percent|₹|rs\.?|rupees/i], ["suggests a response", /could|should|review|raise (her |your )?prices|negotiat|bulk|alternative|reduce/i]],
+    sample: "Inflation is a general rise in prices across the economy over time, which means the same money buys less than before. When fuel, wages and raw materials become more expensive, your suppliers' costs rise, and they pass part of that increase on to you. For example, if inflation is 6 per cent, a box of goods that cost ₹1,000 last year may cost about ₹1,060 now. If your own prices stay the same, your profit margin shrinks. One way to respond is to review your prices regularly and raise them gradually on items where customers are less price-sensitive, while negotiating longer contracts or bulk discounts with your main suppliers." },
+  { sec: "b2", t: "Missed Repair Appointment", time: 180,
+    prompt: "A customer, Mrs. D'Souza, took half a day off work, but your technician never arrived for her washing-machine repair and nobody called her. Write a reply that apologises, explains, offers a priority appointment and something to make up for it.",
+    pts: [["greeting and sincere apology", /dear|hello|hi\b|sorry|apolog/i], ["takes responsibility or explains", /should have|our (mistake|fault|error)|because|due to|failed to/i], ["offers a priority appointment", /priority|first slot|earliest|tomorrow|appointment|slot/i], ["goodwill gesture", /free|waive|discount|no charge|compensat|voucher|refund/i], ["closing with contact", /contact|call|reach|regards|sincerely|number/i]],
+    sample: "Subject: Your missed repair appointment – our apologies\n\nDear Mrs. D'Souza,\n\nI am very sorry that our technician did not arrive on Tuesday and that nobody called to let you know. You took time off work for this visit, and we let you down.\n\nThe technician was delayed at an earlier job, and our scheduling team failed to inform you. That should not have happened, and we have reminded the team of our process.\n\nI have reserved the first slot tomorrow, 9–10 a.m., or any other time that suits you better. The visit and the repair labour will be free of charge.\n\nPlease reply or call me directly on 98330 45678 to confirm.\n\nSincerely,\nRahul Verma\nService Manager" },
+  { sec: "b2", t: "Mobile App or Mobile Website?", time: 180,
+    prompt: "Your company can fund only one project this year: building a mobile app or improving the mobile website. Write a recommendation to the Head of Product, weighing the trade-offs and addressing the strongest counter-argument.",
+    pts: [["clear recommendation", /recommend|suggest|propose|best option|should/i], ["benefits of the choice", /reach|cost|faster|users|seo|search|conversion|engag|notification/i], ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|on the other hand/i], ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|later/i], ["next step or measure", /next step|measure|metric|review|plan|start|quarter|meeting/i]],
+    sample: "Subject: Recommendation – improve the mobile website first\n\nDear Anita,\n\nI recommend improving the mobile website this year. Around 70 per cent of our visitors arrive on phones through search, and our mobile checkout loses almost half of them. Fixing speed and checkout would help every visitor immediately, at roughly half the cost of a new app.\n\nThe trade-off is that we lose app features such as push notifications and offline access.\n\nThe strongest counter-argument is that loyal customers prefer apps. However, our repeat customers are only 15 per cent of orders today, so an app would serve a small group first. We can revisit an app next year once the website converts better.\n\nI suggest we track mobile conversion monthly and review progress at the end of Q2.\n\nRegards,\nKaran" },
+  { sec: "b2", t: "Introducing Yourself to a New Client", time: 180,
+    prompt: "You have just been appointed account manager for a new client, Ms. Tan. Write an email introducing yourself, outlining the first steps of onboarding and requesting a kick-off meeting.",
+    pts: [["greeting and introduction", /dear|hello|hi\b|my name|i am|i'?m your|introduc/i], ["your role", /account manager|point of contact|responsible|support you/i], ["onboarding steps", /first|step|onboard|access|set ?up|requirements|schedule/i], ["requests a meeting with options", /meeting|call|kick-?off|available|slot|tuesday|wednesday|thursday/i], ["professional close", /look forward|regards|sincerely|thank/i]],
+    sample: "Subject: Introduction and kick-off meeting\n\nDear Ms. Tan,\n\nMy name is Ritika Sharma, and I am your account manager. I will be your main point of contact and will make sure the project runs smoothly from day one.\n\nOur first onboarding steps are:\n1. a kick-off meeting to confirm goals, timelines and contacts;\n2. setting up system access for our team; and\n3. sharing a project plan within a week of the meeting.\n\nWould you be available for a one-hour kick-off call on Tuesday at 11 a.m. or Wednesday at 3 p.m.? I am happy to adjust to your schedule.\n\nI look forward to working with you.\n\nKind regards,\nRitika Sharma" },
+  { sec: "b3", t: "A Mistake You Made – Timed Question", time: 120,
+    prompt: "Tell me about a mistake you made in a project or at work. How did you handle it, and what did you learn?",
+    pts: [["describes the mistake", /mistake|error|i (forgot|missed|sent|deleted|overlooked)|went wrong/i], ["takes ownership", /i (told|informed|admitted|owned|took responsibility)|my fault|i realised|i realized/i], ["how you fixed it", /i (fixed|corrected|re-?ran|checked|worked|stayed)|fix(ed)? it|corrected/i], ["what you learned or changed", /learn|now i|since then|lesson|changed|always/i]],
+    sample: "During a college analytics project, I shared results with our faculty mentor without noticing that I had filtered out one month of data. The averages in our report were wrong. When I realised it the next morning, I told my teammates and emailed the mentor straight away, explaining the error and promising corrected figures by evening. I re-ran the analysis, checked it with a teammate and sent the revised report on time. The mentor appreciated that I flagged it myself. Since then, I always do a quick sanity check, such as row counts and date ranges, before I share any numbers." },
+  { sec: "b3", t: "Big Responsibilities Early? – Timed Question", time: 120,
+    prompt: "Should new employees be given big responsibilities early, or should responsibility be built up gradually? Give your view and explain when you would recommend the opposite.",
+    pts: [["clear view", /i (think|believe|feel)|in my (view|opinion)|i (would|'d) (say|recommend)/i], ["reasons", /because|since|this (helps|allows|means)|reason/i], ["an example", /for example|for instance|such as|like when|in my/i], ["when the opposite applies", /however|but|on the other hand|unless|opposite|in (roles|cases|situations)/i]],
+    sample: "I believe responsibility should be given early but with support. Real ownership helps new employees learn faster and stay motivated, because they see the impact of their work. For example, in my internship I was asked to own a small reporting module, and having a mentor to check my approach meant I learned more in two months than I would have by only watching. However, I would recommend building responsibility gradually in high-risk roles, such as handling payments, security or medical data, where a beginner's mistake could seriously affect customers. In those cases, a structured ramp-up protects both the employee and the business." }
+ ]
+},
+/* =============================== SET 4 =============================== */
+{
+ situational: [
+  { s: "A bank's ATMs across one state stopped working for three hours because its network provider had an outage. Services are now restored, and customers are asking what happened.", q: "Which public update is best?",
+    o: ["“ATM services in Gujarat were down for three hours because of a network outage. They are fully restored.”",
+        "“Customers should avoid our ATMs altogether until we are completely sure this will not happen again.”",
+        "“This was entirely our network provider's fault, and we will be replacing them immediately as a result of it.”",
+        "“Some customers may have experienced issues; we are unable to share any more information at this time.”"],
+    e: "The best update states what happened, its cause in neutral terms and the current status. Alarming customers unnecessarily, publicly blaming a partner before a review, or saying nothing useful are all weaker." },
+  { s: "An industry analyst calls and asks for your company's quarterly revenue figure before the official results are published.", q: "What is the best response?",
+    o: ["“Our results will be published on 12 May. I can't share figures before then, but I'll send you the release.”",
+        "“Unofficially, revenue is up about 15 per cent, but please don't attribute that particular number to me in print.”",
+        "“Revenue was disappointing this quarter, but I would rather not say anything more about it for now.”",
+        "“We never share revenue information, so there is really no point in calling us about it again.”"],
+    e: "Unpublished financial results must not be shared selectively. The best answer is polite, firm and helpful about when the information will be public. Hinting at results, positive or negative, is just as inappropriate as sharing the figure." },
+  { s: "To save time, a client asks your team to use a file-sharing tool that you know is not approved under your company's security policy.", q: "What is the best response?",
+    o: ["“That tool isn't approved under our security policy, but an approved option can meet the same deadline.”",
+        "“Sure, we'll use it just this once; nobody from security is going to notice on a small project.”",
+        "“No. Our policies are strict, and we never make exceptions for any client under any circumstances.”",
+        "“Let's just use it for now and ask our security team for formal written approval once the project has finished.”"],
+    e: "Respecting security policy while offering a practical alternative keeps both the client and the company safe. Breaking the policy (now or with retrospective approval) creates risk, and a blunt refusal without help damages the relationship." },
+  { s: "You are the onboarding buddy for Sam, a new team member whose client emails contain frequent spelling and grammar mistakes.", q: "What is the best way to raise it?",
+    o: ["“Hi Sam, one tip that helped me: run client emails through a spell-check first. Want my quick checklist?”",
+        "“Sam, your client emails are full of mistakes, and honestly it is embarrassing for the whole team.”",
+        "“It isn't really my place to say anything; the manager will notice it eventually and handle it.”",
+        "“Sam, from now on please send me every client email so I can rewrite it before it goes out.”"],
+    e: "Private, supportive and practical feedback helps a new colleague improve without losing confidence. Harsh criticism, silence, or taking over their work are less helpful." },
+  { s: "A clothing brand's online advertisement was widely criticised as insensitive to a community. The company has decided to withdraw it.", q: "What should the brand's statement say?",
+    o: ["“We've withdrawn the ad after hearing how it hurt many people. We're sorry and are reviewing our approvals.”",
+        "“We're sorry if anyone chose to be offended by our ad, which was only meant to be some harmless fun.”",
+        "“Our ad agency created this campaign, so any questions should be directed to them rather than to us.”",
+        "“The ad has received lots of attention, which clearly shows that our new marketing strategy is working very well.”"],
+    e: "A credible apology acknowledges the harm without conditions, takes responsibility and says what will change. A conditional apology (“if anyone chose to be offended”), blaming the agency, or celebrating the attention would make things worse." },
+  { s: "In a meeting with another department, you realise you will not be able to deliver the survey data you promised them for Wednesday; cleaning it will take until Friday.", q: "What is the best thing to say?",
+    o: ["“I committed to the survey data by Wednesday, but cleaning needs until Friday. Would partial data help?”",
+        "“The survey data might be a little late, but I'm sure it won't really affect your team's work very much.”",
+        "“I'll just send the data whenever it's ready, since these deadlines usually move anyway, don't they?”",
+        "“The survey tool is terrible, so if the data is late, please take it up with the IT team instead.”"],
+    e: "Flagging a missed commitment early, giving a new date and offering an interim option shows accountability. Minimising the impact, being casual about deadlines, or blaming another team are unprofessional." }
+ ],
+ reading: {
+  title: "Why cities overheat",
+  p: [
+   "On a summer afternoon, the centre of a large city can be several degrees hotter than the countryside around it. This ‘urban heat island’ effect occurs because roads, roofs and buildings absorb sunlight during the day and release the heat slowly at night, while the trees and soil that would cool the air through evaporation have largely disappeared.",
+   "The consequences go beyond discomfort. Hotter nights prevent the human body from recovering after a hot day, which is why heatwave deaths are concentrated among elderly residents of dense neighbourhoods. Air-conditioning offers relief to those who can afford it, but every unit pumps waste heat into the street, warming the air further for everyone else.",
+   "One of the cheapest responses is the ‘cool roof’. An ordinary dark roof can reach 80°C in strong sun; a roof painted with a reflective white coating may stay 30 degrees cooler. In a trial in one Indian city, low-income households whose tin roofs were coated reported indoor temperatures up to 5 degrees lower. The coating costs a fraction of an air-conditioner and uses no electricity.",
+   "Cool roofs are not a complete solution. They do little for streets, where many people spend their time outdoors, and in colder climates they can slightly increase heating costs in winter. Trees offer broader benefits, providing shade and cooling the air, but they take years to grow and need space and water that crowded neighbourhoods often lack.",
+   "For this reason, city planners increasingly treat heat as a design problem rather than a weather problem. Their toolkit combines reflective roofs and pavements, street trees, shaded bus stops and early-warning systems that alert vulnerable residents before a heatwave arrives. No single measure is sufficient, they argue, but together they can make a measurable difference."
+  ],
+  qs: [
+   { q: "What is the main purpose of the passage?",
+     o: ["To explain why cities overheat and how a mix of measures can help.", "To prove that cool roofs alone can completely solve the urban heat problem.", "To argue that air-conditioning should be banned in dense cities.", "To compare summer temperatures in Indian and European cities."],
+     e: "The passage explains the heat-island effect and its dangers, presents cool roofs and their limits, and ends with planners combining several measures." },
+   { q: "Why does the author mention air-conditioning?",
+     o: ["To show that it helps individuals while adding heat to the street.", "To recommend it as the cheapest and most effective response to heatwaves.", "To explain why trees are difficult to grow in cities.", "To show that most elderly residents cannot use it safely."],
+     e: "Air-conditioning “offers relief to those who can afford it”, but each unit “pumps waste heat into the street”, warming the air for everyone else." },
+   { q: "According to the passage, what did coating tin roofs achieve in the trial?",
+     o: ["Indoor temperatures up to 5 degrees lower.", "Roof temperatures that reached 80°C.", "A 30 per cent cut in electricity bills.", "Cooler streets across the neighbourhood."],
+     e: "Households “reported indoor temperatures up to 5 degrees lower”. The 80°C figure describes ordinary dark roofs, and the passage says cool roofs do little for streets." },
+   { q: "Which limitation of cool roofs does the passage mention?",
+     o: ["They do little to cool the streets where people spend time.", "They need large amounts of water to stay effective.", "They take many years of growth and care before they show any benefit.", "They cost more than installing an air-conditioner."],
+     e: "Paragraph 4 says cool roofs “do little for streets”. Needing water and taking years to grow are limitations of trees, and the coating costs “a fraction of an air-conditioner”." },
+   { q: "What can be inferred about why heatwave deaths are concentrated among elderly residents of dense neighbourhoods?",
+     o: ["Hot nights there stop vulnerable people from recovering.", "Elderly people prefer to move to rural areas in summer.", "Dense neighbourhoods receive more sunlight than villages.", "Cool roofs are only installed in wealthy suburbs."],
+     e: "The passage links deaths to “hotter nights” that “prevent the human body from recovering”, which is worst in dense, heat-trapping areas and for vulnerable people." },
+   { q: "When planners “treat heat as a design problem rather than a weather problem”, they:",
+     o: ["believe city layouts and materials can reduce heat's effects", "think weather forecasts are no longer reliable enough to use for planning", "want architects to design new buildings without windows", "expect future summers to be cooler than recent ones"],
+     e: "Treating heat as a design problem means using what can be built or changed (roofs, pavements, trees, shaded stops) to reduce its impact." }
+  ]
+ },
+ grammar: [
+  { s: "Either the project manager or the developers [[has to]] attend the client review.", o: ["has to", "have to", "is having to", "had to have", "has had to"], a: 1,
+    e: "With “either … or” and “neither … nor”, the verb agrees with the nearer subject. “The developers” is plural, so “have to”." },
+  { s: "[[While walking to the station, the rain began to fall heavily.]]", o: ["While walking to the station, the rain began to fall heavily.", "While I was walking to the station, the rain began to fall heavily.", "Walking to the station, the rain began to fall heavily.", "While walking to the station, heavy rain was beginning.", "The rain, while walking to the station, began to fall heavily."], a: 1,
+    e: "“While walking …” has no subject of its own, so it attaches to “the rain”, which cannot walk (a dangling modifier). Adding the real subject (“While I was walking”) fixes it." },
+  { s: "If I [[was]] in charge of the budget, I would hire two more analysts.", o: ["was", "were", "am", "had been being", "would be"], a: 1,
+    e: "For imaginary or unreal present situations, formal English uses “were” for all persons: “If I were in charge …”." },
+  { s: "Our branch has [[much]] fewer staff than the head office.", o: ["much", "far", "more", "very", "lot"], a: 1,
+    e: "Use “far” or “many” to intensify “fewer” with countable nouns. “Much” goes with uncountable comparisons (“much less time”)." },
+  { s: "The workshop was [[so much informative that]] everyone stayed late.", o: ["so much informative that", "so informative that", "such informative that", "too informative that", "very informative that"], a: 1,
+    e: "The pattern is “so + adjective + that” (so informative that). “Such” is used with a noun phrase (“such an informative workshop that”)." },
+  { s: "She [[has joined]] the company in 2019 and was promoted last year.", o: ["has joined", "joined", "had joined", "was joining", "has been joining"], a: 1,
+    e: "With a finished past time (in 2019), use the simple past, not the present perfect: “She joined the company in 2019”." },
+  { s: "The board will announce [[who]] the new CFO will be next week.", o: ["who", "whom", "whose", "which", "whoever"], a: 0,
+    e: "The sentence is correct. In “the new CFO will be ___”, the pronoun follows the verb “be” as a complement, so the subject form “who” is used." },
+  { s: "Please make sure the documents are [[signed, scanned, and you upload them]] by Friday.", o: ["signed, scanned, and you upload them", "signed, scanned, and uploaded", "signed, scanning, and uploaded", "signed, scanned, and to upload", "signing, scanned, and uploaded"], a: 1,
+    e: "Items in a list must share the same form. After “are”, all three should be past participles: signed, scanned, and uploaded." }
+ ],
+ writing: [
+  { sec: "b1", t: "Supply and Demand in Hotel Prices", time: 120,
+    prompt: "A colleague asks why hotel prices in a city triple during a major cricket tournament. Explain this using supply and demand, and mention one reason a hotel might choose not to raise prices as much as it could.",
+    pts: [["mentions supply and demand", /supply|demand/i], ["explains fixed supply of rooms", /fixed|limited|same number|can'?t (add|build)|rooms/i], ["explains higher demand pushes prices", /more (people|visitors|fans)|demand (rises|increases|goes up)|willing to pay|higher price/i], ["reason not to raise fully", /reputation|loyal|repeat|regular|long-term|backlash|regulat|fair/i]],
+    sample: "Hotel prices rise because of supply and demand. In the short term, the supply of rooms in a city is fixed; hotels cannot build new rooms for a two-week tournament. Demand, however, suddenly jumps as thousands of fans, teams and media arrive. When many people compete for a limited number of rooms, those who value them most are willing to pay much more, so hotels can raise prices sharply and still sell out. A hotel might still avoid tripling its prices to protect its reputation and keep regular corporate customers loyal, since guests who feel overcharged may not return or may post negative reviews." },
+  { sec: "b2", t: "Damaged Laptop Delivery", time: 180,
+    prompt: "A customer, Mr. Banerjee, received a new laptop with a cracked screen and needs it for work next week. Write a reply that apologises and arranges a replacement quickly.",
+    pts: [["greeting and apology", /dear|hello|hi\b|sorry|apolog/i], ["arranges replacement", /replace|new (laptop|unit)|exchange/i], ["clear timeline", /tomorrow|within|by (monday|tuesday|wednesday|thursday|friday)|\d+\s*(hours|days)/i], ["explains pickup or next steps", /collect|pick ?up|courier|return|no need|technician/i], ["closing with contact", /contact|call|reach|regards|sincerely|number/i]],
+    sample: "Subject: Replacement for your damaged laptop\n\nDear Mr. Banerjee,\n\nI am sorry that your laptop arrived with a cracked screen, especially when you need it for work.\n\nWe have dispatched a replacement today by express courier, and it will reach you by Friday. Our courier will collect the damaged laptop at the same time, so you do not need to pack or post anything. There is no cost to you.\n\nBefore the new laptop is sent, our team will check it in the warehouse and add extra protective packaging.\n\nIf Friday delivery does not work for you, or if you need any help setting it up, please call me directly on 99200 78901.\n\nKind regards,\nAisha Khan\nCustomer Care" },
+  { sec: "b2", t: "Co-working Space or Office Lease?", time: 180,
+    prompt: "Your 40-person company must decide whether to renew its current office lease for three years or move to a flexible co-working space. Write a recommendation to the CEO, weighing the trade-offs and addressing the strongest counter-argument.",
+    pts: [["clear recommendation", /recommend|suggest|propose|best option|should/i], ["benefits of the choice", /flexib|cost|saving|scale|commit|amenit|location/i], ["drawbacks or trade-offs", /however|but|risk|downside|trade-?off|on the other hand|less/i], ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|culture|privacy/i], ["next step", /next step|visit|negotiat|decision|meeting|by (the )?end/i]],
+    sample: "Subject: Recommendation – office lease versus co-working\n\nDear Mr. Kapoor,\n\nI recommend moving to a flexible co-working space. With hybrid work, our office is rarely more than 60 per cent full, and a co-working contract would cut costs by about 20 per cent while letting us add or reduce desks every quarter instead of committing for three years.\n\nThe trade-off is less control over the space and branding.\n\nThe strongest counter-argument is that we would lose our team culture and privacy for client meetings. We can address this by reserving a private team area and booking dedicated meeting rooms for client visits.\n\nIf you agree, I will arrange visits to two shortlisted spaces next week.\n\nRegards,\nTanvi" },
+  { sec: "b2", t: "Announcing Peer Review for Deliverables", time: 180,
+    prompt: "Write an email to your team announcing a new rule: from next month, every client deliverable must be reviewed by a colleague before it is sent. Explain why, how it will work and when it starts.",
+    pts: [["states the new rule", /review|peer|check|second (pair of )?eyes/i], ["explains why", /because|mistake|error|quality|client|consisten/i], ["explains how it works", /tracker|template|checklist|assign|pair|step|within/i], ["start date", /from|starting|next month|1st|first|monday|\d+ (june|july|august|may)/i], ["invites questions", /question|feedback|let me know|reach out|happy to/i]],
+    sample: "Subject: New peer-review step for client deliverables\n\nHi team,\n\nFrom 1 July, every client deliverable must be reviewed by a colleague before it is sent. Last quarter, three reports went out with errors that a quick second check would have caught, and clients noticed.\n\nHow it will work:\n1. Add your deliverable to the review tracker at least one working day before it is due.\n2. Your assigned reviewer checks it against our short checklist.\n3. Reviews of up to ten pages should be completed within four hours.\n\nThis is about quality, not about checking up on anyone, and everyone will review as well as be reviewed.\n\nIf you have questions or suggestions, let me know before Friday.\n\nThanks,\nVikram" },
+  { sec: "b3", t: "Working to a Tight Deadline – Timed Question", time: 120,
+    prompt: "Tell me about a time you had to deliver work under a very tight deadline. How did you decide what to prioritise?",
+    pts: [["describes the situation and deadline", /deadline|hours|days|urgent|due|submission/i], ["how you prioritised", /priorit|most important|first|essential|must-have|list/i], ["actions taken", /i (split|divided|asked|focused|planned|worked|delegated|cut)/i], ["result and learning", /result|delivered|submitted|on time|learn|now i/i]],
+    sample: "In my final year, our team had 36 hours to submit a hackathon prototype after a teammate fell ill. I listed every planned feature and asked one question about each: will the judges notice if it is missing? That left three must-have features: login, the core recommendation screen and a short demo flow. We dropped the admin panel and the dark mode. I split the remaining work by strengths and set a checkpoint every six hours. We submitted a working prototype with an hour to spare and reached the final round. I learned that under pressure, deciding what not to do is as important as working hard." },
+  { sec: "b3", t: "Raise Problems Early? – Timed Question", time: 120,
+    prompt: "Is it better to raise a problem as soon as you notice it, even without a solution, or to wait until you can suggest a fix? Explain your view and give one exception.",
+    pts: [["clear view", /i (think|believe|feel)|in my (view|opinion)|it is better|i (would|'d) (raise|wait)/i], ["reasons", /because|since|this (helps|allows|means)|reason/i], ["an example", /for example|for instance|such as|like when|in my/i], ["an exception", /however|but|exception|unless|on the other hand|in (cases|situations)/i]],
+    sample: "I think it is usually better to raise a problem early, because the cost of fixing most problems grows with time, and other people may already have the answer. For example, if I see that a data feed is missing values, telling the team the same day lets the owner fix it before a report goes to the client. I can still share what I know and what I am checking next, so I am not just passing the problem on. The exception is a small issue that I can clearly solve myself within an hour; there, it is more efficient to fix it and then mention what happened." }
+ ]
+},
+/* =============================== SET 5 =============================== */
+{
+ situational: [
+  { s: "A school bus was involved in a minor collision this morning. No one was hurt, and students reached school 45 minutes late. Rumours on parents' social-media groups are causing worry.", q: "Which message to parents is best?",
+    o: ["“A school bus had a minor collision this morning. No one was hurt, and all students reached school safely.”",
+        "“There is no need for parents to contact the school; rumours online are not worth any attention at all.”",
+        "“The other driver caused the collision, and the school will claim full compensation from them shortly.”",
+        "“An incident involving school transport may have occurred today; further information will follow in due course.”"],
+    e: "Worried parents need clear facts quickly, especially about their children's safety. Dismissing their concern, blaming the other driver before any finding, or sending a vague message increases anxiety." },
+  { s: "A television channel asks for an interview with your CEO about a product recall that is still under investigation. The CEO is unavailable, but you are the official spokesperson.", q: "What is the best reply?",
+    o: ["“Our CEO isn't available today, but I can explain what we know, what customers should do and when we'll update.”",
+        "“We will not give any interviews until the investigation is fully over, which may well take several more months.”",
+        "“The recall is a minor issue blown out of proportion by the media, so an interview isn't really needed.”",
+        "“Our CEO will happily confirm the exact cause of the fault live tonight, even before the tests are done.”"],
+    e: "During a recall, the company should communicate promptly through its spokesperson, focusing on facts and customer safety. Refusing all interviews, downplaying the recall, or announcing a cause before tests are complete are poor choices." },
+  { s: "A long-standing client asks for a discount because of a slow quarter. You are authorised to offer at most a 5 per cent discount or extended payment terms.", q: "What is the best response?",
+    o: ["“We value the partnership. We can offer 5% off this order or 60-day payment terms, whichever helps more.”",
+        "“We can give you 20% off this time, and I'll get my manager to approve the extra discount after we have signed.”",
+        "“Our prices are fixed and every client pays the same, so discounts are not something we ever do.”",
+        "“Perhaps you could use a cheaper supplier this quarter and then come back to us again later on.”"],
+    e: "The best reply supports the relationship within your authority and gives the client a choice. Offering more than you are authorised to, refusing flatly, or sending a loyal client to competitors are poor responses." },
+  { s: "In a meeting with your manager, a colleague, Asha, presented your churn analysis as if it were entirely her own work. You decide to speak to her privately afterwards.", q: "What is the best thing to say?",
+    o: ["“Hi Asha, in future can we present the churn analysis together? I'd like my part to be visible as well.”",
+        "“Asha, I'm telling everyone that you stole my analysis, because that is exactly what happened today.”",
+        "“It's fine, Asha. Credit doesn't matter, and I'll just keep doing all the work quietly in the background.”",
+        "“Asha, I've deleted the analysis file so that you can't present my work again without asking me.”"],
+    e: "Raising the issue directly but calmly, and proposing a fair arrangement, protects your work and the relationship. Public accusations, staying silent, or sabotaging shared work are unprofessional." },
+  { s: "A state transport department launches a new online driving-licence portal, and it slows to a crawl on day one because of heavy demand. Citizens with booked appointments are anxious.", q: "What should the department post?",
+    o: ["“Heavy demand has slowed the new licence portal. Booked appointments stay valid while we add capacity.”",
+        "“The portal is working perfectly; citizens are simply using the wrong browser and should try again.”",
+        "“Too many people logged in at once, so please stop using the portal completely until further notice.”",
+        "“We apologise for any inconvenience that may or may not have been caused by recent events online.”"],
+    e: "The post should explain the problem, reassure people about what matters most to them (their appointments) and say what is being done. Blaming users, telling everyone to stop, or a meaningless apology are unhelpful." },
+  { s: "Your manager asks you to send a report “as soon as possible”, but you notice that the data source changed yesterday and some totals may be wrong.", q: "What is the best reply?",
+    o: ["“I can send it in an hour, but a data change may affect totals. Send now with a note, or verify first?”",
+        "“I'll send it straight away; if any numbers are wrong, someone will probably point it out to us later on.”",
+        "“I can't send anything until the entire data pipeline has been rebuilt and completely re-tested.”",
+        "“I'll quietly adjust the totals to match last week's figures so that nobody gets confused by them.”"],
+    e: "Flagging a data-quality risk and letting the manager choose between speed and certainty is responsible. Sending without warning, refusing disproportionately, or altering figures are poor or unethical choices." }
+ ],
+ reading: {
+  title: "Shared e-scooters: what the evidence shows",
+  p: [
+   "Five years ago, dockless electric scooters appeared on city pavements almost overnight. Users unlock them with a phone app, ride a short distance and leave them wherever the trip ends. Supporters promised fewer car journeys and cleaner air; critics warned of injuries and cluttered pavements. The evidence now available suggests that both sides were partly right.",
+   "Surveys show that most scooter trips are short, typically under two kilometres, and replace walking or public transport more often than car journeys. That finding disappointed environmental campaigners, because a scooter's life-cycle emissions, including manufacturing and the vans used to collect and recharge it, can exceed those of a bus journey per passenger. Early scooters lasted only a few months before breaking, which made the problem worse.",
+   "Operators have since redesigned their fleets. Newer models last several years, have swappable batteries that can be replaced on the street, and are serviced using electric cargo bikes rather than diesel vans. These changes have cut emissions per trip substantially, although estimates vary widely.",
+   "Safety and clutter proved harder to solve with technology alone. Cities that achieved the best results combined regulation with infrastructure: they limited the number of operators, required scooters to be parked in marked bays and built protected lanes where scooters and bicycles are separated from both cars and pedestrians. In several cities, injuries fell once riders had somewhere safe to ride other than the pavement.",
+   "The most promising role for scooters may be as a link to public transport. A commuter who lives two kilometres from a metro station may drive the whole way if the walk is inconvenient; a scooter can make the train a realistic option. Where cities have placed parking bays next to stations, the share of scooter trips connecting to public transport has risen noticeably."
+  ],
+  qs: [
+   { q: "Which statement best expresses the main idea of the passage?",
+     o: ["Scooters' benefits depend on design, regulation and links to transit.", "Scooters have clearly failed and should be removed from all city pavements.", "Scooters produce fewer emissions than any other form of transport.", "Scooters mainly replace car journeys for long-distance commuters."],
+     e: "The passage shows that early results were mixed and that redesigned fleets, regulation, infrastructure and links to public transport determine whether scooters help." },
+   { q: "Why were environmental campaigners disappointed by early survey results?",
+     o: ["Scooter trips often replaced walking or transit rather than car journeys.", "Scooters were too slow to compete with private cars on main roads.", "Operators refused to publish any data about their scooter trips.", "Most riders used the scooters only for leisure at weekends."],
+     e: "Trips “replace walking or public transport more often than car journeys”, so the environmental benefit was smaller than promised." },
+   { q: "Which change does the passage say operators made to their fleets?",
+     o: ["Batteries that can be swapped on the street.", "Speed limits enforced by the city police.", "Scooters that must always be docked at fixed stations.", "Free rides for public transport users."],
+     e: "Paragraph 3 lists longer-lasting models, “swappable batteries that can be replaced on the street” and servicing by electric cargo bikes." },
+   { q: "Why does the author mention protected lanes?",
+     o: ["To show that infrastructure helped reduce injuries.", "To argue that scooters should share space with cars.", "To explain why early scooters broke within months.", "To show that pedestrians prefer walking in lanes."],
+     e: "The passage says injuries fell “once riders had somewhere safe to ride other than the pavement”, which supports the point about combining regulation with infrastructure." },
+   { q: "The word “realistic” in the last paragraph is closest in meaning to:",
+     o: ["practical", "accurate", "expensive", "temporary"],
+     e: "A scooter makes taking the train a practical, workable option for someone who lives too far to walk comfortably." },
+   { q: "A city that wants scooters to reduce car use would most likely:",
+     o: ["place scooter parking bays beside metro stations", "allow unlimited operators with no parking rules", "ban scooters from all lanes near public transport", "encourage scooters only for trips under 500 metres"],
+     e: "Where cities placed bays next to stations, more scooter trips connected to public transport, which helps replace car journeys." }
+  ]
+ },
+ grammar: [
+  { s: "The quality of the new samples [[are]] better than we expected.", o: ["are", "is", "were", "have been", "be"], a: 1,
+    e: "The subject is “the quality” (singular), not “samples”, so the verb is “is”." },
+  { s: "The manager suggested [[to postpone]] the launch until July.", o: ["to postpone", "postponing", "to postponing", "postpone", "for postponing"], a: 1,
+    e: "“Suggest” is followed by a gerund (“suggested postponing”) or a that-clause (“suggested that we postpone”), not by “to + verb”." },
+  { s: "The team was congratulated [[for completing]] the migration ahead of schedule.", o: ["for completing", "on completing", "to complete", "for complete", "at completing"], a: 1,
+    e: "The fixed expression is “congratulate someone on (doing) something”." },
+  { s: "This is the [[most unique]] proposal we have received this year.", o: ["most unique", "most original", "more unique", "uniquest", "very most unique"], a: 1,
+    e: "“Unique” means “the only one of its kind”, so in formal writing it is not used with “most” or “more”. “Most original” expresses the intended meaning correctly." },
+  { s: "[[Being a public holiday]], the office was closed.", o: ["Being a public holiday", "As it was a public holiday", "Being public holiday", "It was a public holiday", "Having been a public holiday"], a: 1,
+    e: "“Being a public holiday” would refer to the subject “the office”, which is illogical. A clause with its own subject (“As it was a public holiday”) fixes the dangling phrase." },
+  { s: "Neither of the two candidates [[seems]] suitable for the senior role.", o: ["seems", "seem", "are seeming", "have seemed", "were seeming"], a: 0,
+    e: "The sentence is correct. In formal English, “neither of” takes a singular verb: “Neither of the candidates seems …”." },
+  { s: "The new policy will [[effect]] every employee in the sales division.", o: ["effect", "affect", "be effecting", "effects", "have affect"], a: 1,
+    e: "“Affect” is the verb meaning “to influence”. “Effect” is usually a noun (“the effect of the policy”); as a verb it means “to bring about” (“effect a change”)." },
+  { s: "Our sales this quarter were higher [[than any company]] in the region.", o: ["than any company", "than those of any other company", "than any other company", "than any company's sales", "compared to any company"], a: 1,
+    e: "Compare like with like: our sales with other companies' sales (“those of”), and use “other” because our own company is in the region too." }
+ ],
+ writing: [
+  { sec: "b1", t: "Fixed Costs, Variable Costs and Break-even", time: 120,
+    prompt: "A friend opening a café asks what fixed and variable costs are and why her break-even point matters. Explain with a simple example.",
+    pts: [["defines fixed costs", /fixed cost|rent|salar|stay the same|don'?t change/i], ["defines variable costs", /variable cost|per (cup|unit|item)|milk|ingredient|rise with|change with/i], ["explains break-even", /break-?even|cover (all )?(her |your )?costs|no profit|no loss/i], ["uses numbers in an example", /₹|rs\.?|\d{2,}/i]],
+    sample: "Fixed costs stay the same whatever you sell, such as rent, salaries and equipment loans. Variable costs rise with each sale, such as coffee beans, milk and cups. Your break-even point is the number of sales needed to cover all your costs, with no profit and no loss. For example, if your fixed costs are ₹1,50,000 a month and each coffee sells for ₹150 with ₹50 of variable costs, each cup contributes ₹100. You need to sell 1,500 cups a month just to break even; every cup after that is profit. Knowing this tells you whether your prices and expected footfall are realistic before you open." },
+  { sec: "b2", t: "Responding to a Price-Increase Complaint", time: 180,
+    prompt: "A client of six years, Mr. Fernandes, writes that he is unhappy about your company's 8 per cent price increase next quarter and is considering other suppliers. Write a reply that explains the increase and aims to keep him as a client.",
+    pts: [["greeting and acknowledgement", /dear|hello|hi\b|understand|appreciate|thank/i], ["explains the reason", /because|due to|cost|inflation|raw material|wage/i], ["highlights value or relationship", /six years|partner|value|quality|service|reliab/i], ["offers an option", /lock|fix(ed)?|phase|discount|annual|contract|option|offer/i], ["proposes a call or next step", /call|meet|discuss|next week|available/i]],
+    sample: "Subject: Your feedback on next quarter's pricing\n\nDear Mr. Fernandes,\n\nThank you for telling me directly. After six years of working together, I understand why an 8 per cent increase is unwelcome.\n\nThe increase reflects higher steel and freight costs, which have risen by more than 15 per cent this year. We have absorbed part of this so that our delivery times and quality checks stay the same.\n\nBecause you are a valued long-term partner, we can offer two options: keep your current prices for six more months if you sign a 12-month agreement, or phase the increase in two steps of 4 per cent.\n\nCould we discuss this on a short call next Tuesday or Wednesday?\n\nBest regards,\nNeha Joshi" },
+  { sec: "b2", t: "Project Tool or Spreadsheets?", time: 180,
+    prompt: "Your 15-person team tracks projects in shared spreadsheets. Write an email to your manager recommending whether to adopt a paid project-management tool. Weigh the trade-offs and address the strongest counter-argument.",
+    pts: [["clear recommendation", /recommend|suggest|propose|best option|should/i], ["benefits", /visib|track|deadline|automat|report|real-?time|version/i], ["drawbacks or trade-offs", /however|but|cost|risk|downside|trade-?off|learning curve/i], ["addresses the strongest counter-argument", /concern|counter|although|while|to address|mitigat|training|trial/i], ["next step", /trial|pilot|next step|approve|demo|start/i]],
+    sample: "Subject: Proposal – moving from spreadsheets to a project tool\n\nHi Suresh,\n\nI recommend adopting a paid project-management tool. Our spreadsheets now have five versions in circulation, deadlines are missed because updates are not visible, and we spend about three hours a week preparing status reports manually. A tool would give real-time visibility, automatic reminders and one-click reports.\n\nThe trade-off is a cost of roughly ₹15,000 a month and a short learning curve.\n\nThe strongest counter-argument is that the team may not adopt it. To address this, I suggest a one-month free trial with one project, a short training session and a review of the time saved before we commit.\n\nIf you approve, I can start the trial next Monday.\n\nThanks,\nDivya" },
+  { sec: "b2", t: "Follow-up After a Client Meeting", time: 180,
+    prompt: "After today's meeting with a client, Ms. Lopez, about redesigning her company's website, write a follow-up email summarising what was agreed, listing next steps with owners and dates, and confirming the next meeting.",
+    pts: [["thanks and context", /thank|meeting|today|discussion/i], ["summarises agreements", /agreed|decided|confirm|scope|summary/i], ["next steps with owners", /will|owner|responsible|(our|your) team|by (monday|tuesday|wednesday|thursday|friday|\d)/i], ["dates or deadlines", /\d+ (june|july|august|may|april)|monday|tuesday|wednesday|thursday|friday|by the/i], ["confirms next meeting", /next meeting|follow-?up call|see you|meet (again|on)/i]],
+    sample: "Subject: Summary and next steps – website redesign meeting\n\nDear Ms. Lopez,\n\nThank you for your time today. Here is a summary of what we agreed.\n\nAgreed:\n- The new site will have five main pages and a blog.\n- Mobile users are the top priority.\n- The launch target is 30 September.\n\nNext steps:\n1. Your team will send brand guidelines and product photos by Friday, 12 July.\n2. Our designer, Omar, will share two homepage concepts by 19 July.\n3. I will send the detailed project plan and budget by 15 July.\n\nOur next meeting is confirmed for Tuesday, 23 July, at 11 a.m. to review the concepts.\n\nPlease let me know if I have missed anything.\n\nKind regards,\nAnkit Bose" },
+  { sec: "b3", t: "Learning Something New Quickly – Timed Question", time: 120,
+    prompt: "Tell me about a time you had to learn a new skill or tool quickly. How did you approach it, and how did it go?",
+    pts: [["describes what you had to learn", /learn|new (tool|skill|language|software)|never used|unfamiliar/i], ["the time pressure", /days|week|quickly|deadline|short time|urgent/i], ["your approach", /i (started|watched|practised|practiced|built|asked|broke|followed|read)/i], ["the result", /result|managed|delivered|completed|able to|in the end|now i/i]],
+    sample: "In my internship, I was asked to build a dashboard in Power BI, which I had never used, and the demo was in five days. I first watched a two-hour beginner course to understand the basics, then broke the task into small pieces: connecting the data, building three key charts and adding filters. Instead of trying to learn everything, I learned each feature only when I needed it, and I asked a senior colleague for 15 minutes each day to review my progress. I delivered the dashboard a day early, and the team still uses it. I learned that focused practice on a real task beats passive learning." },
+  { sec: "b3", t: "One Big Project or Several Small Ones? – Timed Question", time: 120,
+    prompt: "Would you rather spend a year working on one large project or on several short projects? Explain your choice and describe a situation where you would choose the other.",
+    pts: [["clear choice", /i (would|'d) (rather|prefer|choose)|i prefer|i think|i believe|my choice/i], ["reasons", /because|since|this (helps|allows|means)|reason/i], ["an example", /for example|for instance|such as|like when|in my/i], ["when the other is better", /however|but|on the other hand|unless|would choose|in a (situation|case)/i]],
+    sample: "I would rather work on several short projects in my first year, because each one would expose me to different clients, technologies and teams, and I would learn how to start and finish work cleanly several times. For example, a three-month project in testing followed by one in data reporting would show me which area I enjoy most. However, I would choose one large project if it offered deep ownership of an important system, such as a core banking platform, where seeing the full life cycle from design to support would teach lessons that short projects cannot." }
+ ]
+}
+];
+
+</script>
+<script>
+(function () {
+  var KEY = 'commSets.v1';
+  var LET = 'ABCDE';
+  var st = { set: 1, mode: 'practice', data: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.data) st = saved; } catch (e) {}
+  if (!(st.set >= 1 && st.set <= SETS.length)) st.set = 1;
+  if (st.mode !== 'exam') st.mode = 'practice';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function cur() { var k = String(st.set); if (!st.data[k]) st.data[k] = { a: {}, w: {}, submitted: false }; return st.data[k]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function words(t) { return (String(t).trim().match(/[A-Za-z0-9'’₹%.-]+/g) || []).length; }
+
+  /* deterministic, balanced placement of the correct option */
+  function rng(seed) { return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
+  function shuffled(arr, r) { arr = arr.slice(); for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function build(si) {
+    var S = SETS[si], r = rng(9173 + si * 7919), items = [];
+    var mcq = S.situational.map(function (q) { return { kind: 'sit', q: q }; }).concat(S.reading.qs.map(function (q) { return { kind: 'read', q: q }; }));
+    var pos = shuffled([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], r);
+    mcq.forEach(function (m, i) {
+      var others = m.q.o.slice(1), opts = others.slice(); opts.splice(pos[i], 0, m.q.o[0]);
+      items.push({ kind: m.kind, src: m.q, opts: opts, ans: pos[i] });
+    });
+    var gpos = shuffled([1, 2, 3, 4, 1, 2, 3, 4], r), gi = 0;
+    S.grammar.forEach(function (g) {
+      var opts, ans;
+      if (g.a === 0) { opts = g.o.slice(); ans = 0; }
+      else {
+        var target = gpos[gi++ % gpos.length], rest = g.o.slice(1).filter(function (x, k) { return k + 1 !== g.a; });
+        rest.splice(target - 1, 0, g.o[g.a]); opts = [g.o[0]].concat(rest); ans = target;
+      }
+      items.push({ kind: 'gram', src: g, opts: opts, ans: ans });
+    });
+    items.forEach(function (it, i) { it.id = 'q' + i; it.n = i + 1; });
+    return items;
+  }
+  var ITEMS = SETS.map(function (_, i) { return build(i); });
+
+  var timers = {}; /* per writing question: {left, iv, up} (only for current set) */
+  var openBox = {};
+
+  function optHtml(it, d) {
+    var chosen = d.a[it.id], reveal = st.mode === 'practice' ? chosen !== undefined : d.submitted;
+    return it.opts.map(function (o, k) {
+      var cls = 'opt';
+      if (reveal) { if (k === it.ans) cls += ' ok'; else if (k === chosen) cls += ' bad'; }
+      else if (k === chosen) cls += ' sel';
+      var lock = reveal ? ' disabled' : '';
+      return '<button class="' + cls + '" data-q="' + it.id + '" data-k="' + k + '"' + lock + '><span class="dot"></span><span><b>' + LET[k] + '.</b> ' + esc(o) + '</span></button>';
+    }).join('') + (reveal ? fbHtml(it, chosen) : '');
+  }
+  function fbHtml(it, chosen) {
+    if (chosen === undefined) return '<div class="fb bad">Not answered. The correct answer is ' + LET[it.ans] + '. ' + esc(it.src.e) + '</div>';
+    return chosen === it.ans ? '<div class="fb ok"><b>Correct.</b> ' + esc(it.src.e) + '</div>'
+                             : '<div class="fb bad"><b>Incorrect.</b> The correct answer is ' + LET[it.ans] + '. ' + esc(it.src.e) + '</div>';
+  }
+  function qCard(it, d) {
+    var label = it.kind === 'sit' ? 'Situational' : it.kind === 'read' ? 'Reading' : 'Grammar';
+    var head = '<div class="qh"><b>Q' + it.n + ' · ' + label + '</b>' + (it.kind === 'read' ? '<button class="mini" data-jump="passage">Jump to passage</button>' : '') + '</div>';
+    var body;
+    if (it.kind === 'sit') body = '<p class="qtext"><span class="lab">Scenario:</span> ' + esc(it.src.s) + '<br>' + esc(it.src.q) + '</p>';
+    else if (it.kind === 'read') body = '<p class="qtext">' + esc(it.src.q) + '</p>';
+    else body = '<p class="qtext">' + esc(it.src.s).replace(/\[\[(.*?)\]\]/, '<span class="under">$1</span>') + '</p>';
+    return '<div class="q" id="' + it.id + '">' + head + body + '<div class="opts">' + optHtml(it, d) + '</div></div>';
+  }
+  function fmt(s) { s = Math.max(0, s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function wCard(w, i, d) {
+    var id = 'w' + i, t = timers[id], left = t ? t.left : w.time, txt = d.w[id] || '';
+    var tcls = 'timer' + (t && t.iv ? ' run' : '') + (t && t.left <= 15 ? ' low' : '');
+    var ro = t && t.up && !t.cont ? ' readonly' : '';
+    var box = openBox[id] || '';
+    var extra = '';
+    if (t && t.up && !t.cont) extra += '<div class="box up"><b>Time\'s up.</b> In the real test your response would be submitted now. <button class="mini" data-cont="' + id + '">Keep writing (practice)</button></div>';
+    if (box === 'sample') extra += '<div class="box sample"><b>Sample answer</b>\n\n' + esc(w.sample) + '</div>';
+    if (box === 'check') extra += checkHtml(w, txt);
+    return '<div class="q" id="' + id + '"><div class="qh"><b>Q' + (i + 1) + '. ' + esc(w.t) + '</b><span class="' + tcls + '" data-tm="' + id + '">' + fmt(left) + '</span></div>' +
+      '<p class="qtext">' + esc(w.prompt) + '</p>' +
+      '<textarea data-w="' + id + '" placeholder="Write your response here..."' + ro + '>' + esc(txt) + '</textarea>' +
+      '<div class="wrow"><span class="wc" data-wc="' + id + '">' + words(txt) + ' words</span>' +
+      '<button class="mini pri" data-start="' + id + '">' + (t && t.iv ? 'Pause' : t && !t.up && t.left < w.time ? 'Resume' : 'Start Timer') + '</button>' +
+      '<button class="mini" data-reset="' + id + '">Reset</button>' +
+      '<button class="mini" data-box="' + id + '" data-which="check">Check key points</button>' +
+      '<button class="mini" data-box="' + id + '" data-which="sample">' + (box === 'sample' ? 'Hide Sample' : 'Sample Answer') + '</button></div>' + extra + '</div>';
+  }
+  function checkHtml(w, txt) {
+    var n = words(txt);
+    if (!n) return '<div class="box check">Write your response first, then check which key points it covers.</div>';
+    var hit = 0, li = w.pts.map(function (p) { var ok = p[1].test(txt); if (ok) hit++; return '<li class="' + (ok ? 'y' : 'n') + '">' + (ok ? '✓ ' : '✗ ') + esc(p[0]) + '</li>'; }).join('');
+    var tip = n < 50 ? 'Your answer is quite short; aim for about ' + (w.time >= 180 ? '100–160' : '70–120') + ' words.' : n > (w.time >= 180 ? 220 : 170) ? 'Your answer is long for the time allowed; focus on the key points.' : 'Good length for the time allowed.';
+    return '<div class="box check"><b>Key points covered: ' + hit + ' / ' + w.pts.length + '</b> · ' + n + ' words. ' + tip + '<ul>' + li + '</ul><span class="muted">This is a keyword-based self-check, not a grade. Compare with the sample answer for tone and structure.</span></div>';
+  }
+
+  function render() {
+    var si = st.set - 1, S = SETS[si], items = ITEMS[si], d = cur();
+    document.getElementById('setBadge').textContent = 'SET ' + st.set;
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === st.mode); });
+    var sel = document.getElementById('setSel');
+    sel.innerHTML = SETS.map(function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === st.set ? ' selected' : '') + '>Set ' + (i + 1) + '</option>'; }).join('');
+    var answered = items.filter(function (it) { return d.a[it.id] !== undefined; }).length;
+    var html = '';
+    html += '<div class="card intro"><h1>Communication Assessment – Practice Set ' + st.set + ' of ' + SETS.length + '</h1>' +
+      '<p>Each set follows the same pattern: a multiple-choice part and a timed writing part. All questions are original practice material.</p>' +
+      '<div class="tw"><table class="pat"><tr><th>Part</th><th>Section</th><th>Questions</th><th>Format</th></tr>' +
+      '<tr><td rowspan="3">A</td><td>S1 Situational / Professional Communication</td><td>Q1–Q6</td><td>Pick the most professional line or response (4 options)</td></tr>' +
+      '<tr><td>S2 Reading Comprehension</td><td>Q7–Q12</td><td>One passage: purpose, detail, inference, vocabulary</td></tr>' +
+      '<tr><td>S3 Grammar</td><td>Q13–Q20</td><td>Best replacement for the underlined part (5 options; A keeps the original)</td></tr>' +
+      '<tr><td rowspan="3">B</td><td>B1 Business / Economics</td><td>Q1</td><td>Explain a concept clearly · 2:00</td></tr>' +
+      '<tr><td>B2 Email / Customer Communication</td><td>Q2–Q4</td><td>Emails, replies and recommendations · 3:00 each</td></tr>' +
+      '<tr><td>B3 Personal / Interview</td><td>Q5–Q6</td><td>Behavioural and opinion questions · 2:00 each</td></tr></table></div>' +
+      '<p><b>Practice</b> mode shows the answer as soon as you choose. <b>Exam</b> mode hides answers until you submit Part A. Your answers are saved in this browser.</p></div>';
+
+    html += '<div class="part-h"><h2>Part A — Multiple Choice</h2><span>Q1–Q20 · ' + answered + ' / 20 answered</span></div>';
+    html += '<div class="sec" id="s1"><h3>Section 1 — Situational / Professional Communication</h3><p class="hint">Choose the response that is accurate, professional and appropriate for the audience.</p>' +
+      items.slice(0, 6).map(function (it) { return qCard(it, d); }).join('') + '</div>';
+    html += '<div class="sec" id="s2"><h3>Section 2 — Reading Comprehension</h3>' +
+      '<div class="passage" id="passage"><h4>' + esc(S.reading.title) + '</h4>' + S.reading.p.map(function (p, k) { return '<p><span class="pn">' + (k + 1) + '</span>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      items.slice(6, 12).map(function (it) { return qCard(it, d); }).join('') + '</div>';
+    html += '<div class="sec" id="s3"><h3>Section 3 — Grammar</h3><p class="hint">Choose the best replacement for the underlined part. Option A keeps the original wording.</p>' +
+      items.slice(12).map(function (it) { return qCard(it, d); }).join('') + '</div>';
+
+    if (d.submitted) {
+      var sc = function (a, b) { return items.slice(a, b).filter(function (it) { return d.a[it.id] === it.ans; }).length; };
+      var tot = sc(0, 20);
+      html += '<div class="card" id="scoreCard"><h3 style="margin:0;color:var(--navy)">Part A result: ' + tot + ' / 20 (' + Math.round(tot * 5) + '%)</h3>' +
+        '<div class="score"><div><b>' + sc(0, 6) + ' / 6</b><span>Situational</span></div><div><b>' + sc(6, 12) + ' / 6</b><span>Reading</span></div><div><b>' + sc(12, 20) + ' / 8</b><span>Grammar</span></div></div>' +
+        '<div class="foot"><span class="muted">Explanations are shown under every question above.</span><button class="mini" data-act="retryA">Retry Part A</button></div></div>';
+    } else {
+      html += '<div class="card foot"><span class="muted">' + answered + ' of 20 answered.' + (st.mode === 'exam' ? ' Answers are revealed after you submit.' : '') + '</span><button class="mini pri" data-act="submitA">Submit Part A</button></div>';
+    }
+
+    var W = S.writing;
+    html += '<div class="part-h"><h2>Part B — Written &amp; Timed Communication</h2><span>Q1–Q6</span></div>';
+    var secs = [['b1', 'Section 1 — Business / Economics'], ['b2', 'Section 2 — Email / Customer Communication'], ['b3', 'Section 3 — Personal / Interview Questions']];
+    secs.forEach(function (s) {
+      html += '<div class="sec" id="' + s[0] + '"><h3>' + s[1] + '</h3>';
+      W.forEach(function (w, i) { if (w.sec === s[0]) html += wCard(w, i, d); });
+      html += '</div>';
+    });
+    html += '<div class="card foot"><button class="mini" data-act="resetSet">Reset this set</button>' +
+      (st.set < SETS.length ? '<button class="mini pri" data-act="next">Next: Set ' + (st.set + 1) + ' →</button>' : '<span class="muted">This is the last set.</span>') + '</div>';
+    document.getElementById('app').innerHTML = html;
+  }
+
+  function stopAll() { Object.keys(timers).forEach(function (k) { if (timers[k].iv) clearInterval(timers[k].iv); }); timers = {}; openBox = {}; }
+  function tick(id, w) {
+    var t = timers[id]; t.left--;
+    var el = document.querySelector('[data-tm="' + id + '"]');
+    if (el) { el.textContent = fmt(t.left); el.classList.toggle('low', t.left <= 15); }
+    if (t.left <= 0) { clearInterval(t.iv); t.iv = null; t.up = true; t.left = 0; render(); }
+  }
+  function writingOf(id) { return SETS[st.set - 1].writing[+id.slice(1)]; }
+  function switchSet(n) { stopAll(); st.set = n; save(); render(); window.scrollTo(0, 0); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button,a'); if (!b) return;
+    var d = cur();
+    if (b.hasAttribute('data-q')) {
+      var id = b.getAttribute('data-q'), k = +b.getAttribute('data-k');
+      if (st.mode === 'practice' && d.a[id] !== undefined) return;
+      if (d.submitted) return;
+      d.a[id] = k; save();
+      var it = ITEMS[st.set - 1].filter(function (x) { return x.id === id; })[0];
+      document.querySelector('#' + id + ' .opts').innerHTML = optHtml(it, d);
+      var cnt = document.querySelector('.part-h span'); if (cnt) cnt.textContent = 'Q1–Q20 · ' + Object.keys(d.a).length + ' / 20 answered';
+      return;
+    }
+    if (b.hasAttribute('data-jump')) { var p = document.getElementById('passage'); if (p) p.scrollIntoView({ behavior: 'smooth' }); return; }
+    if (b.hasAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); save(); render(); return; }
+    var act = b.getAttribute('data-act');
+    if (act === 'submitA') {
+      var left = 20 - Object.keys(d.a).length;
+      if (left > 0 && !confirm(left + ' question(s) unanswered. Submit Part A anyway?')) return;
+      d.submitted = true; save(); render(); var sc = document.getElementById('scoreCard'); if (sc) sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
+    if (act === 'retryA') { d.a = {}; d.submitted = false; save(); render(); document.getElementById('s1').scrollIntoView(); return; }
+    if (act === 'resetSet') { if (!confirm('Clear all answers and writing for Set ' + st.set + '?')) return; stopAll(); st.data[String(st.set)] = { a: {}, w: {}, submitted: false }; save(); render(); window.scrollTo(0, 0); return; }
+    if (act === 'next') { switchSet(st.set + 1); return; }
+    var wid;
+    if ((wid = b.getAttribute('data-start'))) {
+      var w = writingOf(wid), t = timers[wid] || (timers[wid] = { left: w.time });
+      if (t.iv) { clearInterval(t.iv); t.iv = null; }
+      else if (!t.up) { t.iv = setInterval(function () { tick(wid, w); }, 1000); var ta = document.querySelector('[data-w="' + wid + '"]'); if (ta) ta.focus(); }
+      render(); var ta2 = document.querySelector('[data-w="' + wid + '"]'); if (ta2 && timers[wid].iv) { ta2.focus(); ta2.setSelectionRange(ta2.value.length, ta2.value.length); }
+      return;
+    }
+    if ((wid = b.getAttribute('data-reset'))) {
+      if ((d.w[wid] || '').trim() && !confirm('Clear your response and restart the timer?')) return;
+      if (timers[wid] && timers[wid].iv) clearInterval(timers[wid].iv);
+      delete timers[wid]; delete d.w[wid]; delete openBox[wid]; save(); render(); return;
+    }
+    if ((wid = b.getAttribute('data-cont'))) { timers[wid].cont = true; render(); return; }
+    if ((wid = b.getAttribute('data-box'))) { var which = b.getAttribute('data-which'); openBox[wid] = openBox[wid] === which && which === 'sample' ? '' : which; render(); return; }
+  });
+  document.addEventListener('input', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-w'); if (!id) return;
+    cur().w[id] = e.target.value; save();
+    var wc = document.querySelector('[data-wc="' + id + '"]'); if (wc) wc.textContent = words(e.target.value) + ' words';
+  });
+  document.getElementById('setSel').addEventListener('change', function (e) { switchSet(+e.target.value); });
+  render();
+})();
+</script>
+</body>
+</html>
