@@ -56,8 +56,9 @@ a { color: var(--brand); }
 .logo .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-size: 15px; }
 .logo small { color: var(--muted); font-weight: 400; font-size: 13px; }
 .spacer { flex: 1; }
-.qnav { display: flex; gap: 6px; }
-.qnav button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-weight: 700; }
+#hl, #code, .diff, pre, code { font-variant-ligatures: none; }
+.qnav { display: flex; gap: 6px; max-width: min(48vw, 440px); overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
+.qnav button { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-weight: 700; }
 .qnav button.on { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .qnav button.done { box-shadow: inset 0 -3px 0 var(--ok); }
 .timer { display: flex; align-items: center; gap: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -214,7 +215,7 @@ h2.sec { margin: 38px 0 14px; font-size: 22px; }
 <main class="wrap" id="home">
   <section class="hero">
     <h1>Debugging Assessment</h1>
-    <p class="sub">What this test involves, the four steps to follow — and five hard practice questions.</p>
+    <p class="sub">What this test involves, the four steps to follow — and 25 practice questions.</p>
   </section>
   <div class="banner"><span>1 Question per round</span><span>~ 20 Minutes</span><span>4 Languages: C, C++, Java, Python</span></div>
   <section class="steps">
@@ -223,7 +224,7 @@ h2.sec { margin: 38px 0 14px; font-size: 22px; }
     <div class="step"><div class="num">3</div><h3>Fix</h3><p>Make the corrections so the program runs as expected.</p></div>
     <div class="step"><div class="num">4</div><h3>Validate</h3><p>Check the logic, test the approach, and handle edge cases.</p></div>
   </section>
-  <div class="concepts">Key concepts covered: Trees, Graphs, 2D Dynamic Programming, Advanced DSA topics (DSU, MST, Dijkstra).</div>
+  <div class="concepts">Key concepts covered: Trees, Graphs, 1D and 2D Dynamic Programming, Advanced DSA topics (DSU, MST, Dijkstra, Floyd-Warshall, heaps, monotonic stack and queue, bitmask DP).</div>
 
   <h2 class="sec">Practice questions</h2>
   <div class="qgrid" id="qgrid"></div>
@@ -245,9 +246,10 @@ h2.sec { margin: 38px 0 14px; font-size: 22px; }
       <li>Returning the wrong thing (node vs root, local vs global answer).</li>
     </ul></div>
     <div class="box"><h3>How this practice judge works</h3><ul>
-      <li>Your browser cannot compile C/C++/Java, so the judge recognises each fix in your code and runs a <b>model of your program</b>, checked against real gcc / g++ / javac / python3 output.</li>
+      <li><b>Q6 to Q25:</b> a small interpreter in this page <b>runs your own code</b>, so every correct repair is accepted. It supports the normal language features of these tasks, but not every library function.</li>
+      <li><b>Q1 to Q5:</b> the judge recognises each fix and runs a <b>model of your program</b>, checked against real gcc / g++ / javac / python3 output.</li>
       <li>So <b>Your Output</b> shows what your program would actually print — including garbage values, crashes and overflows.</li>
-      <li>Make <b>minimal, line-level edits</b>, as in the real test. If a correct fix isn't recognised, compare with the solution diff.</li>
+      <li>Make <b>minimal, line-level edits</b>, as in the real test. If a correct fix in Q1 to Q5 isn't recognised, compare with the solution diff.</li>
     </ul></div>
   </div>
   <p class="foot-note">Your code, timers and scores are saved in this browser only.</p>
@@ -1866,6 +1868,1523 @@ static long minimumCost(int n, int m, int[][] edges)
 }
 ];
 
+/* ---------- mini interpreter: runs the learner's real code (C, C++, Java and Python subset) ---------- */
+const LIVE = (() => {
+  class CE extends Error {}            // compile error
+  class RE extends Error {}            // runtime error
+  const MAXSTEPS = 1.5e7;
+  let steps = 0, LG = 'c';
+  const w32 = x => { x = Math.trunc(x); return Math.abs(x) < 2147483648 ? x | 0 : Number(BigInt.asIntN(32, BigInt(x))); };
+  const w64 = x => { x = Math.trunc(x); return Math.abs(x) <= 9007199254740991 ? x : Number(BigInt.asIntN(64, BigInt(x))); };
+  const oob = (i, n) => { throw new RE(LG === 'java' ? `java.lang.ArrayIndexOutOfBoundsException: Index ${i} out of bounds for length ${n}` : LG === 'py' ? 'IndexError: list index out of range' : `Index ${i} is outside an array of length ${n}. In ${LG === 'c' ? 'C' : 'C++'} this is undefined behaviour (crash or random value).`); };
+  const RT = {
+    w32, w64,
+    t() { if (++steps > MAXSTEPS) throw new RE('Time limit exceeded: the program does not stop or is too slow.'); },
+    x(a, i) { if (a == null || a.length === undefined) throw new RE(LG === 'java' ? 'java.lang.NullPointerException' : LG === 'py' ? "TypeError: object is not subscriptable" : 'Segmentation fault (NULL or invalid pointer)'); if (LG === 'py' && i < 0) i += a.length; if (a.str && i === a.length) return i; if (!(i >= 0 && i < a.length)) oob(i, a.length); return i; },
+    div(a, b, l) { if (b === 0) throw new RE(LG === 'java' ? 'java.lang.ArithmeticException: / by zero' : LG === 'py' ? 'ZeroDivisionError: integer division or modulo by zero' : 'Floating point exception (division by zero)'); return LG === 'py' ? Math.floor(a / b) : l === 'd' ? a / b : Math.trunc(a / b); },
+    mod(a, b) { if (b === 0) RT.div(1, 0); const r = a % b; return LG === 'py' && r !== 0 && (r < 0) !== (b < 0) ? r + b : r + 0; },
+    arr(dims, v) { const n = dims[0]; if (!(n >= 0)) throw new RE('Negative array size'); if (n > 2e7) throw new RE('Memory limit exceeded'); return dims.length === 1 ? new Array(n).fill(v) : Array.from({ length: n }, () => RT.arr(dims.slice(1), v)); },
+    init(list, dims, v) { const a = RT.arr(dims, v); list.forEach((z, i) => { if (Array.isArray(z) && dims.length > 1) a[i] = RT.init(z, dims.slice(1), v); else if (dims.length > 1) { if (z !== 0) a[0][i] = z; } else a[i] = z; }); return a; },
+    rep(a, n) { let r = []; for (let i = 0; i < n; i++) r = r.length + a.length > 5e6 ? oob(0, 0) : r.concat(a); return r; },
+    call(d) { if (d > 9000) throw new RE(LG === 'java' ? 'java.lang.StackOverflowError' : LG === 'py' ? 'RecursionError: maximum recursion depth exceeded' : 'Segmentation fault (stack overflow: the recursion does not end)'); },
+    len(a) { if (a == null || a.length === undefined) throw new RE('TypeError: object has no len()'); return a.length; },
+    num(v) { if (typeof v === 'boolean') return v ? 1 : 0; if (typeof v !== 'number') throw new RE(`TypeError: unsupported operand type(s): '${v === null || v === undefined ? 'NoneType' : Array.isArray(v) ? 'list' : 'str'}'`); return v; },
+    add(a, b) { if (Array.isArray(a) && Array.isArray(b)) return a.concat(b); return RT.num(a) + RT.num(b); },
+    mul(a, b) { if (Array.isArray(a)) return RT.rep(a, b); if (Array.isArray(b)) return RT.rep(b, a); return RT.num(a) * RT.num(b); },
+    pop(a) { if (!a.length) throw new RE('IndexError: pop from empty list'); return a.pop(); },
+    range(a, b, c) { if (b === undefined) { b = a; a = 0; } c = c === undefined ? 1 : c; const r = []; for (let i = a; c > 0 ? i < b : i > b; i += c) { if (r.length > 5e6) RT.t(); r.push(i); } return r; },
+    flat(v) { return v.length === 1 && v[0] && v[0].length !== undefined ? v[0] : v; }
+  };
+  /* ----- lexer ----- */
+  function lex(src) {
+    const out = []; let line = 1;
+    const re = /(\n)|([ \t\r]+)|(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|('(?:\\.|[^'\\\n])'|"(?:\\.|[^"\\\n])*")|(0[xX][\da-fA-F]+[lLuU]*|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[lLuUfF]*)|([A-Za-z_]\w*)|(<<=|>>=|>>>|\*\*|\/\/|->|::|\+\+|--|&&|\|\||<<|>>|[<>=!+\-*\/%&|^]=|[-+*\/%<>=!&|^~?:;,.()\[\]{}])|([\s\S])/g;
+    let m; const text = LG === 'py' ? src.replace(/#[^\n]*/g, '') : src;
+    if (LG === 'py') re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      if (m[1]) { line++; continue; }
+      if (m[2]) continue;
+      if (m[3]) { if (LG === 'py') { re.lastIndex = m.index + 2; out.push({ k: 'o', v: '//', line }); } else line += (m[3].match(/\n/g) || []).length; continue; }
+      if (m[4]) out.push({ k: 's', v: m[4], line });
+      else if (m[5]) out.push({ k: 'n', v: m[5], line });
+      else if (m[6]) out.push({ k: 'i', v: m[6], line });
+      else if (m[7] === '**' && LG !== 'py') out.push({ k: 'o', v: '*', line }, { k: 'o', v: '*', line });
+      else if (m[7]) out.push({ k: 'o', v: m[7], line });
+      else throw new CE(`line ${line}: unexpected character '${m[8]}'`);
+    }
+    out.push({ k: 'e', v: 'end of input', line });
+    return out;
+  }
+  /* ----- shared expression parser, emits JS plus a static type ----- */
+  let T, p, scope, fns, curRet;
+  const pk = (o = 0) => T[Math.min(p + o, T.length - 1)];
+  const is = v => pk().v === v && pk().k !== 's';
+  const err = m => { throw new CE(`line ${pk().line}: error: ${m}`); };
+  const eat = v => { if (!is(v)) { const pr = T[Math.max(0, p - 1)]; throw new CE(`line ${v === ';' ? pr.line : pk().line}: error: expected '${v}' before '${pk().v}'`); } return T[p++]; };
+  const opt = v => is(v) ? (p++, true) : false;
+  const ok = n => /^(?:int|long|char|boolean|bool|double|float|short|unsigned|void|vector|const|final|static|auto|String|string|std|size_t)$/.test(n);
+  const look = n => { for (let i = scope.length - 1; i >= 0; i--) if (n in scope[i]) return scope[i][n]; return null; };
+  const J = n => '$' + n;
+  const conv = (e, t) => t === 'i' ? (e.t === 'i' || e.t === 'b' ? (e.t === 'b' ? `(+${e.js})` : e.js) : `R.w32(${e.js})`) : t === 'l' ? (e.t === 'd' ? `R.w64(${e.js})` : `(+${e.js})`) : t === 'c' ? `((${e.js})<<24>>24)` : t === 'b' ? `(!!(${e.js}))` : e.js;
+  const wide = (a, b) => a === 'd' || b === 'd' ? 'd' : a === 'l' || b === 'l' ? 'l' : 'i';
+  const chk = (n, t) => { if (LG === 'java' && n !== t) { if (t === 'b' && n !== 'b') err(`incompatible types: ${n === 'i' ? 'int' : n === 'l' ? 'long' : 'value'} cannot be converted to boolean`); } };
+  const cond = e => { if (LG === 'java') chk(e.t, 'b'); return LG === 'py' ? `R.truth(${e.js})` : `(${e.js})`; };
+  RT.truth = v => Array.isArray(v) ? v.length > 0 : !!v;
+  const PR = { '||': 1, or: 1, '&&': 2, and: 2, '|': 4, '^': 5, '&': 6, '==': 7, '!=': 7, '<': 8, '>': 8, '<=': 8, '>=': 8, '<<': 9, '>>': 9, '+': 10, '-': 10, '*': 11, '/': 11, '%': 11, '//': 11 };
+  const PP = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '|': 5, '^': 6, '&': 7, '<<': 8, '>>': 8, '+': 9, '-': 9, '*': 10, '/': 10, '//': 10, '%': 10 };
+  function bin(o, a, b) {
+    if (LG === 'py') {
+      if (o === 'and') return { js: `(R.truth(${a.js})?${b.js}:${a.js})`, t: '?' };
+      if (o === 'or') return { js: `(R.truth(${a.js})?${a.js}:${b.js})`, t: '?' };
+      if (o === '==' || o === '!=') return { js: `(${a.js}${o}=${b.js})`, t: 'b' };
+      if (/^[<>]=?$/.test(o)) return { js: `(R.cmp(${a.js})${o}R.cmp(${b.js}))`, t: 'b' };
+      if (o === '+') return { js: `R.add(${a.js},${b.js})`, t: '?' };
+      if (o === '*') return { js: `R.mul(${a.js},${b.js})`, t: '?' };
+      if (o === '//') return { js: `R.div(R.num(${a.js}),R.num(${b.js}))`, t: '?' };
+      if (o === '/') return { js: `(R.div(1,R.num(${b.js}))*0+R.num(${a.js})/${b.js})`, t: '?' };
+      if (o === '%') return { js: `R.mod(R.num(${a.js}),R.num(${b.js}))`, t: '?' };
+      if (o === '<<') return { js: `(R.num(${a.js})*Math.pow(2,${b.js}))`, t: '?' };
+      if (o === '>>') return { js: `Math.floor(R.num(${a.js})/Math.pow(2,${b.js}))`, t: '?' };
+      return { js: `(R.num(${a.js})${o}R.num(${b.js}))`, t: '?' };
+    }
+    if (o === '||' || o === '&&') { chk(a.t, 'b'); chk(b.t, 'b'); return { js: `(!!${a.js}${o}!!${b.js})`, t: 'b' }; }
+    if (/^(==|!=|<|>|<=|>=)$/.test(o)) {
+      if (LG === 'java' && (a.t === 'b') !== (b.t === 'b')) err(`incomparable types: boolean and int`);
+      return { js: a.t[0] === 'a' || b.t[0] === 'a' || a.t === 'n' || b.t === 'n' ? `((${a.js}||null)${o}=(${b.js}||null))` : `(+${a.js}${o}+${b.js})`, t: 'b' };
+    }
+    if (a.t[0] === 'a' || b.t[0] === 'a') err(`invalid operands to binary ${o}`);
+    if (LG === 'java' && (a.t === 'b' || b.t === 'b') && !/^[&|^]$/.test(o)) err(`bad operand types for binary operator '${o}'`);
+    const t = /^(<<|>>)$/.test(o) ? (a.t === 'l' ? 'l' : 'i') : wide(a.t, b.t), A = a.t === 'b' ? `(+${a.js})` : a.js, B = b.t === 'b' ? `(+${b.js})` : b.js;
+    if (o === '/') return { js: `R.div(${A},${B}${t === 'd' ? ",'d'" : ''})`, t };
+    if (o === '%') return { js: `R.mod(${A},${B})`, t };
+    if (t === 'l') return { js: o === '<<' ? `R.w64(${A}*Math.pow(2,${B}))` : o === '>>' ? `Math.floor(${A}/Math.pow(2,${B}))` : /^[&|^]$/.test(o) ? `Number(BigInt(${A})${o}BigInt(${B}))` : `R.w64(${A}${o}${B})`, t };
+    if (t === 'd') return { js: `(${A}${o}${B})`, t };
+    return { js: o === '*' ? `Math.imul(${A},${B})` : `(${A}${o}${B}|0)`, t: 'i' };
+  }
+  RT.cmp = v => { if (v === null || v === undefined || Array.isArray(v)) throw new RE(`TypeError: '<' not supported between instances of '${v == null ? 'NoneType' : 'list'}' and 'int'`); return v; };
+  function expr() {
+    if (LG === 'py') { const a = binary(1); if (is('if')) { p++; const c = binary(1); eat('else'); const b = expr(); return { js: `(R.truth(${c.js})?${a.js}:${b.js})`, t: '?' }; } return a; }
+    const a = binary(1);
+    if (opt('?')) { const c = cond(a), x = expr(); eat(':'); const y = expr(); const t = x.t === y.t ? x.t : x.t[0] === 'a' ? x.t : y.t[0] === 'a' ? y.t : wide(x.t, y.t); return { js: `(${c}?${x.js}:${y.js})`, t }; }
+    const o = pk().v;
+    if (pk().k === 'o' && /^(=|[-+*\/%&|^]=|<<=|>>=)$/.test(o)) {
+      if (!a.lv) err('lvalue required as left operand of assignment');
+      p++; const b = expr();
+      if (o === '=') { if (LG === 'java') { if (a.t === 'i' && b.t === 'l') err('incompatible types: possible lossy conversion from long to int'); if (a.t === 'b') chk(b.t, 'b'); } return { js: `(${a.js}=${conv(b, a.t)})`, t: a.t }; }
+      const s = a.stable(); return { js: `(${s.pre}${s.js}=${conv(bin(o.slice(0, -1), { js: s.js, t: a.t }, b), a.t)})`, t: a.t };
+    }
+    return a;
+  }
+  function binary(min) {
+    let a = unary();
+    const P = LG === 'py' ? PP : PR;
+    for (;;) {
+      let o = pk().v; if (pk().k === 's' || !(Object.prototype.hasOwnProperty.call(P, o)) || (LG !== 'py' && (o === 'and' || o === 'or' || o === '//'))) break;
+      const q = P[o]; if (q < min) break; p++;
+      const b = binary(q + 1);
+      if (LG === 'py' && q === 4 && pk().k === 'o' && P[pk().v] === 4) { const o2 = T[p++].v, c = binary(5); a = bin('and', bin(o, a, b), bin(o2, b, c)); }
+      else a = bin(o, a, b);
+    }
+    return a;
+  }
+  function typeName() {
+    while (/^(const|final|static|unsigned|public|private)$/.test(pk().v)) p++;
+    if (is('std')) { p++; eat('::'); }
+    let n = T[p++].v, t;
+    if (n === 'vector') { eat('<'); const e = typeName(); if (is('>>')) T[p] = { ...pk(), v: '>' }; else eat('>'); t = 'a' + e; }
+    else if (n === 'long') { while (is('long') || is('int')) p++; t = 'l'; }
+    else if (n === 'int' || n === 'short' || n === 'size_t') t = 'i'; else if (n === 'char') t = 'c'; else if (n === 'boolean' || n === 'bool') t = 'b'; else if (n === 'double' || n === 'float') t = 'd'; else if (n === 'void') t = 'v'; else if (n === 'string' || n === 'String') t = 'ac'; else if (n === 'auto') t = 'auto';
+    else { p--; err(`unknown type name '${n}'`); }
+    while (is('const')) p++;
+    while (is('*')) { p++; t = 'a' + t; }
+    while (LG === 'java' && is('[') && pk(1).v === ']') { p += 2; t = 'a' + t; }
+    if (is('&')) p++;
+    return t;
+  }
+  function unary() {
+    const k = pk();
+    if (k.k === 'o') {
+      if (k.v === '-') { p++; if (pk().k === 'n') { const n = unary(); return { js: `(-${n.js})`, t: n.t }; } const a = unary(); return { js: LG === 'py' ? `(-R.num(${a.js}))` : a.t === 'i' || a.t === 'c' ? `(-${a.js}|0)` : `(-${a.js})`, t: a.t === 'c' ? 'i' : a.t }; }
+      if (k.v === '+') { p++; return unary(); }
+      if (k.v === '!') { p++; const a = unary(); chk(a.t, 'b'); return { js: `(!${a.js})`, t: 'b' }; }
+      if (k.v === '~') { p++; const a = unary(); return { js: `(~${a.js})`, t: a.t }; }
+      if (k.v === '*' && LG !== 'java' && LG !== 'py') { p++; const a = unary(); if (a.t[0] !== 'a') err("invalid type argument of unary '*'"); return lval(a.js, '0', a.t.slice(1)); }
+      if (k.v === '++' || k.v === '--') { p++; const a = unary(); if (!a.lv) err('lvalue required as increment operand'); const s = a.stable(); return { js: `(${s.pre}${s.js}=${conv(bin(k.v[0], { js: s.js, t: a.t }, { js: '1', t: 'i' }), a.t)})`, t: a.t }; }
+      if (k.v === '(' && LG !== 'py' && pk(1).k === 'i' && ok(pk(1).v) && pk(1).v !== 'std') { p++; const t = typeName(); eat(')'); const a = unary(); return { js: t === 'l' || t === 'd' ? `(+${conv(a, t)})` : conv(a, t), t }; }
+    }
+    if (LG === 'py' && is('not')) { p++; const a = binary(4); return { js: `(!R.truth(${a.js}))`, t: 'b' }; }
+    return postfix(primary());
+  }
+  let uid = 0;
+  const tmp = [];
+  function lval(a, i, t) {
+    const js = `${a}[R.x(${a},${i})]`;
+    return { js, t, lv: 1, stable() { if (/\+\+|--|=[^=]|R\.w|\(\$/.test(i + a)) { const x = '_a' + (++uid), y = '_i' + uid; tmp.push(x, y); return { pre: `${x}=${a},${y}=R.x(${x},${i}),`, js: `${x}[${y}]` }; } return { pre: '', js }; } };
+  }
+  function postfix(a) {
+    for (;;) {
+      if (is('[')) { p++; const i = expr(); eat(']'); if (LG !== 'py' && a.t[0] !== 'a') err('subscripted value is neither array nor pointer'); if (LG !== 'py' && (i.t === 'd' || i.t[0] === 'a')) err('array subscript is not an integer'); if (LG === 'java' && i.t === 'l') err('incompatible types: possible lossy conversion from long to int'); a = lval(a.js, i.js, LG === 'py' ? '?' : a.t.slice(1)); }
+      else if (is('++') || is('--')) { const o = T[p++].v[0]; if (!a.lv) err('lvalue required as increment operand'); const s = a.stable(), v = '_p' + (++uid); tmp.push(v); a = { js: `(${s.pre}${v}=${s.js},${s.js}=${conv(bin(o, { js: s.js, t: a.t }, { js: '1', t: 'i' }), a.t)},${v})`, t: a.t }; }
+      else if (is('.')) {
+        p++; const m = T[p++].v;
+        if (LG === 'java' && m === 'length' && !is('(')) { a = { js: `R.len(${a.js})`, t: 'i' }; continue; }
+        eat('('); const ar = []; while (!is(')')) { ar.push(expr()); if (!opt(',')) break; } eat(')');
+        if (m === 'size' || m === 'length') a = { js: `R.len(${a.js})`, t: 'i' };
+        else if (m === 'push_back' || m === 'append') a = { js: `(${a.js}.push(${ar[0].js}),0)`, t: 'i' };
+        else if (m === 'pop_back' || (m === 'pop' && !ar.length)) a = { js: `R.pop(${a.js})`, t: LG === 'py' ? '?' : a.t.slice(1) };
+        else if (m === 'back') a = { js: `${a.js}[R.x(${a.js},${a.js}.length-1)]`, t: a.t.slice(1) };
+        else if (m === 'empty') a = { js: `(${a.js}.length===0)`, t: 'b' };
+        else if (m === 'copy') a = { js: `${a.js}.slice()`, t: '?' };
+        else err(`this practice judge does not support .${m}()`);
+      } else return a;
+    }
+  }
+  function primary() {
+    const k = T[p++];
+    if (k.k === 'n') { const s = k.v.replace(/_/g, ''), l = /[lL]/.test(s) && !/^0x/i.test(s), v = Number(s.replace(/[lLuUfF]+$/, x => /^0x/i.test(s) ? x.replace(/[lLuU]+$/, '') : '')); if (LG === 'py') return { js: String(v), t: '?' }; if (LG === 'java' && !l && !/[.eE]/.test(s) && v > 2147483648) err(`integer number too large: ${s}`); return { js: String(v), t: /[.eE]/.test(s) && !/^0x/i.test(s) ? 'd' : l || v > 2147483647 ? 'l' : 'i' }; }
+    if (k.k === 's') { if (LG === 'py') return { js: String(k.v.slice(1, -1).charCodeAt(0)), t: '?' }; const c = k.v.slice(1, -1); return { js: String(c[0] === '\\' ? ({ n: 10, t: 9, 0: 0 }[c[1]] ?? c.charCodeAt(1)) : c.charCodeAt(0)), t: 'c' }; }
+    if (k.v === '(') { const e = expr(); if (LG === 'py' && is(',')) err('tuples are not supported here'); eat(')'); return { ...e, js: `(${e.js})`, lv: 0 }; }
+    if (k.v === '[' && LG === 'py') {
+      if (opt(']')) return { js: '[]', t: '?' };
+      const s = p, e = expr();
+      if (is('for')) { p++; const v = T[p++].v; eat('in'); scope.push({ [v]: '?' }); const r = expr(); const end = p; p = s; const e2 = expr(); p = end; scope.pop(); eat(']'); return { js: `${r.js}.map(${J(v)}=>${e2.js})`, t: '?' }; }
+      const a = [e.js]; while (opt(',')) { if (is(']')) break; a.push(expr().js); } eat(']'); return { js: `[${a}]`, t: '?' };
+    }
+    if (k.k !== 'i') { p--; err(`expected expression before '${k.v}'`); }
+    let n = k.v;
+    if (n === 'std' || n === 'Math') { p++; n = T[p++].v; if (!['max', 'min', 'abs', 'swap', 'vector'].includes(n)) err(`this practice judge does not support ${k.v}${k.v === 'std' ? '::' : '.'}${n}`); }
+    const C = { INT_MAX: ['2147483647', 'i'], INT_MIN: ['-2147483648', 'i'], LLONG_MAX: ['9007199254740991', 'l'], LLONG_MIN: ['-9007199254740991', 'l'], NULL: ['null', 'n'], nullptr: ['null', 'n'], null: ['null', 'n'], None: ['null', 'n'], true: ['true', 'b'], false: ['false', 'b'], True: ['true', 'b'], False: ['false', 'b'] };
+    if (LG === 'py') { delete C.NULL; }
+    if (n in C && !look(n)) return { js: `(${C[n][0]})`, t: C[n][1] };
+    if (n === 'Integer' || n === 'Long') { eat('.'); const m = T[p++].v; return n === 'Integer' ? { js: m === 'MAX_VALUE' ? '2147483647' : '(-2147483648)', t: 'i' } : { js: m === 'MAX_VALUE' ? '9007199254740991' : '(-9007199254740991)', t: 'l' }; }
+    if (n === 'float' && LG === 'py') { eat('('); const s = T[p++].v; eat(')'); return { js: /-/.test(s) ? '(-Infinity)' : 'Infinity', t: '?' }; }
+    if (n === 'new') { const b = T[p++].v, t = b === 'long' ? 'l' : b === 'boolean' ? 'b' : b === 'char' ? 'c' : b === 'int' ? 'i' : err(`this practice judge does not support new ${b}`), d = []; while (is('[')) { p++; if (is(']')) { p++; d.push(null); continue; } d.push(expr().js); eat(']'); } const ty = 'a'.repeat(d.length) + t; if (is('{')) return { js: initList(ty), t: ty }; return { js: `R.arr([${d}],${t === 'b'})`.replace(',true)', ',false)').replace(/,false\)$/, t === 'b' ? ',false)' : ',0)'), t: ty }; }
+    if (n === 'vector') { p--; const t = typeName(); eat('('); const v = vecCtor(t); return { js: v, t }; }
+    if (is('(')) {
+      p++; const a = []; while (!is(')')) { a.push(expr()); if (!opt(',')) break; } eat(')');
+      if (fns[n]) { const f = fns[n]; if (a.length !== f.a.length) err(`wrong number of arguments to function '${n}'`); return { js: `${J(n)}(${a.map((x, i) => LG === 'py' ? x.js : conv(x, f.a[i])).join(',')})`, t: f.r }; }
+      if (n === 'max' || n === 'min') { if (LG === 'py') return { js: `Math.${n}(...R.flat([${a.map(x => x.js)}]).map(R.cmp))`, t: '?' }; if (a.length !== 2) err(`wrong number of arguments to function '${n}'`); if (LG === 'cpp' && a[0].t !== a[1].t) err(`no matching function for call to '${n}' (different types)`); const t = LG === 'c' ? 'i' : wide(a[0].t, a[1].t); return { js: `Math.${n}(${LG === 'c' ? a.map(x => conv(x, 'i')) : a.map(x => x.js)})`, t }; }
+      if (n === 'abs') return { js: `Math.abs(${a[0].js})`, t: a[0].t };
+      if (n === 'swap' && a.length === 2 && a[0].lv && a[1].lv) { const v = '_p' + (++uid); tmp.push(v); return { js: `(${v}=${a[0].js},${a[0].js}=${a[1].js},${a[1].js}=${v},0)`, t: 'v' }; }
+      if (LG === 'py') {
+        if (n === 'len') return { js: `R.len(${a[0].js})`, t: '?' };
+        if (n === 'range') return { js: `R.range(${a.map(x => x.js)})`, t: '?' };
+        if (n === 'sum') return { js: `${a[0].js}.reduce((x,y)=>x+y,0)`, t: '?' };
+        if (n === 'int') return { js: `Math.trunc(${a[0].js})`, t: '?' };
+        if (n === 'list') return { js: `${a[0].js}.slice()`, t: '?' };
+      }
+      throw new CE(`line ${k.line}: error: ${LG === 'py' ? `name '${n}' is not defined` : `'${n}' is not available in this task`}`);
+    }
+    const t = look(n);
+    if (!t) { if (LG === 'py') return { js: `R.undef(${JSON.stringify(n)})`, t: '?' }; throw new CE(`line ${k.line}: error: '${n}' ${LG === 'java' ? 'cannot be found (cannot find symbol)' : 'undeclared'}`); }
+    return { js: J(n), t, lv: 1, stable: () => ({ pre: '', js: J(n) }) };
+  }
+  RT.undef = n => { throw new RE(`NameError: name '${n}' is not defined`); };
+  const zero = t => t === 'b' ? 'false' : t[0] === 'a' ? 'null' : '0';
+  const garb = t => LG === 'java' ? zero(t) : t[0] === 'a' ? 'null' : t === 'c' ? '63' : '-1431655766';
+  function initList(t) { eat('{'); const a = []; while (!is('}')) { a.push(is('{') ? initList(t.slice(1)) : conv(expr(), t.slice(1))); if (!opt(',')) break; } eat('}'); return `[${a}]`; }
+  function vecCtor(t) { const a = []; while (!is(')')) { a.push(expr()); if (!opt(',')) break; } eat(')'); const e = t.slice(1); if (!a.length) return '[]'; if (e[0] === 'a') return a[1] ? `R.arr([${a[0].js}],0).map(()=>${a[1].js})` : `R.arr([${a[0].js}],0).map(()=>[])`; return `R.arr([${a[0].js}],${a[1] ? conv(a[1], e) : zero(e)})`; }
+  /* ----- C family statements ----- */
+  const declStart = () => pk().k === 'i' && ok(pk().v) && !(pk().v === 'std' && pk(2).v !== 'vector');
+  function decl() {
+    const base = typeName(), out = [];
+    do {
+      let t = base; while (is('*')) { p++; t = 'a' + t; }
+      const n = T[p++]; if (n.k !== 'i') { p--; err(`expected a variable name before '${n.v}'`); }
+      if (scope[scope.length - 1][n.v]) throw new CE(`line ${n.line}: error: redeclaration of '${n.v}'`);
+      const d = []; let empty = 0;
+      while (is('[')) { p++; if (is(']')) { p++; empty++; d.push(null); } else { d.push(expr().js); eat(']'); } }
+      if (d.length) { t = 'a'.repeat(d.length) + t; }
+      let v;
+      const e = t.replace(/^a+/, '');
+      if (d.length && !(LG === 'java')) { if (opt('=')) { const l = initList(t); v = d[0] === null ? l : `R.init(${l},[${d}],0)`; } else v = `R.arr([${d}],${garb(e)})`; }
+      else if (base[0] === 'a' && LG === 'cpp' && is('(')) { p++; v = vecCtor(t); }
+      else if (opt('=')) { if (is('{')) v = initList(t); else { const x = expr(); if (t === 'auto') t = x.t; if (LG === 'java' && t === 'i' && x.t === 'l') err('incompatible types: possible lossy conversion from long to int'); if (x.t[0] === 'a' !== (t[0] === 'a') && x.t !== 'n') err(`invalid initialisation of '${n.v}'`); v = conv(x, t); } }
+      else v = base[0] === 'a' && LG === 'cpp' ? '[]' : garb(t);
+      scope[scope.length - 1][n.v] = t;
+      out.push(`${J(n.v)}=${v}`);
+    } while (opt(','));
+    return 'let ' + out.join(',');
+  }
+  function block() { scope.push({}); let s = ''; eat('{'); while (!is('}')) { if (pk().k === 'e') err("expected '}' at end of input"); s += stmt(); } eat('}'); scope.pop(); return `{${s}}`; }
+  function stmt() {
+    if (is('{')) return block();
+    if (opt(';')) return ';';
+    if (opt('if')) { eat('('); const c = cond(expr()); eat(')'); let s = `if(${c}){${sub()}}`; if (opt('else')) s += `else{${sub()}}`; return s; }
+    if (opt('while')) { eat('('); const c = cond(expr()); eat(')'); return `while(${c}){R.t();${sub()}}`; }
+    if (opt('do')) { const b = sub(); eat('while'); eat('('); const c = cond(expr()); eat(')'); eat(';'); return `do{R.t();${b}}while(${c});`; }
+    if (opt('for')) {
+      eat('('); scope.push({}); let a = '', c = 'true', u = '';
+      if (!is(';')) a = declStart() ? decl() : exprs(); eat(';');
+      if (!is(';')) c = cond(expr()); eat(';'); if (!is(')')) u = exprs(); eat(')');
+      const b = sub(); scope.pop(); return `for(${a};${c};${u}){R.t();${b}}`;
+    }
+    if (opt('return')) { if (opt(';')) return 'return;'; const e = expr(); eat(';'); if (LG === 'java' && curRet === 'i' && e.t === 'l') err('incompatible types: possible lossy conversion from long to int'); return `return ${conv(e, curRet)};`; }
+    if (opt('break')) { eat(';'); return 'break;'; } if (opt('continue')) { eat(';'); return 'continue;'; }
+    if (declStart()) { const d = decl(); eat(';'); return d + ';'; }
+    const e = exprs(); eat(';'); return e + ';';
+  }
+  const sub = () => { scope.push({}); const s = stmt(); scope.pop(); return s; };
+  function exprs() { const a = [expr().js]; while (opt(',')) a.push(expr().js); return a.join(','); }
+  function program() {
+    // signatures first
+    const defs = [];
+    while (pk().k !== 'e') {
+      const r = typeName(), n = T[p++]; if (n.k !== 'i') { p--; err(`expected a function name before '${n.v}'`); }
+      eat('('); const a = []; while (!is(')')) { const t = typeName(), v = T[p++].v; let u = t; while (is('[')) { p++; if (!is(']')) expr(); eat(']'); u = 'a' + u; } a.push([v, u]); if (!opt(',')) break; } eat(')');
+      fns[n.v] = { a: a.map(x => x[1]), r };
+      if (opt(';')) continue;
+      const s = p; let d = 0; do { if (is('{')) d++; if (is('}')) d--; if (pk().k === 'e') err("expected '}' at end of input"); p++; } while (d > 0);
+      defs.push([n.v, a, r, s, p]);
+    }
+    return defs.map(([n, a, r, s]) => { p = s; scope = [Object.fromEntries(a)]; curRet = r; tmp.length = 0; const b = block(); return `function ${J(n)}(${a.map(x => J(x[0]))}){let ${['_0', ...tmp]};R.call(++D);try${b}finally{D--}${r === 'v' ? '' : 'return R.nor()'}}`; }).join('\n');
+  }
+  RT.nor = () => LG === 'py' ? null : -1431655766;
+  /* ----- Python statements ----- */
+  function pyProgram(src) {
+    const L = []; let buf = '', dep = 0, ln = 0, st = 0;
+    src.replace(/#[^\n]*/g, '').split('\n').forEach((t, i) => { if (!buf && !t.trim()) return; if (!buf) st = i + 1; buf += (buf ? ' ' : '') + t; for (const c of t) { if ('([{'.includes(c)) dep++; if (')]}'.includes(c)) dep--; } if (dep <= 0) { L.push({ ind: buf.match(/^\s*/)[0].replace(/\t/g, '    ').length, s: buf.trim(), line: st }); buf = ''; dep = 0; } });
+    let q = 0;
+    const px = s => { T = lex(s); T.forEach(t => t.line = ln); p = 0; const e = expr(); return e; };
+    const full = s => { const e = px(s); if (pk().k !== 'e') throw new CE(`line ${ln}: SyntaxError: invalid syntax near '${pk().v}'`); return e.js; };
+    const local = () => scope[scope.length - 1];
+    const split = (s, c) => { const r = []; let d = 0, b = ''; for (const h of s) { if ('([{'.includes(h)) d++; if (')]}'.includes(h)) d--; if (h === c && !d) { r.push(b); b = ''; } else b += h; } r.push(b); return r.map(x => x.trim()).filter(Boolean); };
+    function suite(ind) { const o = []; if (q >= L.length || L[q].ind <= ind) throw new CE(`line ${ln + 1}: IndentationError: expected an indented block`); const me = L[q].ind; while (q < L.length && L[q].ind === me) o.push(line(me)); if (q < L.length && L[q].ind > ind && L[q].ind !== me) throw new CE(`line ${L[q].line}: IndentationError: unindent does not match any outer indentation level`); return o.join(''); }
+    function body(rest, ind) { if (rest) { const s = simple(rest); return s; } return suite(ind); }
+    function head(s, w) { const i = (() => { let d = 0; for (let k = 0; k < s.length; k++) { if ('([{'.includes(s[k])) d++; if (')]}'.includes(s[k])) d--; if (s[k] === ':' && !d) return k; } return -1; })(); if (i < 0) throw new CE(`line ${ln}: SyntaxError: expected ':'`); return [s.slice(w, i).trim(), s.slice(i + 1).trim()]; }
+    function bind(n) { if (!/^[A-Za-z_]\w*$/.test(n)) return null; if (!look(n) || !(n in local())) { local()[n] = '?'; vars.add(n); } return J(n); }
+    let vars = new Set();
+    function simple(s) {
+      if (s === 'pass') return ';'; if (s === 'break' || s === 'continue') return s + ';';
+      if (/^return\b/.test(s)) return s === 'return' ? 'return null;' : `return ${full(s.slice(6))};`;
+      if (/^nonlocal\b|^global\b/.test(s)) return ';';
+      let m = s.match(/^(.+?)\s*(\/\/|<<|>>|[-+*%&|^])=(?!=)\s*(.+)$/);
+      if (m && !/[=<>!]$/.test(m[1])) { const t = px(m[1]); const a = t.js, b = full(m[3]); return `${a}=${bin(m[2], { js: a }, { js: b }).js};`; }
+      const parts = []; { let d = 0, b = ''; for (let i = 0; i < s.length; i++) { const h = s[i]; if ('([{'.includes(h)) d++; if (')]}'.includes(h)) d--; if (h === '=' && !d && s[i + 1] !== '=' && !/[=<>!]/.test(s[i - 1] || '')) { parts.push(b); b = ''; } else b += h; } parts.push(b); }
+      if (parts.length === 1) return full(s) + ';';
+      const val = parts.pop(), tg = parts;
+      if (tg.length === 1) { const L2 = split(tg[0], ','), V = split(val, ','); if (L2.length > 1) { if (V.length !== L2.length) throw new CE(`line ${ln}: ValueError: wrong number of values to unpack`); const vs = V.map(full); return `{const _t=[${vs}];${L2.map((x, i) => `${bind(x) || px(x).js}=_t[${i}];`).join('')}}`; } }
+      const v = full(val); return `{const _v=${v};${tg.map(x => `${bind(x.trim()) || px(x.trim()).js}=_v;`).join('')}}`;
+    }
+    function line(ind) {
+      const o = L[q++], s = o.s; ln = o.line;
+      if (/^def\b/.test(s)) return func(o);
+      if (/^if\b/.test(s)) { let [c, r] = head(s, 2); let out = `if(R.truth(${full(c)})){${body(r, ind)}}`; while (q < L.length && L[q].ind === ind && /^(elif|else)\b/.test(L[q].s)) { const e = L[q++]; ln = e.line; [c, r] = head(e.s, 4); if (/^elif/.test(e.s)) out += `else if(R.truth(${full(c)})){${body(r, ind)}}`; else { out += `else{${body(r, ind)}}`; break; } } return out; }
+      if (/^while\b/.test(s)) { const [c, r] = head(s, 5); return `while(R.truth(${full(c)})){R.t();${body(r, ind)}}`; }
+      if (/^for\b/.test(s)) { const [c, r] = head(s, 3), m = c.match(/^([\w\s,]+?)\s+in\s+([\s\S]+)$/); if (!m) throw new CE(`line ${ln}: SyntaxError: invalid syntax`); const it = full(m[2]), vs = m[1].split(',').map(x => x.trim()); const v = '_f' + (++uid); const as = vs.length === 1 ? `${bind(vs[0])}=${v};` : vs.map((x, i) => `${bind(x)}=${v}[${i}];`).join(''); return `for(const ${v} of ${it}){R.t();${as}${body(r, ind)}}`; }
+      if (/^(elif|else)\b/.test(s)) throw new CE(`line ${ln}: SyntaxError: invalid syntax`);
+      if (/^(import|from)\b/.test(s)) return ';';
+      if (/^(class|try|with|lambda|raise)\b/.test(s)) throw new CE(`line ${ln}: this practice judge does not support '${s.split(/\W/)[0]}'`);
+      return simple(s);
+    }
+    function func(o) {
+      const m = o.s.match(/^def\s+(\w+)\s*\(([^)]*)\)\s*(?:->[^:]*)?:\s*(.*)$/); if (!m) throw new CE(`line ${o.line}: SyntaxError: invalid function definition`);
+      const a = m[2].split(',').map(x => x.trim().split(/[:=]/)[0].trim()).filter(Boolean);
+      const old = vars; vars = new Set(); scope.push(Object.fromEntries(a.map(x => [x, '?'])));
+      const b = body(m[3], o.ind); scope.pop(); const vs = [...vars].filter(x => !a.includes(x)); vars = old;
+      return `function ${J(m[1])}(${a.map(J)}){let _0${vs.map(x => ',' + J(x)).join('')};R.call(++D);try{${b}}finally{D--}return null}`;
+    }
+    L.forEach(o => { const m = o.s.match(/^def\s+(\w+)\s*\(([^)]*)\)/); if (m) fns[m[1]] = { a: m[2].split(',').filter(x => x.trim()), r: '?' }; });
+    scope = [{}]; let out = ''; while (q < L.length) { if (L[q].ind !== 0) throw new CE(`line ${L[q].line}: IndentationError: unexpected indent`); out += line(0); }
+    return out;
+  }
+  function compile(src, lang, fn) {
+    LG = lang; scope = []; fns = {}; uid = 0;
+    let js;
+    if (lang === 'py') js = pyProgram(src); else { T = lex(src); p = 0; js = program(); }
+    if (!fns[fn]) throw new CE(`'${fn}' is not defined`);
+    const f = new Function('R', `"use strict";let D=0;${js}\nreturn ${J(fn)};`);
+    return args => { LG = lang; steps = 0; const v = f(RT)(...args); return v; };
+  }
+  return { compile, CE, RE };
+})();
+/* ---------- 20 more questions. «k:bad¦good» marks bug k. C++ and Java are derived from the C source. ---------- */
+const S20 = String.raw;
+const LIVEQ = [
+{ id: 'splitteams', title: 'Equal Strength Teams', topic: '1D Dynamic Programming · Subset sum', tag: 'DP', difficulty: 'Medium',
+  args: 'n;a:n', call: 'a n', ret: 'int canSplit',
+  st: ['A coach has <b>n</b> players. Player <i>i</i> has the strength <b>a[i]</b>. Each player must join exactly one of two teams.', 'Return <b>1</b> if the players can be divided so that both teams have the same total strength. Otherwise return <b>0</b>. The teams may have different numbers of players.'],
+  inp: '<b>n</b>; the <b>n</b> strengths', lim: ['1 ≤ n ≤ 100', '1 ≤ a[i] ≤ 100'],
+  c: S20`int canSplit(int* a, int n)
+{
+    int total = 0;
+    for(int i = 0; i < n; i++)
+        total += a[i];
+    if(total % 2 «1:== 0¦!= 0»)
+        return 0;
+    int half = total / 2;
+    int dp[5005] = {0};
+    dp[0] = «2:0¦1»;
+    for(int i = 0; i < n; i++)
+        for(«3:int s = a[i]; s <= half; s++¦int s = half; s >= a[i]; s--»)
+            if(dp[s - a[i]] == 1)
+                dp[s] = 1;
+    return dp[half];
+}`,
+  py: S20`def canSplit(a, n):
+    total = 0
+    for i in range(n):
+        total += a[i]
+    if total % 2 «1:== 0¦!= 0»:
+        return 0
+    half = total // 2
+    dp = [0] * (half + 1)
+    dp[0] = «2:0¦1»
+    for i in range(n):
+        for s in range(«3:a[i], half + 1¦half, a[i] - 1, -1»):
+            if dp[s - a[i]] == 1:
+                dp[s] = 1
+    return dp[half]`,
+  con: '<p>Both teams are equal only if the total is even and some players reach exactly <b>half</b> of it.</p><p><b>State:</b> <code>dp[s] = 1</code> if the strength <code>s</code> can be built from the players seen so far. <b>Base case:</b> the sum 0 is always possible.</p><p>Each player may be used <b>once</b>, so the sums must be processed from large to small. In the other direction, one player can be counted several times.</p>',
+  hints: ['For which totals is an equal split impossible at once?', 'Which sum is possible before any player has been chosen?', 'Trace one player with strength 2 and half = 4. Can this player be used twice?'],
+  bugs: [['Parity check is reversed', 'An <b>odd</b> total can never be divided into two equal integers. The given code refuses even totals and continues with odd ones.'], ['Base case is 0', 'Without <code>dp[0] = 1</code>, no sum can ever become reachable, so the answer is always 0.'], ['A player is used more than once', 'With an ascending loop, <code>dp[s - a[i]]</code> may already contain player <code>i</code>. Go from <code>half</code> down to <code>a[i]</code>.']],
+  tests: ['4\n1 5 11 5', '2\n2 6', '4\n1 2 3 5', '1\n2'],
+  gen: r => { const a = []; let x = 0, y = 0; for (let i = ri(r, 2, 9); i > 0; i--) { const w = ri(r, 1, 30); a.push(w); if (r() < .5) x += w; else y += w; } if (r() < .75 && x !== y) a.push(Math.abs(x - y)); return `${a.length}\n${a.join(' ')}`; } },
+
+{ id: 'streaksum', title: 'Best Rising Income', topic: '1D Dynamic Programming · Subsequence', tag: 'DP', difficulty: 'Medium',
+  args: 'n;a:n', call: 'a n', ret: 'int bestRising',
+  st: ['A freelancer receives <b>n</b> offers in a fixed order. Offer <i>i</i> pays <b>a[i]</b>. The freelancer may skip offers, but each accepted offer must pay <b>strictly more</b> than the accepted offer before it.', 'Return the largest total income.'],
+  inp: '<b>n</b>; the <b>n</b> payments', lim: ['1 ≤ n ≤ 1000', '1 ≤ a[i] ≤ 10<sup>5</sup>'],
+  c: S20`int bestRising(int* a, int n)
+{
+    int dp[1005];
+    int best = 0;
+    for(int i = 0; i < n; i++)
+    {
+        dp[i] = «1:1¦a[i]»;
+        for(int j = 0; j < i; j++)
+            if(a[j] «2:<=¦<» a[i] && dp[j] + «3:1¦a[i]» > dp[i])
+                dp[i] = dp[j] + «3:1¦a[i]»;
+        if(dp[i] > best)
+            best = dp[i];
+    }
+    return «4:dp[n - 1]¦best»;
+}`,
+  py: S20`def bestRising(a, n):
+    dp = [0] * n
+    best = 0
+    for i in range(n):
+        dp[i] = «1:1¦a[i]»
+        for j in range(i):
+            if a[j] «2:<=¦<» a[i] and dp[j] + «3:1¦a[i]» > dp[i]:
+                dp[i] = dp[j] + «3:1¦a[i]»
+        if dp[i] > best:
+            best = dp[i]
+    return «4:dp[n - 1]¦best»`,
+  con: '<p><b>State:</b> <code>dp[i]</code> is the largest income of a rising selection that <b>ends with offer i</b>.</p><p>Offer <code>i</code> can stand alone, so <code>dp[i]</code> begins with its own payment. It can also follow every earlier, smaller offer <code>j</code>: <code>dp[j] + a[i]</code>.</p><p>The best selection can end at any offer, so the answer is the maximum of the whole table.</p>',
+  hints: ['What is the income if only one offer is accepted?', 'May two accepted offers pay the same amount?', 'Are we counting offers or adding money?', 'Must the last offer be accepted?'],
+  bugs: [['Start value counts instead of adding', 'A selection with only offer <code>i</code> pays <code>a[i]</code>, not 1.'], ['Equal payments are accepted', 'The statement says <b>strictly</b> more, so the comparison must be <code>&lt;</code>.'], ['Transition adds 1', 'The code belongs to the longest selection. Here the payment <code>a[i]</code> must be added in both places.'], ['Wrong cell is returned', '<code>dp[n - 1]</code> forces the last offer into the selection. The answer is the largest cell, <code>best</code>.']],
+  tests: ['5\n3 10 4 5 2', '3\n7 7 7', '4\n1 2 3 50', '1\n9'],
+  gen: r => { const n = ri(r, 1, 14), a = []; for (let i = 0; i < n; i++) a.push(ri(r, 1, 25)); return `${n}\n${a.join(' ')}`; } },
+
+{ id: 'supersequence', title: 'Shortest Combined Code', topic: '2D Dynamic Programming · Strings', tag: '2D DP', difficulty: 'Hard',
+  args: 's$n;t$m', call: 's n t m', ret: 'int shortestCode',
+  st: ['Two machines read codes made of lowercase letters. The combined code must contain <b>s</b> and <b>t</b> as subsequences. This means that you can get each of them by deleting letters without changing the order.', 'Return the <b>length</b> of the shortest combined code. <b>n</b> and <b>m</b> are the lengths of <b>s</b> and <b>t</b>.'],
+  inp: 'the text <b>s</b>; the text <b>t</b>', lim: ['1 ≤ n, m ≤ 300', 'only lowercase letters'],
+  c: S20`int shortestCode(char* s, int n, char* t, int m)
+{
+    int dp[305][305] = {0};
+    for(int i = 0; i <= n; i++)
+    {
+        for(int j = 0; j <= m; j++)
+        {
+            if(i == 0)
+                dp[i][j] = «1:0¦j»;
+            else if(j == 0)
+                dp[i][j] = i;
+            else if(«2:s[i - 1] == t[i - 1]¦s[i - 1] == t[j - 1]»)
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            else
+                dp[i][j] = «3:max¦min»(dp[i - 1][j], dp[i][j - 1]) + 1;
+        }
+    }
+    return dp[n][m];
+}`,
+  py: S20`def shortestCode(s, n, t, m):
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if i == 0:
+                dp[i][j] = «1:0¦j»
+            elif j == 0:
+                dp[i][j] = i
+            elif «2:s[i - 1] == t[i - 1]¦s[i - 1] == t[j - 1]»:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = «3:max¦min»(dp[i - 1][j], dp[i][j - 1]) + 1
+    return dp[n][m]`,
+  con: '<p><b>State:</b> <code>dp[i][j]</code> is the shortest length that contains the first <code>i</code> letters of <code>s</code> and the first <code>j</code> letters of <code>t</code>.</p><p>If one text is empty, all letters of the other are needed. If the last letters are equal, one letter serves both texts. Otherwise write one of the two last letters and continue with the <b>cheaper</b> choice.</p>',
+  hints: ['Compare the two border cases. Do they follow the same idea?', 'Which index belongs to the text t?', 'The task asks for the shortest code. Which neighbour must win?'],
+  bugs: [['First row is 0', 'If <code>s</code> is empty, the combined code must still contain <code>j</code> letters of <code>t</code>.'], ['Wrong index for the second text', 'Column <code>j</code> stands for the first <code>j</code> letters of <code>t</code>, so its last letter is <code>t[j - 1]</code>.'], ['Maximum instead of minimum', 'The shortest code needs the smaller neighbour.']],
+  tests: ['abac\ncab', 'abc\nabc', 'ab\ncd', 'geek\neke'],
+  gen: r => { const g = k => Array.from({ length: k }, () => 'abc'[ri(r, 0, 2)]).join(''); const k = ri(r, 2, 12); return g(k) + '\n' + g(k + ri(r, -1, 3)); } },
+
+{ id: 'matrixchain', title: 'Cheapest Matrix Order', topic: '2D Dynamic Programming · Intervals', tag: '2D DP', difficulty: 'Hard',
+  args: 'n;p:n', call: 'p n', ret: 'long long cheapestOrder',
+  st: ['<b>n - 1</b> matrices are multiplied in a fixed sequence. Matrix <i>i</i> (from 1 to n - 1) has <code>p[i - 1]</code> rows and <code>p[i]</code> columns.', 'Multiplying an <i>x × y</i> matrix by a <i>y × z</i> matrix costs <i>x · y · z</i>. Brackets can be placed freely. Return the smallest total cost. A single matrix costs 0.'],
+  inp: '<b>n</b>; the <b>n</b> numbers of <b>p</b>', lim: ['2 ≤ n ≤ 60', '1 ≤ p[i] ≤ 1000'],
+  c: S20`long long cheapestOrder(int* p, int n)
+{
+    long long dp[65][65] = {0};
+    for(int len = 2; len < «1:n - 1¦n»; len++)
+    {
+        for(int i = 1; i + len - 1 < n; i++)
+        {
+            int j = i + len - 1;
+            dp[i][j] = «2:1000000¦1LL << 60»;
+            for(int k = i; k < j; k++)
+            {
+                long long cost = dp[i][k] + «3:dp[k][j]¦dp[k + 1][j]» + (long long)p[i - 1] * p[k] * p[j];
+                if(cost < dp[i][j])
+                    dp[i][j] = cost;
+            }
+        }
+    }
+    return dp[1][n - 1];
+}`,
+  py: S20`def cheapestOrder(p, n):
+    dp = [[0] * n for _ in range(n)]
+    for length in range(2, «1:n - 1¦n»):
+        for i in range(1, n - length + 1):
+            j = i + length - 1
+            dp[i][j] = «2:1000000¦1 << 60»
+            for k in range(i, j):
+                cost = dp[i][k] + «3:dp[k][j]¦dp[k + 1][j]» + p[i - 1] * p[k] * p[j]
+                if cost < dp[i][j]:
+                    dp[i][j] = cost
+    return dp[1][n - 1]`,
+  con: '<p><b>State:</b> <code>dp[i][j]</code> is the smallest cost to multiply the matrices <code>i</code> to <code>j</code>.</p><p>The last multiplication splits the sequence after some matrix <code>k</code>: the left part is <code>i..k</code> and the right part is <code>k+1..j</code>. Both must already be known, so short sequences come first.</p><p>One multiplication can cost up to 10<sup>9</sup>, so the start value must be much larger.</p>',
+  hints: ['How many matrices are there, and what is the longest sequence?', 'Calculate the cost for three sides of 1000. Is the start value larger?', 'If the left part ends with matrix k, where does the right part begin?'],
+  bugs: [['The complete sequence is never calculated', 'There are <code>n - 1</code> matrices, so <code>len</code> must reach <code>n - 1</code>. Otherwise <code>dp[1][n - 1]</code> stays 0.'], ['“Infinite” is too small', 'A real cost can reach 10<sup>9</sup> for one multiplication. Then 1,000,000 wins by mistake.'], ['Matrix k is used twice', 'The left part already contains matrix <code>k</code>. The right part begins at <code>k + 1</code>.']],
+  tests: ['4\n10 30 5 60', '5\n40 20 30 10 30', '3\n1000 1000 1000', '2\n7 9'],
+  gen: r => { const n = ri(r, 3, 9), a = []; for (let i = 0; i < n; i++) a.push(ri(r, 1, r() < .3 ? 1000 : 40)); return `${n}\n${a.join(' ')}`; } },
+
+{ id: 'palcuts', title: 'Cut the Ribbon', topic: '2D Dynamic Programming · Palindromes', tag: '2D DP', difficulty: 'Hard',
+  args: 's$n', call: 's n', ret: 'int fewestCuts',
+  st: ['A ribbon shows a text <b>s</b> with <b>n</b> lowercase letters. It is cut into pieces so that <b>each piece is a palindrome</b> (it reads the same in both directions).', 'Return the smallest number of cuts. If the whole text is a palindrome, return 0.'],
+  inp: 'the text <b>s</b>', lim: ['1 ≤ n ≤ 300', 'only lowercase letters'],
+  c: S20`int fewestCuts(char* s, int n)
+{
+    int pal[305][305] = {0};
+    int cut[305];
+    for(int j = 0; j < n; j++)
+    {
+        cut[j] = «1:0¦j»;
+        for(int i = 0; i <= j; i++)
+        {
+            if(s[i] == s[j] && (j - i < «2:1¦2» || pal[i + 1][j - 1] == 1))
+            {
+                pal[i][j] = 1;
+                if(i == 0)
+                    cut[j] = 0;
+                else if(cut[i - 1] + «3:0¦1» < cut[j])
+                    cut[j] = cut[i - 1] + «3:0¦1»;
+            }
+        }
+    }
+    return cut[n - 1];
+}`,
+  py: S20`def fewestCuts(s, n):
+    pal = [[0] * (n + 1) for _ in range(n + 1)]
+    cut = [0] * n
+    for j in range(n):
+        cut[j] = «1:0¦j»
+        for i in range(j + 1):
+            if s[i] == s[j] and (j - i < «2:1¦2» or pal[i + 1][j - 1] == 1):
+                pal[i][j] = 1
+                if i == 0:
+                    cut[j] = 0
+                elif cut[i - 1] + «3:0¦1» < cut[j]:
+                    cut[j] = cut[i - 1] + «3:0¦1»
+    return cut[n - 1]`,
+  con: '<p><b>pal[i][j]</b> is 1 if the letters from <code>i</code> to <code>j</code> form a palindrome. The outer letters must be equal, and the inner part must be a palindrome or empty.</p><p><b>cut[j]</b> is the fewest cuts for the letters 0 to <code>j</code>. In the worst case, each letter is its own piece, which needs <code>j</code> cuts. If the last piece begins at <code>i</code>, one cut lies before it: <code>cut[i - 1] + 1</code>.</p>',
+  hints: ['How many cuts does a text with j + 1 letters need in the worst case?', 'Test the text “aa”. Is it recognised as a palindrome?', 'A new last piece begins at i > 0. What does this cost?'],
+  bugs: [['Start value is already the best', '<code>cut[j] = 0</code> says that no cut is needed. Begin with the worst case <code>j</code>.'], ['Two equal letters are refused', 'For two letters, the inner part is empty. <code>j - i &lt; 2</code> covers one and two letters.'], ['The new cut is not counted', 'The last piece is separated from the part before it, so one cut must be added.']],
+  tests: ['aab', 'abcba', 'abcd', 'noonlevel'],
+  gen: r => Array.from({ length: ri(r, 1, 16) }, () => 'aabc'[ri(r, 0, 3)]).join('') },
+
+{ id: 'droptest', title: 'Phone Drop Test', topic: '2D Dynamic Programming · Minimax', tag: '2D DP', difficulty: 'Hard',
+  args: 'e;f', call: 'e f', ret: 'int fewestDrops',
+  st: ['A company has <b>e</b> identical test phones and a building with <b>f</b> floors. There is an unknown floor: from any floor above it, a phone breaks. From this floor or below, it survives and can be used again.', 'Return the smallest number of drops that <b>always</b> finds this floor, also in the worst case.'],
+  inp: '<b>e</b>; <b>f</b>', lim: ['1 ≤ e ≤ 10', '1 ≤ f ≤ 100'],
+  c: S20`int fewestDrops(int e, int f)
+{
+    int dp[15][105] = {0};
+    for(int k = 1; k <= f; k++)
+        dp[1][k] = «1:1¦k»;
+    for(int i = 2; i <= e; i++)
+    {
+        for(int k = 1; k <= f; k++)
+        {
+            dp[i][k] = 1000000;
+            for(int x = 1; x <= k; x++)
+            {
+                int worst = «2:min¦max»(«3:dp[i][x - 1]¦dp[i - 1][x - 1]», dp[i][k - x]);
+                if(worst + 1 < dp[i][k])
+                    dp[i][k] = worst + 1;
+            }
+        }
+    }
+    return dp[e][f];
+}`,
+  py: S20`def fewestDrops(e, f):
+    dp = [[0] * (f + 1) for _ in range(e + 1)]
+    for k in range(1, f + 1):
+        dp[1][k] = «1:1¦k»
+    for i in range(2, e + 1):
+        for k in range(1, f + 1):
+            dp[i][k] = 1000000
+            for x in range(1, k + 1):
+                worst = «2:min¦max»(«3:dp[i][x - 1]¦dp[i - 1][x - 1]», dp[i][k - x])
+                if worst + 1 < dp[i][k]:
+                    dp[i][k] = worst + 1
+    return dp[e][f]`,
+  con: '<p><b>State:</b> <code>dp[i][k]</code> is the fewest drops with <code>i</code> phones and <code>k</code> unknown floors.</p><p>With one phone, you must try the floors one after another from below. With more phones, drop from floor <code>x</code>. If the phone <b>breaks</b>, one phone is lost and <code>x - 1</code> floors remain. If it <b>survives</b>, <code>k - x</code> floors remain.</p><p>You cannot choose what happens, so take the worse case. Then choose the best <code>x</code>.</p>',
+  hints: ['One phone and 5 floors: how many drops can be necessary?', 'We need a guarantee. Is the better or the worse result important after a drop?', 'How many phones are left after one breaks?'],
+  bugs: [['One phone is too optimistic', 'With a single phone, each floor must be tested from below. In the worst case, this needs <code>k</code> drops.'], ['Best case instead of worst case', 'The result must always be enough, so the larger of both cases counts.'], ['The broken phone is used again', 'After a break, only <code>i - 1</code> phones remain.']],
+  tests: ['2\n10', '1\n5', '2\n30', '2\n1'],
+  gen: r => `${ri(r, 1, 6)}\n${ri(r, 1, 60)}` },
+
+{ id: 'solarfield', title: 'Largest Solar Square', topic: '2D Dynamic Programming · Grid', tag: '2D DP', difficulty: 'Medium',
+  args: 'n m;g:n,m', call: 'g n m', ret: 'int largestSquare',
+  st: ['A roof is divided into <b>n × m</b> cells. <code>g[i][j] = 1</code> means that the cell is free, and 0 means that it is blocked.', 'A solar panel must cover a <b>square</b> of free cells. Return the largest possible <b>area</b> of such a square, or 0 if no cell is free.'],
+  inp: '<b>n m</b>; then <b>n</b> lines with <b>m</b> numbers', lim: ['1 ≤ n, m ≤ 300', 'g[i][j] is 0 or 1'],
+  c: S20`int largestSquare(int** g, int n, int m)
+{
+    int dp[305][305] = {0};
+    int best = 0;
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            if(g[i][j] == 0)
+                continue;
+            if(i == 0 || j == 0)
+                dp[i][j] = «1:0¦1»;
+            else
+                dp[i][j] = min(min(dp[i - 1][j], dp[i][j - 1]), «2:dp[i - 1][j]¦dp[i - 1][j - 1]») + 1;
+            if(dp[i][j] > best)
+                best = dp[i][j];
+        }
+    }
+    return «3:best¦best * best»;
+}`,
+  py: S20`def largestSquare(g, n, m):
+    dp = [[0] * m for _ in range(n)]
+    best = 0
+    for i in range(n):
+        for j in range(m):
+            if g[i][j] == 0:
+                continue
+            if i == 0 or j == 0:
+                dp[i][j] = «1:0¦1»
+            else:
+                dp[i][j] = min(min(dp[i - 1][j], dp[i][j - 1]), «2:dp[i - 1][j]¦dp[i - 1][j - 1]») + 1
+            if dp[i][j] > best:
+                best = dp[i][j]
+    return «3:best¦best * best»`,
+  con: '<p><b>State:</b> <code>dp[i][j]</code> is the side length of the largest free square whose <b>bottom right</b> corner is the cell (i, j).</p><p>A square of side <code>k</code> needs three squares of side <code>k - 1</code>: above, on the left and on the diagonal. So the smallest of the three decides. A free cell at the border can only form a square of side 1.</p>',
+  hints: ['A roof with one free cell in the first row: what is the largest area?', 'Which three neighbours must be checked? Are all three different?', 'Is the side length or the area asked for?'],
+  bugs: [['Border cells count as 0', 'A free cell in the first row or column is a square with side 1.'], ['The diagonal neighbour is missing', '<code>dp[i - 1][j]</code> is used twice. The corner (i - 1, j - 1) can be blocked and must be checked.'], ['Side length is returned', 'The statement asks for the area, so return <code>best * best</code>.']],
+  tests: ['3 4\n1 1 1 0\n1 1 1 1\n0 1 1 1', '2 2\n0 1\n1 1', '1 3\n0 1 1', '2 2\n0 0\n0 0'],
+  gen: r => grid20(r, ri(r, 1, 7), ri(r, 1, 7), () => r() < .75 ? 1 : 0) },
+
+{ id: 'oilfield', title: 'Largest Oil Field', topic: 'Graphs · Search in a grid', tag: 'Graphs', difficulty: 'Medium',
+  args: 'n m;g:n,m', call: 'g n m', ret: 'int largestField',
+  st: ['A map has <b>n × m</b> cells. 1 means oil, 0 means no oil. Oil cells belong to the same field if they touch <b>horizontally, vertically or diagonally</b>.', 'Return the number of cells in the largest field, or 0 if there is no oil. The function may change the map.'],
+  inp: '<b>n m</b>; then <b>n</b> lines with <b>m</b> numbers', lim: ['1 ≤ n, m ≤ 100', 'g[i][j] is 0 or 1'],
+  c: S20`int largestField(int** g, int n, int m)
+{
+    int dr[8] = {-1, 1, 0, 0, -1, -1, 1, 1};
+    int dc[8] = {0, 0, -1, 1, -1, 1, -1, 1};
+    int stack[10005];
+    int best = 0;
+    «1:int area = 0;¦»
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            if(g[i][j] == 0)
+                continue;
+            «1:¦int area = 0;»
+            int top = 0;
+            stack[top++] = i * m + j;
+            g[i][j] = 0;
+            while(top > 0)
+            {
+                int cell = stack[--top];
+                int r = cell / m, c = cell % m;
+                area++;
+                for(int k = 0; k < «2:4¦8»; k++)
+                {
+                    int nr = r + dr[k], nc = c + dc[k];
+                    if(nr < 0 || nc < 0 || nr >= n || nc >= m)
+                        continue;
+                    if(g[nr][nc] == 1)
+                    {
+                        «3:¦g[nr][nc] = 0;»
+                        stack[top++] = nr * m + nc;
+                        «3:g[r][c] = 0;¦»
+                    }
+                }
+            }
+            best = max(best, area);
+        }
+    }
+    return best;
+}`,
+  py: S20`def largestField(g, n, m):
+    dr = [-1, 1, 0, 0, -1, -1, 1, 1]
+    dc = [0, 0, -1, 1, -1, 1, -1, 1]
+    best = 0
+    «1:area = 0¦»
+    for i in range(n):
+        for j in range(m):
+            if g[i][j] == 0:
+                continue
+            «1:¦area = 0»
+            stack = [i * m + j]
+            g[i][j] = 0
+            while len(stack) > 0:
+                cell = stack.pop()
+                r = cell // m
+                c = cell % m
+                area += 1
+                for k in range(«2:4¦8»):
+                    nr = r + dr[k]
+                    nc = c + dc[k]
+                    if nr < 0 or nc < 0 or nr >= n or nc >= m:
+                        continue
+                    if g[nr][nc] == 1:
+                        «3:¦g[nr][nc] = 0»
+                        stack.append(nr * m + nc)
+                        «3:g[r][c] = 0¦»
+            best = max(best, area)
+    return best`,
+  con: '<p>Start a search at each oil cell that is still on the map. Put its neighbours on a stack, count every cell that is taken from the stack, and remove oil cells from the map as soon as they are <b>added</b>. So no cell can be counted twice.</p><p>Each new field begins with the area 0. Eight directions are needed, because diagonal contact counts.</p>',
+  hints: ['How does the area of the second field begin?', 'The direction arrays contain 8 entries. How many are used?', 'Which cell must be marked when a neighbour is put on the stack?'],
+  bugs: [['Area is never reset', 'The fields are added together. <code>area</code> must begin at 0 for every new field.'], ['Diagonal neighbours are ignored', 'The arrays contain eight directions, but the loop uses only four.'], ['The wrong cell is marked', 'The new cell (nr, nc) must be marked when it is added. Marking (r, c) leaves the neighbour on the map, so it is added again and again.']],
+  tests: ['3 4\n1 0 0 1\n0 1 0 0\n0 0 0 1', '2 2\n1 1\n1 1', '2 2\n0 0\n0 0', '3 3\n1 0 1\n0 1 0\n1 0 1'],
+  gen: r => grid20(r, ri(r, 1, 7), ri(r, 1, 7), () => r() < .4 ? 1 : 0) },
+
+{ id: 'semesters', title: 'Fewest Semesters', topic: 'Graphs · Topological order', tag: 'Graphs', difficulty: 'Medium',
+  args: 'n m;E:m,2', call: 'n E m', ret: 'int fewestSemesters',
+  st: ['A study programme has <b>n</b> courses, numbered from 0 to n - 1. Each of the <b>m</b> rules <code>E[i] = (a, b)</code> says that course <i>a</i> must be finished in an earlier semester than course <i>b</i>. You can take any number of courses in one semester.', 'Return the smallest number of semesters for all courses. Return <b>-1</b> if the rules contain a cycle.'],
+  inp: '<b>n m</b>; then <b>m</b> lines <b>a b</b>', lim: ['1 ≤ n ≤ 500', '0 ≤ m ≤ 2000'],
+  c: S20`int fewestSemesters(int n, int** E, int m)
+{
+    int indeg[505] = {0};
+    int level[505] = {0};
+    int queue[505];
+    int head = 0, tail = 0, best = 0;
+    for(int i = 0; i < m; i++)
+        indeg[«1:E[i][0]¦E[i][1]»]++;
+    for(int u = 0; u < n; u++)
+    {
+        if(indeg[u] == 0)
+        {
+            level[u] = «2:0¦1»;
+            queue[tail++] = u;
+        }
+    }
+    while(head < tail)
+    {
+        int u = queue[head++];
+        best = max(best, level[u]);
+        for(int i = 0; i < m; i++)
+        {
+            if(E[i][0] != u)
+                continue;
+            int v = E[i][1];
+            indeg[v]--;
+            if(indeg[v] == 0)
+            {
+                level[v] = level[u] + 1;
+                queue[tail++] = v;
+            }
+        }
+    }
+    return «3:best¦tail == n ? best : -1»;
+}`,
+  py: S20`def fewestSemesters(n, E, m):
+    indeg = [0] * n
+    level = [0] * n
+    queue = []
+    head = 0
+    best = 0
+    for i in range(m):
+        indeg[«1:E[i][0]¦E[i][1]»] += 1
+    for u in range(n):
+        if indeg[u] == 0:
+            level[u] = «2:0¦1»
+            queue.append(u)
+    while head < len(queue):
+        u = queue[head]
+        head += 1
+        best = max(best, level[u])
+        for i in range(m):
+            if E[i][0] != u:
+                continue
+            v = E[i][1]
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                level[v] = level[u] + 1
+                queue.append(v)
+    return «3:best¦best if len(queue) == n else -1»`,
+  con: '<p><code>indeg[b]</code> is the number of courses that must be finished before <code>b</code>. Courses with 0 can be taken in semester 1.</p><p>When a course is finished, its followers lose one requirement. A course becomes free when its <b>last</b> requirement is finished. Because the queue is ordered by semester, its level is the level of this last requirement plus 1.</p><p>Courses in a cycle never become free. Then fewer than <code>n</code> courses enter the queue.</p>',
+  hints: ['For the rule (a, b), which course has to wait?', 'One course without rules: how many semesters?', 'Test the rules 0 → 1 and 1 → 0. Which courses enter the queue?'],
+  bugs: [['The wrong course waits', 'In the rule (a, b), course <code>b</code> has the requirement. Increase <code>indeg[E[i][1]]</code>.'], ['First semester is 0', 'Courses without requirements are taken in semester 1, not 0.'], ['A cycle is not reported', 'If not all <code>n</code> courses entered the queue, the rules contain a cycle and the answer is -1.']],
+  tests: ['5 4\n0 2\n1 2\n2 3\n2 4', '2 2\n0 1\n1 0', '3 0', '4 3\n0 1\n1 2\n2 3'],
+  gen: r => { const n = ri(r, 2, 8), E = []; const cyc = r() < .25; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (a !== b && (a < b || cyc) && r() < .28) E.push(`${a} ${b}`); return `${n} ${E.length}` + E.map(x => '\n' + x).join(''); } },
+
+{ id: 'flightstops', title: 'Cheapest Flight with Few Stops', topic: 'Graphs · Bellman-Ford', tag: 'Graphs', difficulty: 'Hard',
+  args: 'n m;E:m,3;s d k', call: 'n E m s d k', ret: 'int cheapestFlight',
+  st: ['There are <b>n</b> airports (0 to n - 1) and <b>m</b> one-way flights <code>E[i] = (from, to, price)</code>.', 'Return the lowest price from airport <b>s</b> to airport <b>d</b> with <b>at most k stops</b> between them. Return <b>-1</b> if there is no such route. A direct flight has 0 stops.'],
+  inp: '<b>n m</b>; then <b>m</b> lines <b>from to price</b>; the last line <b>s d k</b>', lim: ['2 ≤ n ≤ 100', '0 ≤ m ≤ 1000', '1 ≤ price ≤ 10<sup>4</sup>', '0 ≤ k < n, s ≠ d'],
+  c: S20`int cheapestFlight(int n, int** E, int m, int s, int d, int k)
+{
+    int INF = 1000000000;
+    int dist[105], next[105];
+    for(int i = 0; i < n; i++)
+        dist[i] = INF;
+    dist[s] = 0;
+    for(int step = 0; step «1:<¦<=» k; step++)
+    {
+        for(int i = 0; i < n; i++)
+            next[i] = dist[i];
+        for(int i = 0; i < m; i++)
+        {
+            int u = E[i][0], v = E[i][1], w = E[i][2];
+            if(«2:next[u]¦dist[u]» == INF)
+                continue;
+            if(«2:next[u]¦dist[u]» + w < next[v])
+                next[v] = «2:next[u]¦dist[u]» + w;
+        }
+        for(int i = 0; i < n; i++)
+            dist[i] = next[i];
+    }
+    return dist[d] == INF ? «3:0¦-1» : dist[d];
+}`,
+  py: S20`def cheapestFlight(n, E, m, s, d, k):
+    INF = 1000000000
+    dist = [INF] * n
+    dist[s] = 0
+    for step in range(«1:k¦k + 1»):
+        nxt = [0] * n
+        for i in range(n):
+            nxt[i] = dist[i]
+        for i in range(m):
+            u = E[i][0]
+            v = E[i][1]
+            w = E[i][2]
+            if «2:nxt[u]¦dist[u]» == INF:
+                continue
+            if «2:nxt[u]¦dist[u]» + w < nxt[v]:
+                nxt[v] = «2:nxt[u]¦dist[u]» + w
+        for i in range(n):
+            dist[i] = nxt[i]
+    return «3:0¦-1» if dist[d] == INF else dist[d]`,
+  con: '<p>A route with at most <code>k</code> stops uses at most <b>k + 1 flights</b>. In each round, every route may become one flight longer.</p><p>The round must read only the <b>old</b> prices in <code>dist</code> and write the new ones to <code>next</code>. If it reads new prices, one round can add several flights, and the limit is broken.</p>',
+  hints: ['How many flights does a route with 0 stops have?', 'Take the flights 0→1 and 1→2 in this order. Can both be used in one round?', 'Which value does the statement ask for if the target cannot be reached?'],
+  bugs: [['One round is missing', '<code>k</code> stops mean up to <code>k + 1</code> flights, so the loop must run <code>k + 1</code> times.'], ['New prices are read in the same round', 'Reading <code>next[u]</code> allows several flights in one round. Read from <code>dist[u]</code> in all three places.'], ['Wrong answer for “no route”', 'The statement asks for -1.']],
+  tests: ['4 4\n0 1 100\n1 2 100\n0 2 500\n2 3 50\n0 2 0', '4 4\n0 1 100\n1 2 100\n0 2 500\n2 3 50\n0 2 1', '3 1\n0 1 5\n0 2 2', '4 4\n0 1 1\n1 2 1\n2 3 1\n0 3 9\n0 3 1'],
+  gen: r => { const n = ri(r, 2, 7), E = []; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (a !== b && r() < .4) E.push(`${a} ${b} ${ri(r, 1, 30)}`); return `${n} ${E.length}` + E.map(x => '\n' + x).join('') + `\n0 ${n - 1} ${ri(r, 0, n - 1)}`; } },
+
+{ id: 'quietcity', title: 'City with the Fewest Neighbours', topic: 'Graphs · Floyd-Warshall', tag: 'Graphs', difficulty: 'Hard',
+  args: 'n m;E:m,3;T', call: 'n E m T', ret: 'int quietCity',
+  st: ['<b>n</b> cities (0 to n - 1) are connected by <b>m</b> roads <code>E[i] = (u, v, length)</code>. Roads can be used in both directions.', 'For each city, count the other cities that can be reached with a distance of <b>at most T</b>. Return the city with the smallest count. If several cities have the same count, return the one with the <b>largest number</b>.'],
+  inp: '<b>n m</b>; then <b>m</b> lines <b>u v length</b>; then <b>T</b>', lim: ['2 ≤ n ≤ 100', '0 ≤ m ≤ n(n - 1)/2', '1 ≤ length, T ≤ 10<sup>4</sup>'],
+  c: S20`int quietCity(int n, int** E, int m, int T)
+{
+    int d[105][105];
+    for(int i = 0; i < n; i++)
+        for(int j = 0; j < n; j++)
+            d[i][j] = 1000000000;
+    for(int i = 0; i < m; i++)
+    {
+        d[E[i][0]][E[i][1]] = E[i][2];
+        «1:¦d[E[i][1]][E[i][0]] = E[i][2];»
+    }
+    for(«2:int i = 0; i < n; i++¦int k = 0; k < n; k++»)
+        for(«2:int j = 0; j < n; j++¦int i = 0; i < n; i++»)
+            for(«2:int k = 0; k < n; k++¦int j = 0; j < n; j++»)
+                if(d[i][k] + d[k][j] < d[i][j])
+                    d[i][j] = d[i][k] + d[k][j];
+    int city = -1, fewest = n + 1;
+    for(int i = 0; i < n; i++)
+    {
+        int count = 0;
+        for(int j = 0; j < n; j++)
+            if(i != j && d[i][j] «3:<¦<=» T)
+                count++;
+        if(count «4:<¦<=» fewest)
+        {
+            fewest = count;
+            city = i;
+        }
+    }
+    return city;
+}`,
+  py: S20`def quietCity(n, E, m, T):
+    d = [[1000000000] * n for _ in range(n)]
+    for i in range(m):
+        d[E[i][0]][E[i][1]] = E[i][2]
+        «1:¦d[E[i][1]][E[i][0]] = E[i][2]»
+    for «2:i¦k» in range(n):
+        for «2:j¦i» in range(n):
+            for «2:k¦j» in range(n):
+                if d[i][k] + d[k][j] < d[i][j]:
+                    d[i][j] = d[i][k] + d[k][j]
+    city = -1
+    fewest = n + 1
+    for i in range(n):
+        count = 0
+        for j in range(n):
+            if i != j and d[i][j] «3:<¦<=» T:
+                count += 1
+        if count «4:<¦<=» fewest:
+            fewest = count
+            city = i
+    return city`,
+  con: '<p>Floyd-Warshall finds the shortest distance between all pairs. After round <code>k</code>, each route may pass through the cities 0 to <code>k</code>. Therefore the <b>intermediate</b> city <code>k</code> must be the outermost loop.</p><p>Two road values of 10<sup>9</sup> added together are still below the limit of a 32-bit integer.</p><p>For equal counts, the larger number wins. If you go through the cities in ascending order, a later city must replace an earlier one.</p>',
+  hints: ['Can a road be used from v to u?', 'Which of the three loops must be finished completely before the next step: start, end or intermediate city?', 'Is a distance of exactly T allowed?', 'Two cities have the same count. Which one is kept by the code?'],
+  bugs: [['Roads are stored in one direction', 'The roads work both ways, so both cells need the length.'], ['Wrong order of the loops', 'The intermediate city <code>k</code> must be outside. Otherwise some routes are calculated before their parts are final.'], ['Distance T is excluded', '“At most T” includes T.'], ['The smaller city wins', 'With <code>&lt;</code>, the first city is kept. <code>&lt;=</code> lets the larger number win.']],
+  tests: ['4 4\n0 1 3\n1 2 1\n1 3 4\n2 3 1\n4', '3 2\n0 1 5\n1 2 5\n5', '5 4\n1 0 9\n2 1 2\n2 3 1\n4 3 8\n9', '5 4\n0 2 4\n4 0 3\n3 1 5\n3 4 8\n18'],
+  gen: r => { const n = ri(r, 5, 11), E = []; const P = Array.from({ length: n }, (_, i) => i).sort(() => r() - .5); const near = (a, b) => Math.abs(P[a] - P[b]) === 1; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (near(a, b) || r() < .08) { const x = r() < .5; E.push(`${x ? a : b} ${x ? b : a} ${ri(r, 1, 12)}`); } return `${n} ${E.length}` + E.map(x => '\n' + x).join('') + `\n${ri(r, 3, 18)}`; } },
+
+{ id: 'twoteams', title: 'Two Project Groups', topic: 'Graphs · Bipartite check', tag: 'Graphs', difficulty: 'Medium',
+  args: 'n m;E:m,2', call: 'n E m', ret: 'int canGroup',
+  st: ['<b>n</b> people (0 to n - 1) must be divided into two groups. Each of the <b>m</b> pairs <code>E[i] = (u, v)</code> cannot work together and must be in <b>different</b> groups.', 'Return <b>1</b> if this is possible, otherwise <b>0</b>.'],
+  inp: '<b>n m</b>; then <b>m</b> lines <b>u v</b>', lim: ['1 ≤ n ≤ 500', '0 ≤ m ≤ 2000', 'u ≠ v'],
+  c: S20`int canGroup(int n, int** E, int m)
+{
+    int group[505];
+    int queue[505];
+    for(int i = 0; i < n; i++)
+        group[i] = -1;
+    for(int s = 0; s < «1:1¦n»; s++)
+    {
+        if(group[s] != -1)
+            continue;
+        int head = 0, tail = 0;
+        group[s] = 0;
+        queue[tail++] = s;
+        while(head < tail)
+        {
+            int u = queue[head++];
+            for(int i = 0; i < m; i++)
+            {
+                int v = -1;
+                if(E[i][0] == u)
+                    v = E[i][1];
+                else if(E[i][1] == u)
+                    v = E[i][0];
+                if(v == -1)
+                    continue;
+                if(group[v] == -1)
+                {
+                    group[v] = «2:group[u]¦1 - group[u]»;
+                    queue[tail++] = v;
+                }
+                else if(group[v] «3:!=¦==» group[u])
+                    return 0;
+            }
+        }
+    }
+    return 1;
+}`,
+  py: S20`def canGroup(n, E, m):
+    group = [-1] * n
+    for s in range(«1:1¦n»):
+        if group[s] != -1:
+            continue
+        group[s] = 0
+        queue = [s]
+        head = 0
+        while head < len(queue):
+            u = queue[head]
+            head += 1
+            for i in range(m):
+                v = -1
+                if E[i][0] == u:
+                    v = E[i][1]
+                elif E[i][1] == u:
+                    v = E[i][0]
+                if v == -1:
+                    continue
+                if group[v] == -1:
+                    group[v] = «2:group[u]¦1 - group[u]»
+                    queue.append(v)
+                elif group[v] «3:!=¦==» group[u]:
+                    return 0
+    return 1`,
+  con: '<p>Put the first person into group 0, all people in conflict with this person into group 1, their conflicts into group 0, and so on.</p><p>If two people in conflict already have the <b>same</b> group, a division is impossible. This happens exactly when the conflicts form a cycle with an odd number of people.</p><p>The conflicts can form several separate parts, so each person without a group needs a new start.</p>',
+  hints: ['People 1, 2 and 3 are in conflict with each other, but not with person 0. Is this part checked?', 'Which group must a person in conflict with u receive?', 'When exactly is there a contradiction?'],
+  bugs: [['Only one part is checked', 'The loop starts only at person 0. Other parts of the graph are never visited.'], ['Conflict partners get the same group', 'They must be in different groups: <code>1 - group[u]</code>.'], ['Contradiction is reversed', 'Equal groups are the problem. Different groups are exactly what we want.']],
+  tests: ['4 3\n0 1\n1 2\n2 3', '3 3\n0 1\n1 2\n2 0', '4 3\n1 2\n2 3\n3 1', '2 0'],
+  gen: r => { const n = ri(r, 2, 9), E = []; const o = r() < .3; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (r() < .35 && (!o || (a + b) % 2)) E.push(`${a} ${b}`); return `${n} ${E.length}` + E.map(x => '\n' + x).join(''); } },
+
+{ id: 'extracable', title: 'The Unnecessary Cable', topic: 'Graphs · Union-find', tag: 'DSU', difficulty: 'Medium',
+  args: 'n m;E:m,2', call: 'n E m', ret: 'int extraCable',
+  st: ['<b>n</b> computers (1 to n) are connected by <b>m</b> cables in the given order. Cable <i>i</i> connects <code>E[i][0]</code> and <code>E[i][1]</code>.', 'Return the <b>position</b> (starting at 1) of the first cable that connects two computers which were <b>already connected</b>, directly or through others. Return <b>0</b> if there is no such cable.'],
+  inp: '<b>n m</b>; then <b>m</b> lines <b>u v</b>', lim: ['1 ≤ n ≤ 1000', '0 ≤ m ≤ 2000'],
+  c: S20`int findRoot(int* parent, int x)
+{
+    while(parent[x] != x)
+        x = parent[x];
+    return x;
+}
+
+int extraCable(int n, int** E, int m)
+{
+    int parent[1005];
+    for(int i = 1; i <= n; i++)
+        parent[i] = i;
+    for(int i = 0; i < m; i++)
+    {
+        int a = E[i][0], b = E[i][1];
+        int ra = findRoot(parent, a), rb = findRoot(parent, b);
+        if(«1:a == b¦ra == rb»)
+            return «2:i¦i + 1»;
+        parent[«3:a¦ra»] = rb;
+    }
+    return 0;
+}`,
+  py: S20`def findRoot(parent, x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+def extraCable(n, E, m):
+    parent = [0] * (n + 1)
+    for i in range(1, n + 1):
+        parent[i] = i
+    for i in range(m):
+        a = E[i][0]
+        b = E[i][1]
+        ra = findRoot(parent, a)
+        rb = findRoot(parent, b)
+        if «1:a == b¦ra == rb»:
+            return «2:i¦i + 1»
+        parent[«3:a¦ra»] = rb
+    return 0`,
+  con: '<p>Union-find stores groups of connected computers. Each group has one <b>root</b>. Two computers are connected exactly when their roots are equal.</p><p>To join two groups, connect one <b>root</b> to the other. If you change the parent of a normal member, this member is torn away from its old group.</p>',
+  hints: ['How do you recognise that two computers belong to the same group?', 'The array begins at 0. Where does the counting in the statement begin?', 'Draw 1–2 and then 1–3. Is 2 still connected with 3?'],
+  bugs: [['Computers are compared instead of groups', 'The two ends of a cable are almost never the same computer. Compare the roots <code>ra</code> and <code>rb</code>.'], ['Position begins at 0', 'The statement counts from 1, so return <code>i + 1</code>. Returning 0 would mean “no such cable”.'], ['Member is moved instead of the root', '<code>parent[a] = rb</code> separates <code>a</code> from its old group. Use <code>parent[ra] = rb</code>.']],
+  tests: ['4 4\n1 2\n1 3\n2 3\n3 4', '3 2\n1 2\n2 3', '2 2\n1 2\n2 1', '5 5\n1 2\n3 4\n2 3\n5 1\n4 5'],
+  gen: r => { const n = ri(r, 2, 9), m = ri(r, 1, n + 2), E = []; for (let i = 0; i < m; i++) { const a = ri(r, 1, n); let b = ri(r, 1, n); if (b === a) b = a % n + 1; E.push(`${a} ${b}`); } return `${n} ${m}` + E.map(x => '\n' + x).join(''); } },
+
+{ id: 'commonmanager', title: 'Closest Common Manager', topic: 'Trees · Lowest common ancestor', tag: 'Trees', difficulty: 'Medium',
+  args: 'n;p:n;u v', call: 'p n u v', ret: 'int commonManager',
+  st: ['A company has <b>n</b> people, numbered from 0 to n - 1. <code>p[i]</code> is the direct manager of person <i>i</i>. Person 0 is the director and has <code>p[0] = 0</code>.', 'Return the <b>lowest</b> person in the hierarchy who is above both <b>u</b> and <b>v</b>. A person counts as above themselves: if <i>u</i> is a manager of <i>v</i>, the answer is <i>u</i>.'],
+  inp: '<b>n</b>; the <b>n</b> managers; the line <b>u v</b>', lim: ['1 ≤ n ≤ 10<sup>4</sup>', '0 ≤ u, v < n'],
+  c: S20`int depthOf(int* p, int x)
+{
+    int d = 0;
+    while(p[x] != x)
+    {
+        x = p[x];
+        d++;
+    }
+    return d;
+}
+
+int commonManager(int* p, int n, int u, int v)
+{
+    int du = depthOf(p, u), dv = depthOf(p, v);
+    «1:if¦while»(du > dv)
+    {
+        u = p[u];
+        du--;
+    }
+    while(dv > du)
+    {
+        v = p[v];
+        dv--;
+    }
+    while(u != v)
+    {
+        u = p[u];
+        v = p[«2:u¦v»];
+    }
+    return «3:p[u]¦u»;
+}`,
+  py: S20`def depthOf(p, x):
+    d = 0
+    while p[x] != x:
+        x = p[x]
+        d += 1
+    return d
+
+def commonManager(p, n, u, v):
+    du = depthOf(p, u)
+    dv = depthOf(p, v)
+    «1:if¦while» du > dv:
+        u = p[u]
+        du -= 1
+    while dv > du:
+        v = p[v]
+        dv -= 1
+    while u != v:
+        u = p[u]
+        v = p[«2:u¦v»]
+    return «3:p[u]¦u»`,
+  con: '<p>First move the deeper person up until both are on the <b>same level</b>. Then move both up together, one step at a time. The first person they share is the answer.</p><p>If one person is a manager of the other, both meet already after the first part. Then no further step is needed.</p>',
+  hints: ['Person u is four levels deeper than v. How many steps are necessary?', 'Compare the two lines in the last loop letter by letter.', 'u is the manager of v. What does the function return?'],
+  bugs: [['Only one step up', 'The difference can be larger than one level. Use <code>while</code>, as in the loop for <code>v</code>.'], ['Copy-paste error in the last loop', '<code>v = p[u]</code> moves <code>v</code> to the manager of the other person. It must be <code>p[v]</code>.'], ['One level too high', 'When <code>u == v</code>, this person is the answer, not the person’s manager.']],
+  tests: ['7\n0 0 0 1 1 2 2\n3 4', '7\n0 0 0 1 1 2 2\n3 6', '6\n0 0 1 2 3 0\n4 5', '6\n0 0 1 2 3 4\n5 1'],
+  gen: r => { const n = ri(r, 2, 14), a = [0]; for (let i = 1; i < n; i++) a.push(i < 3 ? i - 1 : ri(r, Math.max(1, i - 4), i - 1)); return `${n}\n${a.join(' ')}\n${ri(r, Math.floor(n / 2), n - 1)} ${ri(r, 0, n - 1)}`; } },
+
+{ id: 'treebonus', title: 'Bonus without Direct Neighbours', topic: 'Trees · DP on trees', tag: 'Trees', difficulty: 'Hard',
+  args: 'n;*:n,3', call: 'val left right n', ret: 'int bestBonus',
+  st: ['A binary tree has <b>n</b> nodes (0 to n - 1), and node 0 is the root. Node <i>i</i> has the bonus <code>val[i]</code> and the children <code>left[i]</code> and <code>right[i]</code> (-1 means no child).', 'Choose nodes so that <b>no chosen node is the parent of another chosen node</b>. Return the largest total bonus.'],
+  inp: '<b>n</b>; then <b>n</b> lines <b>val left right</b>', lim: ['1 ≤ n ≤ 2000', '0 ≤ val[i] ≤ 10<sup>4</sup>'],
+  c: S20`void solve(int u, int* val, int* left, int* right, int* take, int* skip)
+{
+    take[u] = val[u];
+    skip[u] = 0;
+    for(int side = 0; side < 2; side++)
+    {
+        int c = side == 0 ? left[u] : «1:left[u]¦right[u]»;
+        if(c == -1)
+            continue;
+        solve(c, val, left, right, take, skip);
+        take[u] += «2:take[c]¦skip[c]»;
+        skip[u] += «3:take[c]¦max(take[c], skip[c])»;
+    }
+}
+
+int bestBonus(int* val, int* left, int* right, int n)
+{
+    int take[2005], skip[2005];
+    solve(0, val, left, right, take, skip);
+    return «4:take[0]¦max(take[0], skip[0])»;
+}`,
+  py: S20`def solve(u, val, left, right, take, skip):
+    take[u] = val[u]
+    skip[u] = 0
+    for side in range(2):
+        c = left[u] if side == 0 else «1:left[u]¦right[u]»
+        if c == -1:
+            continue
+        solve(c, val, left, right, take, skip)
+        take[u] += «2:take[c]¦skip[c]»
+        skip[u] += «3:take[c]¦max(take[c], skip[c])»
+
+def bestBonus(val, left, right, n):
+    take = [0] * n
+    skip = [0] * n
+    solve(0, val, left, right, take, skip)
+    return «4:take[0]¦max(take[0], skip[0])»`,
+  con: '<p>Each node has two results. <code>take[u]</code> is the best bonus of its subtree if <code>u</code> <b>is</b> chosen. <code>skip[u]</code> is the best bonus if it is <b>not</b> chosen.</p><p>If <code>u</code> is chosen, no child may be chosen: add <code>skip[c]</code>. If <code>u</code> is not chosen, each child is free to do what is best for it: add the larger value.</p>',
+  hints: ['Is each of the two children visited exactly once?', 'The node u is chosen. Which result of the child may be added?', 'The node u is not chosen. Must the child be chosen?', 'Is the root always part of the best selection?'],
+  bugs: [['Right child is never visited', 'Both cases use <code>left[u]</code>, so the left side counts twice and the right side is ignored.'], ['Parent and child are both chosen', 'If <code>u</code> is taken, its children must be skipped.'], ['Child is forced', 'If <code>u</code> is skipped, the child may be taken or skipped. Use the larger value.'], ['Root is forced', 'The best selection may leave out the root.']],
+  tests: ['5\n3 1 2\n2 -1 3\n3 -1 4\n3 -1 -1\n1 -1 -1', '3\n1 1 2\n5 -1 -1\n6 -1 -1', '4\n9 1 -1\n1 2 -1\n1 3 -1\n9 -1 -1', '1\n7 -1 -1'],
+  gen: r => { const n = ri(r, 1, 12), L = Array(n).fill(-1), R = Array(n).fill(-1); for (let i = 1; i < n; i++) for (;;) { const p = ri(r, 0, i - 1); if (r() < .5) { if (L[p] < 0) { L[p] = i; break; } } else if (R[p] < 0) { R[p] = i; break; } } return n + L.map((x, i) => `\n${ri(r, 0, 20)} ${x} ${R[i]}`).join(''); } },
+
+{ id: 'billboard', title: 'Largest Advertising Board', topic: 'Advanced DSA · Monotonic stack', tag: 'Stack', difficulty: 'Hard',
+  args: 'n;a:n', call: 'a n', ret: 'long long largestBoard',
+  st: ['<b>n</b> buildings stand side by side. Each has the width 1, and building <i>i</i> has the height <b>a[i]</b>. A rectangular advertising board is fixed to neighbouring buildings. It must not be higher than any building behind it.', 'Return the largest possible area of the board.'],
+  inp: '<b>n</b>; the <b>n</b> heights', lim: ['1 ≤ n ≤ 10<sup>5</sup>', '0 ≤ a[i] ≤ 10<sup>9</sup>'],
+  c: S20`long long largestBoard(int* a, int n)
+{
+    int stack[100005];
+    int top = 0;
+    long long best = 0;
+    for(int i = 0; i «1:<¦<=» n; i++)
+    {
+        int cur = i == n ? 0 : a[i];
+        while(top > 0 && a[stack[top - 1]] >= cur)
+        {
+            int h = a[stack[top - 1]];
+            top--;
+            int width = top == 0 ? i : «2:i - stack[top - 1]¦i - stack[top - 1] - 1»;
+            long long area = «3:h * width¦(long long)h * width»;
+            if(area > best)
+                best = area;
+        }
+        stack[top++] = i;
+    }
+    return best;
+}`,
+  py: S20`def largestBoard(a, n):
+    stack = []
+    best = 0
+    for i in range(«1:n¦n + 1»):
+        cur = 0 if i == n else a[i]
+        while len(stack) > 0 and a[stack[-1]] >= cur:
+            h = a[stack[-1]]
+            stack.pop()
+            width = «3:n¦i» if len(stack) == 0 else «2:i - stack[-1]¦i - stack[-1] - 1»
+            area = h * width
+            if area > best:
+                best = area
+        stack.append(i)
+    return best`,
+  con: '<p>For each building, find how far a board of its height can reach. The stack keeps buildings with <b>rising</b> heights. When a lower building arrives, the higher ones on the stack can go no further to the right, so their areas are calculated.</p><p>The board lies between the lower building on the left (new top of the stack) and the lower building on the right (<code>i</code>). Both are <b>not</b> included in the width.</p><p>A final building of height 0 at position <code>n</code> empties the stack.</p>',
+  hints: ['Heights 1, 2, 3: when is anything taken from the stack?', 'The lower buildings at both ends do not belong to the board. How many buildings lie between them?', 'Calculate 1,000,000,000 × 5. Does it fit into the type that is used? (In Python, look at the width when the stack is empty.)'],
+  bugs: [['The stack is never emptied', 'Rising heights remain on the stack. The extra step with <code>i == n</code> and height 0 calculates their areas.'], ['Width is one too large', 'The building at <code>stack[top - 1]</code> is lower and not part of the board. Subtract 1.'], ['Area overflows', '<code>h * width</code> is calculated with 32 bits. Convert one factor to 64 bits <b>before</b> the multiplication.']],
+  pyBugs: { 2: ['Wrong width for an empty stack', 'If the stack is empty, all buildings from 0 to <code>i - 1</code> are high enough, so the width is <code>i</code>. Using <code>n</code> also counts the buildings on the right.'] },
+  tests: ['6\n2 1 5 6 2 3', '3\n1 2 3', '5\n1000000000 1000000000 1000000000 1000000000 1000000000', '3\n3 1 3'],
+  gen: r => { const n = ri(r, 1, 12), a = []; const b = r() < .2 ? 1e9 : 12; for (let i = 0; i < n; i++) a.push(ri(r, b === 12 ? 0 : 5e8, b)); return `${n}\n${a.join(' ')}`; } },
+
+{ id: 'peakload', title: 'Peak Load per Window', topic: 'Advanced DSA · Monotonic queue', tag: 'Queue', difficulty: 'Hard',
+  args: 'n k;a:n', call: 'a n k', ret: 'long long sumOfPeaks',
+  st: ['A server measures its load <b>n</b> times. For each group of <b>k</b> measurements in a row, the highest load is the <i>peak</i>.', 'Return the <b>sum of all peaks</b>. There are n - k + 1 such groups.'],
+  inp: '<b>n k</b>; the <b>n</b> loads', lim: ['1 ≤ k ≤ n ≤ 10<sup>5</sup>', '-10<sup>9</sup> ≤ a[i] ≤ 10<sup>9</sup>'],
+  c: S20`long long sumOfPeaks(int* a, int n, int k)
+{
+    int q[100005];
+    int head = 0, tail = 0;
+    long long sum = 0;
+    for(int i = 0; i < n; i++)
+    {
+        if(head < tail && q[head] «1:< i - k¦<= i - k»)
+            head++;
+        while(head < tail && a[q[tail - 1]] «2:>=¦<=» a[i])
+            tail--;
+        q[tail++] = i;
+        if(i >= «3:k¦k - 1»)
+            sum += a[«4:q[tail - 1]¦q[head]»];
+    }
+    return sum;
+}`,
+  py: S20`def sumOfPeaks(a, n, k):
+    q = []
+    head = 0
+    total = 0
+    for i in range(n):
+        if head < len(q) and q[head] «1:< i - k¦<= i - k»:
+            head += 1
+        while head < len(q) and a[q[-1]] «2:>=¦<=» a[i]:
+            q.pop()
+        q.append(i)
+        if i >= «3:k¦k - 1»:
+            total += a[«4:q[-1]¦q[head]»]
+    return total`,
+  con: '<p>The queue stores <b>positions</b>, and their loads fall from front to back. So the front is always the peak of the present window.</p><ul><li>Remove the front when its position has left the window: the window of <code>i</code> begins at <code>i - k + 1</code>.</li><li>Before adding <code>i</code>, remove smaller or equal loads at the back. They can never be a peak again.</li><li>The first complete window ends at position <code>k - 1</code>.</li></ul>',
+  hints: ['i = 5 and k = 3: which positions belong to the window? Is position 2 one of them?', 'Which loads can never become a peak after a larger one arrives?', 'k = 1: at which position is the first window complete?', 'Where is the largest load in the queue?'],
+  bugs: [['Old measurement stays one step too long', 'The window of <code>i</code> begins at <code>i - k + 1</code>, so position <code>i - k</code> is already outside.'], ['Large loads are removed', 'The comparison keeps the smallest value at the front. For a maximum, remove loads that are <b>smaller or equal</b>.'], ['First window is skipped', 'The first <code>k</code> measurements have the positions 0 to <code>k - 1</code>.'], ['Wrong end of the queue', 'The peak is at the front. The back is the newest measurement.']],
+  tests: ['6 3\n1 3 -1 -3 5 3', '4 1\n4 2 9 1', '5 2\n9 8 7 6 5', '3 3\n-5 -2 -7'],
+  gen: r => { const n = ri(r, 1, 14), a = []; for (let i = 0; i < n; i++) a.push(ri(r, -20, 20)); return `${n} ${ri(r, 1, n)}\n${a.join(' ')}`; } },
+
+{ id: 'kthorder', title: 'The k-th Largest Order', topic: 'Advanced DSA · Heap', tag: 'Heap', difficulty: 'Hard',
+  args: 'n k;a:n', call: 'a n k', ret: 'int kthLargest',
+  st: ['A shop receives <b>n</b> orders with the values <b>a[i]</b>. The code keeps the <b>k</b> largest values in a <b>min-heap</b>, so that it needs little memory.', 'Return the <b>k-th largest</b> value. Equal values count separately: in 9, 9, 5 the second largest is 9.'],
+  inp: '<b>n k</b>; the <b>n</b> values', lim: ['1 ≤ k ≤ n ≤ 10<sup>5</sup>', '-10<sup>9</sup> ≤ a[i] ≤ 10<sup>9</sup>'],
+  c: S20`void siftUp(int* h, int i)
+{
+    while(i > 0 && h[(i - 1) / 2] «1:<¦>» h[i])
+    {
+        int p = (i - 1) / 2;
+        int t = h[p];
+        h[p] = h[i];
+        h[i] = t;
+        i = p;
+    }
+}
+
+void siftDown(int* h, int size)
+{
+    int i = 0;
+    while(2 * i + 1 < size)
+    {
+        int c = 2 * i + 1;
+        if(c + 1 < size && h[c + 1] «2:>¦<» h[c])
+            c++;
+        if(h[i] <= h[c])
+            break;
+        int t = h[c];
+        h[c] = h[i];
+        h[i] = t;
+        i = c;
+    }
+}
+
+int kthLargest(int* a, int n, int k)
+{
+    int h[100005];
+    int size = 0;
+    for(int i = 0; i < n; i++)
+    {
+        if(size < k)
+        {
+            h[size] = a[i];
+            siftUp(h, size);
+            size++;
+        }
+        else if(a[i] «3:<¦>» h[0])
+        {
+            h[0] = a[i];
+            siftDown(h, size);
+        }
+    }
+    return h[0];
+}`,
+  py: S20`def siftUp(h, i):
+    while i > 0 and h[(i - 1) // 2] «1:<¦>» h[i]:
+        p = (i - 1) // 2
+        h[p], h[i] = h[i], h[p]
+        i = p
+
+def siftDown(h, size):
+    i = 0
+    while 2 * i + 1 < size:
+        c = 2 * i + 1
+        if c + 1 < size and h[c + 1] «2:>¦<» h[c]:
+            c += 1
+        if h[i] <= h[c]:
+            break
+        h[c], h[i] = h[i], h[c]
+        i = c
+
+def kthLargest(a, n, k):
+    h = [0] * k
+    size = 0
+    for i in range(n):
+        if size < k:
+            h[size] = a[i]
+            siftUp(h, size)
+            size += 1
+        elif a[i] «3:<¦>» h[0]:
+            h[0] = a[i]
+            siftDown(h, size)
+    return h[0]`,
+  con: '<p>A min-heap with <code>k</code> places keeps the <code>k</code> largest values seen so far. Its top is the smallest of them, which is the k-th largest value.</p><p>A new value is important only if it is <b>larger</b> than the top. Then it replaces the top and sinks to its place.</p><p>With the root at index 0, the children of <code>i</code> are <code>2i + 1</code> and <code>2i + 2</code>, and the parent is <code>(i - 1) / 2</code>.</p>',
+  hints: ['A new value is smaller than its parent. Must it move up in a min-heap?', 'In a min-heap, which child must move up?', 'The heap is full. Which new values are interesting?'],
+  bugs: [['Large values move up', 'In a min-heap, a value moves up while its parent is <b>larger</b>. With <code>&lt;</code>, the largest value reaches the top.'], ['The larger child moves up', 'In a min-heap, the parent must be smaller than both children, so the <b>smaller</b> child moves up.'], ['Small values replace the top', 'With <code>&lt;</code>, the heap collects the smallest values. Only values larger than the top may enter.']],
+  tests: ['6 2\n3 2 1 5 6 4', '5 4\n9 9 5 2 7', '1 1\n-4', '8 3\n1 2 3 4 5 6 7 8'],
+  gen: r => { const n = ri(r, 6, 40), a = []; for (let i = 0; i < n; i++) a.push(ri(r, -99, 99)); return `${n} ${ri(r, 1, Math.ceil(n / 2))}\n${a.join(' ')}`; } },
+
+{ id: 'shipping', title: 'Smallest Ship', topic: 'Advanced DSA · Binary search on the answer', tag: 'Search', difficulty: 'Hard',
+  args: 'n d;a:n', call: 'a n d', ret: 'long long smallestShip',
+  st: ['<b>n</b> parcels must be shipped in the given order within <b>d</b> days. Parcel <i>i</i> has the weight <b>a[i]</b>. Each day, the ship takes the next parcels as long as their total weight is not larger than its capacity.', 'Return the <b>smallest capacity</b> that is enough for all parcels in <b>d</b> days. A parcel cannot be divided.'],
+  inp: '<b>n d</b>; the <b>n</b> weights', lim: ['1 ≤ d ≤ n ≤ 10<sup>5</sup>', '1 ≤ a[i] ≤ 10<sup>9</sup>'],
+  c: S20`int daysNeeded(int* a, int n, long long cap)
+{
+    int days = «1:0¦1»;
+    long long load = 0;
+    for(int i = 0; i < n; i++)
+    {
+        if(load + a[i] «2:>=¦>» cap)
+        {
+            days++;
+            load = 0;
+        }
+        load += a[i];
+    }
+    return days;
+}
+
+long long smallestShip(int* a, int n, int d)
+{
+    long long lo = 0, hi = 0;
+    for(int i = 0; i < n; i++)
+    {
+        hi += a[i];
+        if(a[i] > lo)
+            lo = a[i];
+    }
+    while(lo < hi)
+    {
+        long long mid = (lo + hi) / 2;
+        if(daysNeeded(a, n, mid) <= d)
+            hi = mid;
+        else
+            lo = «3:mid¦mid + 1»;
+    }
+    return lo;
+}`,
+  py: S20`def daysNeeded(a, n, cap):
+    days = «1:0¦1»
+    load = 0
+    for i in range(n):
+        if load + a[i] «2:>=¦>» cap:
+            days += 1
+            load = 0
+        load += a[i]
+    return days
+
+def smallestShip(a, n, d):
+    lo = 0
+    hi = 0
+    for i in range(n):
+        hi += a[i]
+        if a[i] > lo:
+            lo = a[i]
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if daysNeeded(a, n, mid) <= d:
+            hi = mid
+        else:
+            lo = «3:mid¦mid + 1»
+    return lo`,
+  con: '<p>If a capacity is enough, every larger one is enough too. So the answer can be found with <b>binary search over the capacity</b>.</p><p>The smallest sensible value is the heaviest parcel, and the largest is the total weight. For each <code>mid</code>, count the days by filling the ship as far as possible.</p><p>If <code>mid</code> is enough, keep it as a candidate. If not, the answer is at least <code>mid + 1</code>.</p>',
+  hints: ['One parcel fits on the ship. How many days does the function return?', 'A load is exactly as heavy as the capacity. Is this allowed?', 'lo = 7 and hi = 8: what happens if mid = 7 is not enough?'],
+  bugs: [['The first day is not counted', 'Loading begins on day 1. <code>days</code> counts only changes to a new day, so it must start at 1.'], ['A full ship is refused', 'A total that is exactly equal to the capacity is allowed. Start a new day only if it is larger.'], ['Endless search', 'For neighbouring values, <code>mid</code> equals <code>lo</code>, so <code>lo = mid</code> changes nothing. The capacity <code>mid</code> was not enough, so continue with <code>mid + 1</code>.']],
+  tests: ['10 5\n1 2 3 4 5 6 7 8 9 10', '3 3\n4 4 4', '4 1\n1000000000 1000000000 1000000000 1000000000', '5 2\n3 2 2 4 1'],
+  gen: r => { const n = ri(r, 1, 12), a = []; for (let i = 0; i < n; i++) a.push(ri(r, 1, 20)); return `${n} ${ri(r, 1, n)}\n${a.join(' ')}`; } },
+
+{ id: 'deliverytour', title: 'Shortest Delivery Tour', topic: 'Advanced DSA · Bitmask DP', tag: 'Bitmask', difficulty: 'Hard',
+  args: 'n;c:n,n', call: 'c n', ret: 'int shortestTour',
+  st: ['A driver starts at the depot (place 0), visits each of the other places <b>exactly once</b> and returns to the depot. <code>c[i][j]</code> is the time from place <i>i</i> to place <i>j</i>. The way back can take a different time.', 'Return the shortest total time. If there is only the depot, return 0.'],
+  inp: '<b>n</b>; then <b>n</b> lines with <b>n</b> numbers', lim: ['1 ≤ n ≤ 12', '0 ≤ c[i][j] ≤ 10<sup>4</sup>, c[i][i] = 0'],
+  c: S20`int shortestTour(int** c, int n)
+{
+    int INF = 1000000000;
+    int dp[4096][12];
+    int full = (1 << n) - 1;
+    for(int mask = 0; mask <= full; mask++)
+        for(int u = 0; u < n; u++)
+            dp[mask][u] = INF;
+    dp[1][0] = 0;
+    for(int mask = 1; mask <= full; mask++)
+    {
+        for(int u = 0; u < n; u++)
+        {
+            if(dp[mask][u] == INF)
+                continue;
+            for(int v = 0; v < n; v++)
+            {
+                if((mask & (1 << v)) «1:== 0¦!= 0»)
+                    continue;
+                int next = mask | (1 << v);
+                dp[next][v] = min(dp[next][v], dp[mask][u] + «2:c[v][u]¦c[u][v]»);
+            }
+        }
+    }
+    int best = INF;
+    for(int u = 0; u < n; u++)
+        best = min(best, dp[full][u] «3:¦+ c[u][0]»);
+    return best;
+}`,
+  py: S20`def shortestTour(c, n):
+    INF = 1000000000
+    full = (1 << n) - 1
+    dp = [[INF] * n for _ in range(full + 1)]
+    dp[1][0] = 0
+    for mask in range(1, full + 1):
+        for u in range(n):
+            if dp[mask][u] == INF:
+                continue
+            for v in range(n):
+                if (mask & (1 << v)) «1:== 0¦!= 0»:
+                    continue
+                nxt = mask | (1 << v)
+                dp[nxt][v] = min(dp[nxt][v], dp[mask][u] + «2:c[v][u]¦c[u][v]»)
+    best = INF
+    for u in range(n):
+        best = min(best, dp[full][u] «3:¦+ c[u][0]»)
+    return best`,
+  con: '<p>A <b>bitmask</b> stores the visited places in one integer: bit <code>v</code> is 1 if place <code>v</code> was visited.</p><p><b>State:</b> <code>dp[mask][u]</code> is the shortest time after visiting exactly the places in <code>mask</code> and ending at <code>u</code>. At the beginning, only the depot is visited: <code>dp[1][0] = 0</code>.</p><p>From <code>u</code>, go to each place that is <b>not yet</b> in the mask. At the end, add the way back from the last place to the depot.</p>',
+  hints: ['When must a place v be skipped: if it is already visited or if it is not?', 'The driver travels from u to v. Which cell of c is needed?', 'Where must the tour end?'],
+  bugs: [['Visited check is reversed', 'If bit <code>v</code> is set, the place was already visited and must be skipped.'], ['Wrong direction', 'The time from <code>u</code> to <code>v</code> is <code>c[u][v]</code>. The other direction can take a different time.'], ['The way back is missing', 'The tour ends at the depot, so <code>c[u][0]</code> must be added.']],
+  tests: ['3\n0 1 9\n8 0 2\n3 7 0', '4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0', '1\n0', '2\n0 4\n6 0'],
+  gen: r => { const n = ri(r, 1, 6); return n + Array.from({ length: n }, (_, i) => '\n' + Array.from({ length: n }, (_, j) => i === j ? 0 : ri(r, 1, 40)).join(' ')).join(''); } }
+];
+function grid20(r, n, m, f) { return `${n} ${m}` + Array.from({ length: n }, () => '\n' + Array.from({ length: m }, f).join(' ')).join(''); }
+/* ---------- turns the compact definitions into full questions ---------- */
+function pick20(src, f) { // f(k) -> true: corrected text
+  const out = [];
+  for (const line of src.split('\n')) {
+    if (!line.includes('«')) { out.push(line); continue; }
+    const t = line.replace(/«(\d):([^¦»]*)¦([^»]*)»/g, (_, k, a, b) => f(+k - 1) ? b : a).replace(/ +;/g, ';').replace(/ +\)/g, ')').replace(/\s+$/, '');
+    if (t.trim()) out.push(t);
+  }
+  return out.join('\n');
+}
+const CPP20 = s => s.replace(/int\*\* (\w+)/g, 'vector<vector<int>>& $1').replace(/int\* (\w+)/g, 'vector<int>& $1').replace(/char\* (\w+)/g, 'string& $1')
+  .replace(/(int|long long) (\w+)\[(\w+)\]\[(\w+)\](?: = \{0\})?;/g, 'vector<vector<$1>> $2($3, vector<$1>($4, 0));')
+  .replace(/^(\s*)int (\w+)\[(\d+)\], (\w+)\[(\d+)\];/gm, '$1vector<int> $2($3), $4($5);')
+  .replace(/^(\s*)int (\w+)\[(\d+)\] = \{0\};/gm, '$1vector<int> $2($3, 0);').replace(/^(\s*)int (\w+)\[(\d+)\];/gm, '$1vector<int> $2($3);')
+  .replace(/^(\s*)int (\w+)\[8\] = \{(.*)\};/gm, '$1vector<int> $2 = {$3};');
+const JAVA20 = s => s.replace(/int\*\* (\w+)/g, 'int[][] $1').replace(/int\* (\w+)/g, 'int[] $1').replace(/char\* (\w+)/g, 'char[] $1')
+  .replace(/long long/g, 'long').replace(/1LL/g, '1L')
+  .replace(/(int|long) (\w+)\[(\w+)\]\[(\w+)\](?: = \{0\})?;/g, '$1[][] $2 = new $1[$3][$4];')
+  .replace(/^(\s*)int (\w+)\[(\d+)\], (\w+)\[(\d+)\];/gm, '$1int[] $2 = new int[$3], $4 = new int[$5];')
+  .replace(/^(\s*)int (\w+)\[(\d+)\](?: = \{0\})?;/gm, '$1int[] $2 = new int[$3];')
+  .replace(/^(\s*)int (\w+)\[8\] = \{(.*)\};/gm, '$1int[] $2 = {$3};')
+  .replace(/\b(max|min)\(/g, 'Math.$1(').replace(/^(int|long|void) (\w+)\(/gm, 'static $1 $2(');
+function parse20(q, s) {
+  const tk = s.trim().split(/\s+/).filter(Boolean); let i = 0; const v = {};
+  const num = () => { if (i >= tk.length) throw new Error('Input ended early'); const x = Number(tk[i++]); if (!Number.isInteger(x)) throw new Error('Input must contain integers only'); return x; };
+  for (const part of q.args.split(';')) for (const a of part.split(' ')) {
+    let m;
+    if ((m = a.match(/^(\w)\$(\w)$/))) { const w = tk[i++] || ''; if (!/^[a-z]{1,300}$/.test(w)) throw new Error('Text must contain 1 to 300 lowercase letters'); v[m[1]] = [...w].map(c => c.charCodeAt(0)); v[m[2]] = w.length; }
+    else if ((m = a.match(/^\*:(\w),3$/))) { v.val = []; v.left = []; v.right = []; for (let k = 0; k < v[m[1]]; k++) { v.val.push(num()); v.left.push(num()); v.right.push(num()); } for (const c of [...v.left, ...v.right]) if (c < -1 || c === 0 || c >= v.n) throw new Error('A child must be -1 or a node from 1 to n - 1'); }
+    else if ((m = a.match(/^(\w):(\w),(\w)$/))) { const R = v[m[2]], C = /\d/.test(m[3]) ? +m[3] : v[m[3]]; v[m[1]] = Array.from({ length: R }, () => Array.from({ length: C }, num)); if (m[1] === 'E') { const lo = q.id === 'extracable' ? 1 : 0, hi = q.id === 'extracable' ? v.n : v.n - 1; for (const e of v.E) if (e[0] < lo || e[1] < lo || e[0] > hi || e[1] > hi) throw new Error(`Node numbers must be between ${lo} and ${hi}`); } }
+    else if ((m = a.match(/^(\w):(\w)$/))) v[m[1]] = Array.from({ length: v[m[2]] }, num);
+    else { v[a] = num(); if (/^[nmef]$/.test(a) && (v[a] < (a === 'm' ? 0 : 1) || v[a] > 100000)) throw new Error(`${a} is outside the limits`); }
+  }
+  if (q.id === 'deliverytour' && v.n > 12) throw new Error('n must be at most 12');
+  if (v.k !== undefined && (v.k < 0 || v.k > v.n || (v.k < 1 && q.id !== 'flightstops'))) throw new Error('k is outside the limits');
+  if (v.d !== undefined && q.id === 'shipping' && (v.d < 1 || v.d > v.n)) throw new Error('d must be between 1 and n');
+  if (i < tk.length) throw new Error('There is more input than expected');
+  return v;
+}
+const clone20 = x => Array.isArray(x) ? x.map(clone20) : x;
+const args20 = (q, v, l) => q.call.split(' ').map(a => { const x = clone20(v[a]); const text = /^[st]$/.test(a) && Array.isArray(x); if (text && l === 'cpp') x.str = true; return text && l === 'c' ? [...x, 0] : x; });
+function exec20(q, l, f, v) { try { const r = f(args20(q, v, l)); return r === null || r === undefined ? 'None' : Number.isInteger(r) ? BigInt(r).toString() : typeof r === 'boolean' ? (r ? '1' : '0') : 'not an integer'; } catch (e) { if (e instanceof LIVE.RE) return RTE + e.message; if (e instanceof RangeError) return RTE + 'The program uses too much memory or calls itself too often.'; return RTE + 'The program stopped: ' + e.message; } }
+for (const d of LIVEQ) {
+  const fn = d.ret.split(' ').pop(), types = d.ret.slice(0, d.ret.length - fn.length - 1), k = d.bugs.length;
+  const T = { c: s => s, cpp: CPP20, java: JAVA20, py: s => s }, src = l => l === 'py' ? d.py : d.c;
+  const names = d.call.replace(/ /g, ', ');
+  const main = (x, p) => `{\n    //Input read from STDIN\n    ${x} p = ${fn}(${names});\n    //Value in p is printed to STDOUT${p}\n}`;
+  const proto = l => T[l](d.c).replace(/«\d:([^¦»]*)¦([^»]*)»/g, '$1').split('\n').find(x => x.includes(' ' + fn + '(')) + ';';
+  const H = { c: `#include <stdio.h>\n#include <stdlib.h>\n\nint max(int a, int b) { return a > b ? a : b; }\nint min(int a, int b) { return a < b ? a : b; }\n${proto('c')}\n\nint main()\n${main(types, '\n    return 0;')}`, cpp: `#include <bits/stdc++.h>\nusing namespace std;\n\n${proto('cpp')}\n\nint main()\n${main(types, '\n    return 0;')}`, java: `import java.util.*;\n\npublic class Main\n{\n    public static void main(String[] args)\n    ${main(types.replace('long long', 'long'), '').replace(/\n/g, '\n    ')}`, py: `import sys\n\n# def main():\n#     # Input read from STDIN\n#     p = ${fn}(${names})\n#     # Value in p is printed to STDOUT` };
+  const code = {}, sol = {};
+  for (const l of ['c', 'cpp', 'java', 'py']) {
+    const mk = f => T[l](pick20(src(l), f));
+    const note = l === 'py' ? '    # Debug the given code.' : '    /* Debug the given code. */';
+    const add = s => { const L = s.split('\n'), i = L.findIndex(x => x.includes(fn + '(') && (l === 'py' ? /^def/ : !/;|=/.test(x)) && !/^\s/.test(x)); L.splice(l === 'py' ? i + 1 : i + 2, 0, note); return L.join('\n'); };
+    code[l] = { header: H[l], body: add(mk(() => false)), ...(l === 'java' ? { footer: '}' } : {}) };
+    sol[l] = add(mk(() => true));
+    d['_v' + l] = mk;
+  }
+  const q = { id: d.id, title: d.title, topic: d.topic, tag: d.tag, difficulty: d.difficulty, real: true, fn: { c: fn, cpp: fn, java: fn, py: fn },
+    statement: `<p>${d.st[0]}</p><p>You are required to debug the following function:</p><pre class="sig">x</pre>` + d.st.slice(1).map(x => `<p>${x}</p>`).join('') + `<p><b>Input Format:</b> ${d.inp}.</p><p><b>Constraints:</b></p><ul>${d.lim.map(x => `<li>${x.replace(/ < /g, ' &lt; ')}</li>`).join('')}</ul>`,
+    concept: d.con, hints: d.hints, bugs: d.bugs.map(([title, why]) => ({ title, why })), pyBugs: Object.fromEntries(Object.entries(d.pyBugs || {}).map(([i, [title, why]]) => [i, { title, why }])),
+    code, sol, def: d, fixes: {}, checks: {}, parse: s => parse20(d, s), tests: d.tests };
+  const ref = LIVE.compile(sol.cpp, 'cpp', fn);
+  q.simulate = v => exec20(d, 'cpp', ref, v);
+  q.hidden = r => { const T = []; let g = 0; while (T.length < 9 && g++ < 200) { const t = d.gen(r); if (!T.includes(t)) T.push(t); } return T.concat(d.big ? d.big(r) : []); };
+  // which bugs are repaired? look for the corrected line(s), whatever the state of other bugs on the same line
+  q.flags = (S, l) => d.bugs.map((_, b) => {
+    const raw = src(l).split('\n'), has = (x, k) => x && x.includes('«' + (k + 1) + ':'), N = x => stripCode(x, l).replace(/^;$/, '');
+    const groups = []; raw.forEach((x, i) => { if (has(x, b)) { const g = groups[groups.length - 1]; if (g && g[g.length - 1] === i - 1) g.push(i); else groups.push([i]); } });
+    const view = (g, fixed) => { // all texts of this group with bug b fixed or not, for every state of the other bugs
+      const t = g.map(i => raw[i]).join('\n'), others = [...new Set((t.match(/«\d/g) || []).map(z => +z[1] - 1))].filter(z => z !== b), out = [];
+      for (let m = 0; m < 1 << others.length; m++) { const v = T[l](pick20(t, z => z === b ? fixed : !!(m >> others.indexOf(z) & 1))); out.push(v); }
+      return out;
+    };
+    return groups.length > 0 && groups.every(g => {
+      const nx = raw[g[g.length - 1] + 1] || '', tail = nx.includes('«') ? '' : N(T[l](nx)).replace(/;$/, '');
+      const good = view(g, true), bad = view(g, false), lone = !good[0].trim() || !bad[0].trim();
+      const key = v => lone ? N(v) + tail : N(v).replace(/;$/, '');
+      const G = good.map(key);
+      return good[0].trim() ? G.some(v => S.includes(v)) && !bad.some(v => v.trim() && S.includes(key(v)) && !N(sol[l]).includes(key(v)) && !G.some(z => z.includes(key(v)))) : !bad.some(v => S.includes(key(v)));
+    });
+  });
+  QUESTIONS.push(q);
+}
+function judge20(q, l, code, inputs) {
+  let f;
+  try { f = LIVE.compile(code, l, q.fn[l]); } catch (e) { return { ce: e instanceof LIVE.CE ? e.message : 'The code could not be read: ' + e.message }; }
+  const S = stripCode(code, l), res = inputs.map(inp => {
+    let v; try { v = q.parse(inp.input); } catch (e) { return { input: inp.input, err: e.message }; }
+    const exp = inp.custom ? q.simulate(v) : inp.expected;
+    let out = exec20(q.def, l, f, v), kind = 'ok';
+    if (out.startsWith(RTE)) { kind = 're'; out = out.slice(RTE.length); }
+    return { input: inp.input, out, exp, kind, pass: kind === 'ok' && out === exp };
+  });
+  // all sample and hidden tests pass: every bug is repaired, whatever the learner wrote
+  const all = res.every(x => x.pass || inputs[0].custom) && suite20(q).every(([v, e]) => exec20(q.def, l, f, v) === e);
+  return { flags: q.flags(S, l).map(x => x || all), res, miss: [] };
+}
+const SC20 = {};
+const suite20 = q => SC20[q.id] || (SC20[q.id] = [...q.tests, ...q.hiddenTests].map(t => { const v = q.parse(t); return [v, q.simulate(v)]; }));
+
+
 for (const q of QUESTIONS) {
   q.bugsPy = q.bugs.slice();
   for (const k in (q.pyBugs || {})) q.bugsPy[k] = q.pyBugs[k];
@@ -1905,6 +3424,7 @@ const bugList = (q, l) => l === 'py' ? q.bugsPy : q.bugs;
 const ALL = [true, true, true, true, true];
 const fixesOf = (q, l) => q.fixes[l] || q.fixes.c || q.fixes.all;
 function solutionBody(q, l) {
+  if (q.sol) return q.sol[l];
   let b = q.code[l].body;
   for (const edits of fixesOf(q, l)) for (const [a, c] of edits) b = b.replace(a, c);
   return b;
@@ -2002,6 +3522,7 @@ function compileErrors(q, l, code, S) {
 }
 function garbageFor(input) { let h = 7; for (const c of input) h = (h * 31 + c.charCodeAt(0)) | 0; return String(-(Math.abs(h) % 2000000000) - 21474); }
 function judge(q, l, code, inputs) {
+  if (q.real) return judge20(q, l, code, inputs);
   const S = stripCode(code, l);
   const ce = compileErrors(q, l, code, S);
   if (ce) return { ce };
@@ -2164,6 +3685,7 @@ function diffHtml(a, b) {
 function renderNav() {
   $('#qnav').innerHTML = QUESTIONS.map((q, i) => `<button class="${i === qi ? 'on' : ''} ${store.last[q.id] ? 'done' : ''}" data-i="${i}" title="${esc(q.title)}">${i + 1}</button>`).join('');
   $('#qnav').querySelectorAll('button').forEach(b => b.onclick = () => openQ(+b.dataset.i));
+  const cur = $('#qnav .on'); if (cur) $('#qnav').scrollLeft = cur.offsetLeft - $('#qnav').offsetLeft - 120;
 }
 function renderHome() {
   $('#qgrid').innerHTML = QUESTIONS.map((q, i) => {
@@ -2232,11 +3754,11 @@ $('#resetBtn').onclick = () => {
 $('#ownChk').onchange = e => $('#ownIn').classList.toggle('hide', !e.target.checked);
 
 window.addEventListener('hashchange', () => {
-  const m = location.hash.match(/^#q(\d)$/);
+  const m = location.hash.match(/^#q(\d+)$/);
   if (m && +m[1] - 1 !== qi && QUESTIONS[+m[1] - 1]) openQ(+m[1] - 1);
   else if (!m && qi >= 0) goHome();
 });
-const m0 = location.hash.match(/^#q(\d)$/);
+const m0 = location.hash.match(/^#q(\d+)$/);
 if (m0 && QUESTIONS[+m0[1] - 1]) openQ(+m0[1] - 1); else goHome();
 })();
 </script>
